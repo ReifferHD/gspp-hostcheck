@@ -171,6 +171,7 @@ auf diesem Weg nicht.
 | `-f markdown`, `-f html` | Bericht mit Anforderungssätzen, Begründungen und Belegen; HTML als einzelne Datei ohne externe Ressourcen |
 | `-f json` | alle Ergebnisse im eigenen Format, für Skripte |
 | `-f oscal` | OSCAL 1.1.3 Assessment Results, siehe [docs/oscal.md](docs/oscal.md) |
+| `-f junit` | JUnit-XML für CI-Systeme (GitHub Actions, GitLab, Jenkins): jede Prüfung ein Testfall; „nicht erfüllt“ ist ein Fehlschlag, „nicht feststellbar“ und „nicht anwendbar“ sind übersprungen, dokumentierte Ausnahmen gelten als bestanden |
 | `-o DATEI` | in eine Datei schreiben |
 | `--report-dir ORDNER` | alle Formate auf einmal schreiben |
 | `--only`, `--skip` | Prüfungen auswählen |

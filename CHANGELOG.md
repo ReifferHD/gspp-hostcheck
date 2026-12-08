@@ -10,6 +10,11 @@ Funde aus dem ersten Lauf auf echter Hardware (Ubuntu 26.04, Kernel 7.0).
   berücksichtigt)“ statt „von außen erreichbar“. Die Ports des DHCP-Clients (68/udp, 546/udp)
   werden nicht mehr bewertet, sondern getrennt aufgeführt.
 
+Neu:
+
+- Ausgabeformat `junit` (JUnit-XML) für CI-Systeme. Jede Prüfung ist ein Testfall;
+  `--report-dir` schreibt zusätzlich `*.junit.xml`.
+
 ## 0.1.0
 
 Erste Fassung.

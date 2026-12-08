@@ -98,7 +98,7 @@ def test_report_dir_writes_all_formats_with_private_permissions(image, tmp_path,
     assert main(["run", "--root", image, "--report-dir", str(target), "--exit-zero"]) == 0
     capsys.readouterr()
     names = sorted(os.listdir(target))
-    assert names == [f"gspp-hostcheck-abbild.{ext}" for ext in sorted(["html", "json", "md", "oscal.json", "txt"])]
+    assert names == [f"gspp-hostcheck-abbild.{ext}" for ext in sorted(["html", "json", "junit.xml", "md", "oscal.json", "txt"])]
     for name in names:
         mode = stat.S_IMODE(os.stat(target / name).st_mode)
         assert mode == 0o600, name

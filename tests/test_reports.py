@@ -40,7 +40,7 @@ RUN = sample_run(accept={"konten-uid0": "Notfallkonto, Ticket <4711>"})
 
 
 def test_formats_and_extensions_match():
-    assert set(FORMATS) == set(EXTENSIONS) == {"text", "markdown", "html", "json", "oscal"}
+    assert set(FORMATS) == set(EXTENSIONS) == {"text", "markdown", "html", "json", "oscal", "junit"}
 
 
 @pytest.mark.parametrize("fmt", sorted(FORMATS))
@@ -252,3 +252,28 @@ def test_oscal_without_any_finding_is_still_valid_structure():
     run = sample_run(only=["secure-boot"])
     result = oscal.build(run, CATALOG)["assessment-results"]["results"][0]
     assert result["reviewed-controls"]["control-selections"][0]["include-controls"]
+
+
+def test_junit_is_wellformed_and_maps_statuses():
+    import xml.etree.ElementTree as ET
+
+    root = ET.fromstring(render("junit", RUN, CATALOG))
+    suite = root.find("testsuite")
+    cases = suite.findall("testcase")
+    assert len(cases) == len(RUN.outcomes) == int(suite.get("tests"))
+    by_id = {c.find("properties/property[@name='check']").get("value"): c for c in cases}
+    failures = [o for o in RUN.outcomes if o.counts_as_failure]
+    assert failures and int(suite.get("failures")) == len(failures)
+    for o in RUN.outcomes:
+        case = by_id[o.check.id]
+        if o.accepted_reason is not None:
+            assert case.find("failure") is None and case.find("skipped") is None
+            assert "Ausnahme" in case.find("system-out").text
+        elif o.result.status is Status.FAIL:
+            assert case.find("failure") is not None
+        elif o.result.status in (Status.UNKNOWN, Status.NA):
+            assert case.find("skipped") is not None
+        else:
+            assert case.find("failure") is None and case.find("skipped") is None
+    # Sonderzeichen aus Belegen (z. B. <b>&amp;) bleiben gültiges XML
+    assert "konten-uid0" in by_id

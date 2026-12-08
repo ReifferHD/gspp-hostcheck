@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="gspp-hostcheck web01" tests="47" failures="11" errors="0" skipped="15">
+<testsuite name="gspp-hostcheck web01" tests="47" failures="11" errors="0" skipped="15" timestamp="2026-12-08T17:22:43+00:00" hostname="web01">
+<properties><property name="werkzeug" value="gspp-hostcheck 0.1.0"/><property name="katalog-commit" value="dc44ea4fb581"/><property name="hinweis" value="Dieser Bericht ist ein Hilfsmittel und weder Zertifikat noch Testat. Er zeigt, was sich auf dem geprüften System zum Prüfzeitpunkt messen ließ. Ob eine Anforderung des Grundschutz++ erfüllt ist, entscheidet die Institution im Rahmen ihres ISMS. Die Zuordnung von Prüfung zu Anforderung ist die Einschätzung dieses Projekts und nicht vom BSI geprüft."/></properties>
+<testcase classname="gspp-hostcheck.dns-verschluesselung" name="DNS-Anfragen werden verschlüsselt übertragen"><properties><property name="check" value="dns-verschluesselung"/><property name="anforderungen" value="KONF.4.2.1"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Der Systemresolver sendet DNS-Anfragen unverschlüsselt an die eingetragenen Server." type="nicht_erfuellt">Der Systemresolver sendet DNS-Anfragen unverschlüsselt an die eingetragenen Server.
+Belege:
+  - /etc/resolv.conf: 192.0.2.53, 192.0.2.54
+Abhilfe: Einen Resolver mit DNS over TLS einrichten, z. B. systemd-resolved mit „DNSOverTLS=yes“ oder unbound mit „forward-tls-upstream: yes“.
+Anforderungen: KONF.4.2.1</failure></testcase>
+<testcase classname="gspp-hostcheck.firewall-ausgehend" name="Lokale Firewall schränkt ausgehende Verbindungen ein"><properties><property name="check" value="firewall-ausgehend"/><property name="anforderungen" value="KONF.7.15"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Ausgehende Verbindungen sind nicht standardmäßig gesperrt." type="nicht_erfuellt">Ausgehende Verbindungen sind nicht standardmäßig gesperrt.
+Belege:
+  - ufw: ENABLED=yes, eingehend DROP, ausgehend ACCEPT, IPV6=yes
+  - Die geladenen Regeln wurden nicht gelesen; das Ergebnis beruht auf der dauerhaften Konfiguration.
+Abhilfe: Ausgehend standardmäßig sperren und benötigte Ziele freigeben (DNS, Zeitquelle, Paketquellen, Protokollserver), z. B. „ufw default deny outgoing“ mit passenden „ufw allow out“-Regeln. Erst testen, dann dauerhaft setzen.
+Anforderungen: KONF.7.15</failure></testcase>
+<testcase classname="gspp-hostcheck.host-angriffserkennung" name="Hostbasierte Angriffserkennung oder Integritätsprüfung ist aktiv"><properties><property name="check" value="host-angriffserkennung"/><property name="anforderungen" value="KONF.7.3"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Keine bekannte hostbasierte Angriffserkennung oder Integritätsprüfung gefunden." type="nicht_erfuellt">Keine bekannte hostbasierte Angriffserkennung oder Integritätsprüfung gefunden.
+Belege:
+  - Gesucht: aide, aidecheck, dailyaidecheck, falco, falco-bpf, falco-kmod, falco-modern-bpf, osqueryd, ossec, ossec-hids, samhain, tripwire, wazuh-agent, cron-Einträge für aide/tripwire/samhain sowie EDR-Agenten
+Abhilfe: Zum Beispiel AIDE einrichten („aideinit“, täglicher Timer) oder einen Wazuh-Agenten installieren.
+Anforderungen: KONF.7.3</failure></testcase>
+<testcase classname="gspp-hostcheck.passwort-wechselzwang" name="Passwörter laufen nicht nach festem Intervall ab"><properties><property name="check" value="passwort-wechselzwang"/><property name="anforderungen" value="BER.6.5"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Das System erzwingt einen periodischen Passwortwechsel (betroffene Konten: deploy (90 Tage))." type="nicht_erfuellt">Das System erzwingt einen periodischen Passwortwechsel (betroffene Konten: deploy (90 Tage)).
+Belege:
+  - /etc/login.defs PASS_MAX_DAYS = 99999
+  - /etc/shadow: Konten mit Passwort und Höchstalter: deploy (90 Tage)
+Abhilfe: In /etc/login.defs „PASS_MAX_DAYS 99999“ setzen und für bestehende Konten „chage -M 99999 NAME“ ausführen; Wechsel stattdessen bei Verdacht auf Kompromittierung anstoßen.
+Anforderungen: BER.6.5</failure></testcase>
+<testcase classname="gspp-hostcheck.passwort-wiederverwendung" name="Früher verwendete Passwörter werden abgelehnt"><properties><property name="check" value="passwort-wiederverwendung"/><property name="anforderungen" value="BER.6.2"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Es ist keine Passwort-Historie eingerichtet." type="nicht_erfuellt">Es ist keine Passwort-Historie eingerichtet.
+Belege:
+  - Ausgewertet: /etc/pam.d/common-password
+Abhilfe: pam_pwhistory in den Passwort-Stack aufnehmen, z. B. „password required pam_pwhistory.so remember=10 use_authtok“ vor pam_unix.
+Anforderungen: BER.6.2</failure></testcase>
+<testcase classname="gspp-hostcheck.protokollierung-befehle" name="Ausgeführte Kommandozeilenbefehle werden protokolliert"><properties><property name="check" value="protokollierung-befehle"/><property name="anforderungen" value="DET.3.2.2"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Kein bekannter Mechanismus protokolliert ausgeführte Befehle (geprüft: auditd mit execve-Regel, pam_tty_audit, snoopy)." type="nicht_erfuellt">Kein bekannter Mechanismus protokolliert ausgeführte Befehle (geprüft: auditd mit execve-Regel, pam_tty_audit, snoopy).
+Belege:
+  - auditd: nicht aktiv
+  - keine Audit-Regeldateien unter /etc/audit vorhanden
+  - sudo protokolliert nur darüber gestartete Befehle; das genügt für die Anforderung nicht.
+Abhilfe: auditd installieren und eine Regel ergänzen, z. B. in /etc/audit/rules.d/exec.rules: „-a always,exit -F arch=b64 -S execve -k exec“ (und entsprechend für b32).
+Anforderungen: DET.3.2.2</failure></testcase>
+<testcase classname="gspp-hostcheck.protokollierung-manipulationsschutz" name="Protokolle sind vor nachträglicher Veränderung auf dem System geschützt"><properties><property name="check" value="protokollierung-manipulationsschutz"/><property name="anforderungen" value="DET.3.7"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Protokolle liegen nur lokal und unversiegelt vor; wer Root-Rechte hat, kann sie unbemerkt ändern (geprüft: rsyslog-Weiterleitung, gängige Versand-Agenten, journald-Versiegelung)." type="nicht_erfuellt">Protokolle liegen nur lokal und unversiegelt vor; wer Root-Rechte hat, kann sie unbemerkt ändern (geprüft: rsyslog-Weiterleitung, gängige Versand-Agenten, journald-Versiegelung).
+Abhilfe: Protokolle an einen getrennten Server weiterleiten (rsyslog, systemd-journal-upload) oder mit „journalctl --setup-keys“ die Versiegelung einrichten und den Prüfschlüssel getrennt aufbewahren.
+Anforderungen: DET.3.7</failure></testcase>
+<testcase classname="gspp-hostcheck.schadcode-scan" name="Das Dateisystem wird regelmäßig auf Schadcode durchsucht"><properties><property name="check" value="schadcode-scan"/><property name="anforderungen" value="KONF.7.2"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Kein regelmäßiger Scan auf Schadcode gefunden." type="nicht_erfuellt">Kein regelmäßiger Scan auf Schadcode gefunden.
+Belege:
+  - Gesucht: cron-Einträge und Timer für clamscan, clamdscan, maldet, rkhunter, chkrootkit; EDR-Agenten
+Abhilfe: Einen geplanten Scan einrichten, z. B. täglich „clamscan -ri /home /srv“ per Timer, und Funde melden lassen.
+Anforderungen: KONF.7.2</failure></testcase>
+<testcase classname="gspp-hostcheck.ssh-agent-weiterleitung" name="SSH-Server leitet keinen Authentisierungsagenten weiter"><properties><property name="check" value="ssh-agent-weiterleitung"/><property name="anforderungen" value="KONF.4.1.1"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Der SSH-Server erlaubt die Weiterleitung des Authentisierungsagenten." type="nicht_erfuellt">Der SSH-Server erlaubt die Weiterleitung des Authentisierungsagenten.
+Belege:
+  - sshd allowagentforwarding = yes (Quelle: OpenSSH-Vorgabe (nicht gesetzt))
+Abhilfe: „AllowAgentForwarding no“ setzen; für Sprungserver „ProxyJump“ statt Agent-Weiterleitung verwenden.
+Anforderungen: KONF.4.1.1</failure></testcase>
+<testcase classname="gspp-hostcheck.ssh-weiterleitungen" name="SSH-Server schränkt X11- und Port-Weiterleitung ein"><properties><property name="check" value="ssh-weiterleitungen"/><property name="anforderungen" value="KONF.4.4"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Uneingeschränkt aktiv: X11Forwarding, AllowTcpForwarding." type="nicht_erfuellt">Uneingeschränkt aktiv: X11Forwarding, AllowTcpForwarding.
+Belege:
+  - sshd x11forwarding = yes (Quelle: Konfigurationsdateien)
+  - sshd allowtcpforwarding = yes (Quelle: OpenSSH-Vorgabe (nicht gesetzt))
+Abhilfe: „X11Forwarding no“ und „AllowTcpForwarding no“ (oder „local“) setzen; benötigte Ausnahmen gezielt in einem Match-Block erlauben.
+Anforderungen: KONF.4.4</failure></testcase>
+<testcase classname="gspp-hostcheck.sudo-ohne-passwort" name="sudo verlangt für uneingeschränkte Rechte eine Authentifizierung"><properties><property name="check" value="sudo-ohne-passwort"/><property name="anforderungen" value="KONF.6.4"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Uneingeschränkte sudo-Rechte ohne Passwort: /etc/sudoers.d/90-deploy: deploy" type="nicht_erfuellt">Uneingeschränkte sudo-Rechte ohne Passwort: /etc/sudoers.d/90-deploy: deploy
+Belege:
+  - /etc/sudoers.d/90-deploy: deploy ALL=(ALL) NOPASSWD: ALL
+Abhilfe: „NOPASSWD:“ entfernen oder auf die tatsächlich benötigten Kommandos beschränken.
+Anforderungen: KONF.6.4</failure></testcase>
+<testcase classname="gspp-hostcheck.schadcode-echtzeit" name="Dateien werden beim Öffnen automatisch auf Schadcode geprüft"><properties><property name="check" value="schadcode-echtzeit"/><property name="anforderungen" value="KONF.7.1"/><property name="status" value="nicht_erfuellt"/></properties><system-out>Dokumentierte Ausnahme: Reiner Webserver ohne Datei-Uploads; Risiko am 12.11.2026 vom ISB akzeptiert (Beispiel)
+Kein bekannter Agent mit Echtzeitprüfung gefunden.
+Belege:
+  - Gesucht: ElasticEndpoint, cbagentd, clamav-clamonacc, clamonacc, drweb-configd, ds_agent, eea, efs, elastic-endpoint, esets, falcon-sensor, kesl, mdatp, mfetpd, sav-protect, sentinelone, sophos-spl
+Abhilfe: Einen Echtzeit-Scanner einrichten (z. B. ClamAV mit clamonacc oder eine EDR-Lösung). Läuft ein anderes Produkt, dieses als Ausnahme mit Begründung eintragen.
+Anforderungen: KONF.7.1</system-out></testcase>
+<testcase classname="gspp-hostcheck.anwendungsisolierung" name="Ein verbindlicher Zugriffsschutz (SELinux oder AppArmor) schränkt Anwendungen ein"><properties><property name="check" value="anwendungsisolierung"/><property name="anforderungen" value="KONF.6.1 KONF.6.1.2"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Der Laufzeitzustand von SELinux und AppArmor ist im Abbild nicht sichtbar."/><system-out>Der Laufzeitzustand von SELinux und AppArmor ist im Abbild nicht sichtbar.
+Anforderungen: KONF.6.1, KONF.6.1.2</system-out></testcase>
+<testcase classname="gspp-hostcheck.kernel-cpu-schwachstellen" name="Bekannte Prozessor-Schwachstellen sind abgemildert"><properties><property name="check" value="kernel-cpu-schwachstellen"/><property name="anforderungen" value="KONF.7.16.1"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Der Kernel stellt keine Angaben unter /sys/devices/system/cpu/vulnerabilities bereit."/><system-out>Der Kernel stellt keine Angaben unter /sys/devices/system/cpu/vulnerabilities bereit.
+Anforderungen: KONF.7.16.1</system-out></testcase>
+<testcase classname="gspp-hostcheck.kernel-modulsignatur" name="Der Kernel lädt nur signierte Module"><properties><property name="check" value="kernel-modulsignatur"/><property name="anforderungen" value="KONF.7.14"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Der Kernel stellt keine Angaben zur Modulsignatur bereit."/><system-out>Der Kernel stellt keine Angaben zur Modulsignatur bereit.
+Anforderungen: KONF.7.14</system-out></testcase>
+<testcase classname="gspp-hostcheck.netzdienste" name="Auf dem Netz lauschen nur benötigte Dienste und keine Altprotokolle"><properties><property name="check" value="netzdienste"/><property name="anforderungen" value="KONF.2.4"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Offene Ports lassen sich nur am laufenden System ermitteln (/proc/net fehlt)."/><system-out>Offene Ports lassen sich nur am laufenden System ermitteln (/proc/net fehlt).
+Anforderungen: KONF.2.4</system-out></testcase>
+<testcase classname="gspp-hostcheck.protokollierung-speicher" name="Der Speicher für Protokolle ist begrenzt und nicht erschöpft"><properties><property name="check" value="protokollierung-speicher"/><property name="anforderungen" value="DET.3.6"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Rotation ist eingerichtet; der freie Speicher ließ sich nicht messen."/><system-out>Rotation ist eingerichtet; der freie Speicher ließ sich nicht messen.
+Belege:
+  - journald: Storage = auto, /var/log/journal vorhanden → dauerhaft
+  - Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)
+  - Rotation: journald (eingebaute Größenbegrenzung), logrotate (Timer)
+Anforderungen: DET.3.6</system-out></testcase>
+<testcase classname="gspp-hostcheck.secure-boot" name="Der Startvorgang ist durch Secure Boot abgesichert"><properties><property name="check" value="secure-boot"/><property name="anforderungen" value="KONF.2.9"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Der Secure-Boot-Zustand lässt sich nur am laufenden System ermitteln."/><system-out>Der Secure-Boot-Zustand lässt sich nur am laufenden System ermitteln.
+Anforderungen: KONF.2.9</system-out></testcase>
+<testcase classname="gspp-hostcheck.speicher-verschluesselung" name="Fest eingebaute Datenträger sind verschlüsselt"><properties><property name="check" value="speicher-verschluesselung"/><property name="anforderungen" value="KONF.3.2"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Die Zuordnung von Dateisystemen zu Geräten lässt sich nur am laufenden System ermitteln."/><system-out>Die Zuordnung von Dateisystemen zu Geräten lässt sich nur am laufenden System ermitteln.
+Anforderungen: KONF.3.2</system-out></testcase>
+<testcase classname="gspp-hostcheck.ssh-hostschluessel" name="SSH-Hostschlüssel haben eine ausreichende Länge"><properties><property name="check" value="ssh-hostschluessel"/><property name="anforderungen" value="BER.7.2"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Keine öffentlichen Hostschlüssel unter /etc/ssh gefunden."/><system-out>Keine öffentlichen Hostschlüssel unter /etc/ssh gefunden.
+Anforderungen: BER.7.2</system-out></testcase>
+<testcase classname="gspp-hostcheck.ssh-kryptoverfahren" name="SSH-Server bietet keine veralteten Kryptoverfahren an"><properties><property name="check" value="ssh-kryptoverfahren"/><property name="anforderungen" value="KONF.2.2"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Die wirksame Verfahrensliste liefert nur „sshd -T“; dafür sind Root-Rechte und ein installierter sshd nötig."/><system-out>Die wirksame Verfahrensliste liefert nur „sshd -T“; dafür sind Root-Rechte und ein installierter sshd nötig.
+Abhilfe: Mit Root-Rechten erneut ausführen.
+Anforderungen: KONF.2.2</system-out></testcase>
+<testcase classname="gspp-hostcheck.updates-ausstehend" name="Keine Sicherheitsupdates stehen aus"><properties><property name="check" value="updates-ausstehend"/><property name="anforderungen" value="DET.5.10"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Ausstehende Updates lassen sich nur am laufenden System ermitteln."/><system-out>Ausstehende Updates lassen sich nur am laufenden System ermitteln.
+Anforderungen: DET.5.10</system-out></testcase>
+<testcase classname="gspp-hostcheck.updates-neustart" name="Kein Neustart steht aus, damit Updates wirksam werden"><properties><property name="check" value="updates-neustart"/><property name="anforderungen" value="DET.5.10"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Welcher Kernel läuft, ist ohne laufendes System nicht bekannt; ein Vergleich mit /boot ist nicht möglich."/><system-out>Welcher Kernel läuft, ist ohne laufendes System nicht bekannt; ein Vergleich mit /boot ist nicht möglich.
+Belege:
+  - neuester installierter Kernel: 6.1.0-28-amd64
+Anforderungen: DET.5.10</system-out></testcase>
+<testcase classname="gspp-hostcheck.usb-einschraenkung" name="Der Anschluss von USB-Geräten ist eingeschränkt"><properties><property name="check" value="usb-einschraenkung"/><property name="anforderungen" value="KONF.3.7"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Im Dateisystem ist keine USB-Einschränkung konfiguriert (USBGuard, Treibersperre); ob das System USB-Anschlüsse hat, ist ohne Laufzeitzustand nicht sichtbar."/><system-out>Im Dateisystem ist keine USB-Einschränkung konfiguriert (USBGuard, Treibersperre); ob das System USB-Anschlüsse hat, ist ohne Laufzeitzustand nicht sichtbar.
+Abhilfe: Am laufenden System erneut prüfen.
+Anforderungen: KONF.3.7</system-out></testcase>
+<testcase classname="gspp-hostcheck.angriffserkennung" name="Ein automatischer Mechanismus überwacht das System auf Angriffe"><properties><property name="check" value="angriffserkennung"/><property name="anforderungen" value="DET.4.2"/><property name="status" value="erfuellt"/></properties><system-out>Erkennungssystem aktiv: fail2ban
+Belege:
+  - Aktive Units: fail2ban.service
+Anforderungen: DET.4.2</system-out></testcase>
+<testcase classname="gspp-hostcheck.anmeldeversuche-begrenzt" name="Fehlgeschlagene Anmeldeversuche führen zu einer vorübergehenden Sperre"><properties><property name="check" value="anmeldeversuche-begrenzt"/><property name="anforderungen" value="BER.3.10"/><property name="status" value="erfuellt"/></properties><system-out>Sperre nach Fehlversuchen eingerichtet: fail2ban.service
+Belege:
+  - PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login
+  - Aktiv: fail2ban.service
+  - sshd MaxAuthTries = 6 (begrenzt Versuche je Verbindung, sperrt nicht)
+Anforderungen: BER.3.10</system-out></testcase>
+<testcase classname="gspp-hostcheck.datensicherung-automatisch" name="Eine automatische Datensicherung ist eingerichtet"><properties><property name="check" value="datensicherung-automatisch"/><property name="anforderungen" value="NOT.4.4"/><property name="status" value="erfuellt"/></properties><system-out>Ein automatischer Sicherungslauf ist auf dem Host erkennbar.
+Belege:
+  - Geplante Sicherung in: /etc/cron.d/restic-backup
+Anforderungen: NOT.4.4</system-out></testcase>
+<testcase classname="gspp-hostcheck.dns-server" name="Das System nutzt nur autorisierte DNS-Server"><properties><property name="check" value="dns-server"/><property name="anforderungen" value="KONF.4.2"/><property name="status" value="erfuellt"/></properties><system-out>Alle eingetragenen DNS-Server stehen auf der Soll-Liste.
+Belege:
+  - /etc/resolv.conf: 192.0.2.53, 192.0.2.54
+  - Soll-Liste: 192.0.2.53, 192.0.2.54
+Anforderungen: KONF.4.2</system-out></testcase>
+<testcase classname="gspp-hostcheck.firewall-eingehend" name="Lokale Firewall sperrt eingehende Verbindungen standardmäßig"><properties><property name="check" value="firewall-eingehend"/><property name="anforderungen" value="KONF.7.15"/><property name="status" value="erfuellt"/></properties><system-out>Eingehende Verbindungen sind standardmäßig gesperrt.
+Belege:
+  - ufw: ENABLED=yes, eingehend DROP, ausgehend ACCEPT, IPV6=yes
+  - Die geladenen Regeln wurden nicht gelesen; das Ergebnis beruht auf der dauerhaften Konfiguration.
+Anforderungen: KONF.7.15</system-out></testcase>
+<testcase classname="gspp-hostcheck.kernel-aslr" name="Adressraum-Randomisierung und Ausführungsschutz sind aktiv"><properties><property name="check" value="kernel-aslr"/><property name="anforderungen" value="KONF.7.16.1"/><property name="status" value="erfuellt"/></properties><system-out>ASLR ist vollständig aktiv.
+Belege:
+  - sysctl-Dateien: kernel.randomize_va_space = 2
+Anforderungen: KONF.7.16.1</system-out></testcase>
+<testcase classname="gspp-hostcheck.kernel-haertung" name="Schutzfunktionen des Kernels gegen Ausnutzung sind eingeschaltet"><properties><property name="check" value="kernel-haertung"/><property name="anforderungen" value="KONF.7.16"/><property name="status" value="erfuellt"/></properties><system-out>Alle geprüften Schutzschalter sind gesetzt.
+Belege:
+  - kernel.kptr_restrict = 2 (erwartet &gt;= 1; verbirgt Kernel-Adressen; Quelle: sysctl-Dateien)
+  - kernel.dmesg_restrict = 1 (erwartet 1; Kernel-Meldungen nur für Privilegierte; Quelle: sysctl-Dateien)
+  - kernel.yama.ptrace_scope = 1 (erwartet &gt;= 1; kein Anhängen an fremde Prozesse; Quelle: sysctl-Dateien)
+  - fs.protected_symlinks = 1 (erwartet 1; Schutz vor Symlink-Angriffen; Quelle: sysctl-Dateien)
+  - fs.protected_hardlinks = 1 (erwartet 1; Schutz vor Hardlink-Angriffen; Quelle: sysctl-Dateien)
+Anforderungen: KONF.7.16</system-out></testcase>
+<testcase classname="gspp-hostcheck.konten-leeres-passwort" name="Kein Konto lässt sich ohne Passwort anmelden"><properties><property name="check" value="konten-leeres-passwort"/><property name="anforderungen" value="KONF.5.1"/><property name="status" value="erfuellt"/></properties><system-out>Kein Konto hat ein leeres Passwort.
+Belege:
+  - /etc/passwd: 5 Konten, davon mit leerem Passwortfeld: 0
+  - /etc/shadow: 5 Einträge, davon mit leerem Passwort: 0
+Anforderungen: KONF.5.1</system-out></testcase>
+<testcase classname="gspp-hostcheck.konten-uid0" name="Nur root hat die Benutzerkennung 0"><properties><property name="check" value="konten-uid0"/><property name="anforderungen" value="KONF.6.4"/><property name="status" value="erfuellt"/></properties><system-out>Nur root hat die UID 0.
+Belege:
+  - /etc/passwd: Konten mit UID 0: root
+Anforderungen: KONF.6.4</system-out></testcase>
+<testcase classname="gspp-hostcheck.passwort-trivial" name="Triviale Passwörter werden beim Setzen abgelehnt"><properties><property name="check" value="passwort-trivial"/><property name="anforderungen" value="BER.6.3"/><property name="status" value="erfuellt"/></properties><system-out>pam_pwquality lehnt Wörterbuch- und Trivialpasswörter ab.
+Belege:
+  - Ausgewertet: /etc/pam.d/common-password
+  - pam_pwquality aktiv (/etc/pam.d/common-password): dictcheck = 1, minlen = 8
+Anforderungen: BER.6.3</system-out></testcase>
+<testcase classname="gspp-hostcheck.protokollierung-anmeldungen" name="Erfolgreiche und fehlgeschlagene Anmeldungen werden protokolliert"><properties><property name="check" value="protokollierung-anmeldungen"/><property name="anforderungen" value="DET.3.2.1"/><property name="status" value="erfuellt"/></properties><system-out>Anmeldeereignisse von PAM und sshd landen im dauerhaften Systemprotokoll.
+Belege:
+  - journald: Storage = auto, /var/log/journal vorhanden → dauerhaft
+  - Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)
+  - sshd LogLevel = INFO (Quelle: OpenSSH-Vorgabe (nicht gesetzt))
+Anforderungen: DET.3.2.1</system-out></testcase>
+<testcase classname="gspp-hostcheck.protokollierung-dauerhaft" name="Systemereignisse werden dauerhaft protokolliert"><properties><property name="check" value="protokollierung-dauerhaft"/><property name="anforderungen" value="DET.3.2 DET.3.2.4"/><property name="status" value="erfuellt"/></properties><system-out>Systemprotokolle werden dauerhaft gespeichert; keine Zeitgrenze unterschreitet die Soll-Frist.
+Belege:
+  - journald: Storage = auto, /var/log/journal vorhanden → dauerhaft
+  - Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)
+  - journald: MaxRetentionSec = 1month, SystemMaxUse = 2G
+  - Soll-Frist: 30 Tage
+  - Hinweis: Größenbasierte Rotation kann Einträge vor Ablauf der Frist löschen; die vorhandene Historie wurde nicht gemessen.
+Anforderungen: DET.3.2, DET.3.2.4</system-out></testcase>
+<testcase classname="gspp-hostcheck.sitzung-inaktivitaet" name="Untätige Sitzungen werden nach einer Frist gesperrt oder beendet"><properties><property name="check" value="sitzung-inaktivitaet"/><property name="anforderungen" value="BER.3.12"/><property name="status" value="erfuellt"/></properties><system-out>Untätige Sitzungen enden nach 600 s.
+Belege:
+  - Soll: höchstens 900 s
+  - /etc/profile.d/tmout.sh: TMOUT=600
+Anforderungen: BER.3.12</system-out></testcase>
+<testcase classname="gspp-hostcheck.ssh-leere-passwoerter" name="SSH lehnt Konten mit leerem Passwort ab"><properties><property name="check" value="ssh-leere-passwoerter"/><property name="anforderungen" value="KONF.4.3 KONF.5.1"/><property name="status" value="erfuellt"/></properties><system-out>SSH lehnt leere Passwörter ab.
+Belege:
+  - sshd permitemptypasswords = no (Quelle: OpenSSH-Vorgabe (nicht gesetzt))
+Anforderungen: KONF.4.3, KONF.5.1</system-out></testcase>
+<testcase classname="gspp-hostcheck.ssh-nur-schluessel" name="SSH-Anmeldung nur mit Schlüssel, nicht mit Passwort"><properties><property name="check" value="ssh-nur-schluessel"/><property name="anforderungen" value="KONF.4.3"/><property name="status" value="erfuellt"/></properties><system-out>SSH nimmt nur Schlüssel an; Passwort-Anmeldung ist abgeschaltet.
+Belege:
+  - sshd passwordauthentication = no (Quelle: Konfigurationsdateien)
+  - sshd kbdinteractiveauthentication = no (Quelle: Konfigurationsdateien)
+Anforderungen: KONF.4.3</system-out></testcase>
+<testcase classname="gspp-hostcheck.ssh-root-login" name="Kein direkter Root-Login über SSH"><properties><property name="check" value="ssh-root-login"/><property name="anforderungen" value="KONF.4.4 BER.3.16"/><property name="status" value="erfuellt"/></properties><system-out>Direkter Root-Login über SSH ist abgeschaltet.
+Belege:
+  - sshd permitrootlogin = no (Quelle: Konfigurationsdateien)
+Anforderungen: KONF.4.4, BER.3.16</system-out></testcase>
+<testcase classname="gspp-hostcheck.updates-automatische-installation" name="Sicherheitsupdates werden automatisch installiert"><properties><property name="check" value="updates-automatische-installation"/><property name="anforderungen" value="KONF.8.1.1"/><property name="status" value="erfuellt"/></properties><system-out>unattended-upgrades installiert Updates automatisch.
+Belege:
+  - APT::Periodic::Unattended-Upgrade = 1 (Quelle: /etc/apt/apt.conf.d/20auto-upgrades, /etc/apt/apt.conf.d/50unattended-upgrades)
+  - unattended-upgrades installiert: ja
+  - apt-daily-upgrade.timer: aktiviert (laut Unit-Dateien)
+Anforderungen: KONF.8.1.1</system-out></testcase>
+<testcase classname="gspp-hostcheck.updates-automatische-suche" name="Das System sucht selbsttätig nach Sicherheitsupdates"><properties><property name="check" value="updates-automatische-suche"/><property name="anforderungen" value="KONF.8.1"/><property name="status" value="erfuellt"/></properties><system-out>Die Paketlisten werden regelmäßig automatisch aktualisiert.
+Belege:
+  - APT::Periodic::Update-Package-Lists = 1 (Quelle: /etc/apt/apt.conf.d/20auto-upgrades, /etc/apt/apt.conf.d/50unattended-upgrades)
+  - apt-daily.timer: aktiviert (laut Unit-Dateien)
+Anforderungen: KONF.8.1</system-out></testcase>
+<testcase classname="gspp-hostcheck.wechselmedien-automount" name="Wechselmedien werden nicht automatisch eingebunden"><properties><property name="check" value="wechselmedien-automount"/><property name="anforderungen" value="KONF.3.8"/><property name="status" value="erfuellt"/></properties><system-out>Es läuft kein Dienst, der Wechselmedien automatisch einbindet.
+Belege:
+  - udisks2.service: nicht aktiv
+  - autofs.service: nicht aktiv
+Anforderungen: KONF.3.8</system-out></testcase>
+<testcase classname="gspp-hostcheck.zeitquellen" name="Das System nutzt nur autorisierte Zeitquellen"><properties><property name="check" value="zeitquellen"/><property name="anforderungen" value="KONF.4.5"/><property name="status" value="erfuellt"/></properties><system-out>Alle konfigurierten Zeitquellen stehen auf der Soll-Liste.
+Belege:
+  - Zeitdienst aktiv: chrony
+  - Konfigurierte Quellen: ptbtime1.ptb.de, ptbtime2.ptb.de
+  - Soll-Liste: ptbtime1.ptb.de, ptbtime2.ptb.de
+Anforderungen: KONF.4.5</system-out></testcase>
+<testcase classname="gspp-hostcheck.docker-api" name="Die Docker-Verwaltungsschnittstelle ist nicht ungeschützt über das Netz erreichbar"><properties><property name="check" value="docker-api"/><property name="anforderungen" value="KONF.6.4"/><property name="status" value="nicht_anwendbar"/></properties><skipped message="nicht anwendbar: Docker ist auf diesem System nicht installiert."/><system-out>Docker ist auf diesem System nicht installiert.
+Anforderungen: KONF.6.4</system-out></testcase>
+<testcase classname="gspp-hostcheck.docker-privilegierte-container" name="Kein Container läuft mit Rechten, die die Isolierung aufheben"><properties><property name="check" value="docker-privilegierte-container"/><property name="anforderungen" value="KONF.6.1"/><property name="status" value="nicht_anwendbar"/></properties><skipped message="nicht anwendbar: Docker ist auf diesem System nicht aktiv (kein Docker-Socket)."/><system-out>Docker ist auf diesem System nicht aktiv (kein Docker-Socket).
+Anforderungen: KONF.6.1</system-out></testcase>
+<testcase classname="gspp-hostcheck.schadcode-signaturen" name="Die Erkennungsmuster des Virenscanners werden automatisch aktualisiert"><properties><property name="check" value="schadcode-signaturen"/><property name="anforderungen" value="KONF.7.6"/><property name="status" value="nicht_anwendbar"/></properties><skipped message="nicht anwendbar: ClamAV ist nicht installiert; andere Produkte aktualisieren sich über ihren Agenten."/><system-out>ClamAV ist nicht installiert; andere Produkte aktualisieren sich über ihren Agenten.
+Anforderungen: KONF.7.6</system-out></testcase>
+</testsuite>
+</testsuites>
