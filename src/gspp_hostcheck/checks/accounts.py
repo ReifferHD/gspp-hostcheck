@@ -2,10 +2,11 @@
 from __future__ import annotations
 
 import re
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from ..registry import check
 from ..system import ACCESS_DENIED
+from ..util.sshd import load_sshd, yes
 from . import (
     INTERPRETATION,
     NEEDS_ROOT,
@@ -263,3 +264,124 @@ def auth_file_permissions(sys, cfg):
     if blocked:
         return unknown("Nicht alle Benutzerverzeichnisse waren einsehbar.", evidence, NEEDS_ROOT)
     return passed("Die geprüften Dateien sind vor fremdem Zugriff geschützt.", evidence)
+
+
+KEY_TYPE = re.compile(r"^(ssh-(rsa|dss|ed25519)|ecdsa-sha2-[\w.-]+|sk-[\w.-]+@openssh\.com)(-cert-v01@openssh\.com)?$")
+DEFAULT_KEY_FILES = ".ssh/authorized_keys .ssh/authorized_keys2"
+
+
+def parse_authorized_keys(text: str) -> Tuple[List[Tuple[str, str, str]], int]:
+    """(Liste aus (Typ, Schlüssel, Kommentar), Zahl der Einträge mit „cert-authority“)."""
+    keys: List[Tuple[str, str, str]] = []
+    authorities = 0
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        tokens = line.split()
+        for index, token in enumerate(tokens[:-1]):
+            if KEY_TYPE.match(token):
+                if "cert-authority" in " ".join(tokens[:index]).lower():
+                    authorities += 1
+                else:
+                    keys.append((token, tokens[index + 1], " ".join(tokens[index + 2 :])))
+                break
+    return keys, authorities
+
+
+def _key_files(pattern: str, name: str, home: str) -> List[str]:
+    paths = []
+    for part in pattern.split():
+        if part.lower() == "none":
+            continue
+        part = part.replace("%%", "\0").replace("%h", home).replace("%u", name).replace("\0", "%")
+        paths.append(part if part.startswith("/") else f"{home.rstrip('/')}/{part}")
+    return paths
+
+
+@check(
+    id="konten-gemeinsam-genutzt",
+    title="Kein Konto lässt erkennbar mehrere Personen über SSH herein",
+    mappings=[
+        Mapping(
+            "BER.3.16",
+            PARTIAL,
+            INTERPRETATION,
+            "Ein Gruppenkonto ist laut Hinweis ein Zugangskonto, das mehrere natürliche Personen gemeinsam "
+            "nutzen. Auf einem Linux-System zeigt sich das typischerweise daran, dass für ein Konto mehrere "
+            "SSH-Schlüssel zugelassen sind. Geprüft wird, ob die Anmeldung über SSH nur mit Schlüssel möglich "
+            "und je Konto höchstens ein Schlüssel zugelassen ist.",
+            "Wem ein Schlüssel gehört: Mehrere Geräte einer Person sehen aus wie mehrere Personen, ein "
+            "weitergegebener Schlüssel wie eine. Ebenso geteilte Passwörter, die lokale Anmeldung, der Wechsel "
+            "in ein gemeinsames Konto mit su oder sudo und Konten in Anwendungen. Ein Fund führt deshalb nur "
+            "zu „nicht feststellbar“.",
+        ),
+    ],
+)
+def accounts_shared(sys, cfg):
+    sshd = load_sshd(sys)
+    if sshd is None:
+        return unknown(
+            "Kein OpenSSH-Server konfiguriert; ob Konten gemeinsam genutzt werden, lässt sich ohne dieses Indiz nicht messen."
+        )
+    accounts = [e for e in parse_passwd(sys) if e["home"].startswith("/")]
+    if not accounts:
+        return unknown("/etc/passwd ist nicht lesbar oder leer.")
+    evidence: List[str] = []
+    if sshd.get("authorizedkeyscommand") not in (None, "", "none"):
+        return unknown(
+            "SSH bezieht die zugelassenen Schlüssel über ein Programm (AuthorizedKeysCommand); sie sind hier nicht einsehbar.",
+            [f"sshd authorizedkeyscommand = {sshd.get('authorizedkeyscommand')}"],
+        )
+    pattern = sshd.get("authorizedkeysfile") or DEFAULT_KEY_FILES
+    evidence.append(f"sshd authorizedkeysfile = {pattern}")
+
+    counted: List[str] = []
+    several: List[str] = []
+    blocked: List[str] = []
+    for entry in accounts:
+        found: Dict[str, Tuple[str, str]] = {}
+        authorities = 0
+        for path in _key_files(pattern, entry["name"], entry["home"]):
+            if sys.access(path) == ACCESS_DENIED or sys.access(path.rsplit("/", 1)[0]) == ACCESS_DENIED:
+                blocked.append(path)
+                continue
+            text = sys.read(path)
+            if text is None:
+                continue
+            keys, cas = parse_authorized_keys(text)
+            authorities += cas
+            for kind, blob, comment in keys:
+                found.setdefault(blob, (kind, comment))
+        if not found and not authorities:
+            continue
+        counted.append(f"{entry['name']} ({len(found)})")
+        if len(found) > 1 or authorities:
+            labels = [f"{kind} {comment}".strip() for kind, comment in found.values()]
+            if authorities:
+                labels.append(f"{authorities}× Zertifizierungsstelle (cert-authority)")
+            several.append(f"{entry['name']}: " + "; ".join(labels))
+
+    evidence.append("Konten mit zugelassenen SSH-Schlüsseln (Anzahl): " + (", ".join(counted) or "keine"))
+    if several:
+        return unknown(
+            f"{plural(len(several), 'Konto lässt', 'Konten lassen')} mehrere SSH-Schlüssel zu; ob sie mehreren "
+            "Personen gehören, ist nicht feststellbar.",
+            evidence + several,
+            "Je Person ein eigenes Konto anlegen. Gehören die Schlüssel einer Person (mehrere Geräte), die "
+            "Prüfung als Ausnahme mit dieser Begründung eintragen.",
+        )
+    if blocked:
+        evidence.append("Nicht einsehbar: " + ", ".join(blocked[:10]) + (" …" if len(blocked) > 10 else ""))
+        return unknown("Die zugelassenen SSH-Schlüssel sind nicht für alle Konten einsehbar.", evidence, NEEDS_ROOT)
+    password_login = [
+        key for key in ("passwordauthentication", "kbdinteractiveauthentication") if yes(sshd.get(key)) or sshd.get(key) is None
+    ]
+    if password_login or not sshd.reliable("passwordauthentication"):
+        evidence.append("Anmeldung mit Passwort möglich oder nicht sicher ausgeschlossen: " + (", ".join(password_login) or "Konfiguration unvollständig lesbar"))
+        return unknown(
+            "SSH lässt die Anmeldung mit Passwort zu; ein von mehreren Personen genutztes Passwort wäre nicht erkennbar.",
+            evidence,
+            "Anmeldung nur mit Schlüssel erlauben (siehe Prüfung „ssh-nur-schluessel“).",
+        )
+    return passed("SSH nimmt nur Schlüssel an, und kein Konto lässt mehr als einen Schlüssel zu.", evidence)

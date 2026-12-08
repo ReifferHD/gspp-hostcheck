@@ -1,7 +1,7 @@
 # Grundschutz++-Prüfbericht: web01
 
 - **System:** Host web01 · Debian GNU/Linux 12
-- **Prüfzeitraum:** 2026-12-08T14:50:16+00:00 bis 2026-12-08T14:50:16+00:00
+- **Prüfzeitraum:** 2026-12-08T20:57:51+00:00 bis 2026-12-08T20:57:51+00:00
 - **Werkzeug:** gspp-hostcheck 0.1.0
 - **Katalog:** Anwenderkatalog Grundschutz++ des BSI, Stand 2026-11-19, Commit dc44ea4fb581 der Stand-der-Technik-Bibliothek (CC BY-SA 4.0)
 - **Konfiguration:** `examples/demo-server.ini`
@@ -11,16 +11,16 @@
 
 ## Zusammenfassung
 
-- **Prüfungen:** 20 erfüllt · 11 nicht erfüllt · 12 nicht feststellbar · 3 nicht anwendbar · 1 mit dokumentierter Ausnahme
-- **Anforderungen:** 11 mit gemessener Abweichung · 12 nicht feststellbar · 17 ohne gemessene Abweichung · 1 nicht anwendbar · 1 mit dokumentierter Ausnahme
+- **Prüfungen:** 21 erfüllt · 12 nicht erfüllt · 12 nicht feststellbar · 3 nicht anwendbar · 1 mit dokumentierter Ausnahme
+- **Anforderungen:** 12 mit gemessener Abweichung · 12 nicht feststellbar · 16 ohne gemessene Abweichung · 1 nicht anwendbar · 1 mit dokumentierter Ausnahme
 
 ## Ergebnis je Anforderung
 
 | Anforderung | Titel | Verbindlichkeit | Ergebnis der Messung | Abdeckung | Prüfungen |
 |---|---|---|---|---|---|
-| BER.3.10 | Anmeldeversuchsgrenze am System | SOLLTE | (✔) keine Abweichung gemessen | teilweise | `anmeldeversuche-begrenzt` |
+| BER.3.10 | Anmeldeversuchsgrenze am System | SOLLTE | (✘) Abweichung gemessen | teilweise | `anmeldeversuche-begrenzt`, `anmeldeversuche-lokal` |
 | BER.3.12 | Systemsperre bei Inaktivität | SOLLTE | (✔) keine Abweichung gemessen | teilweise | `sitzung-inaktivitaet` |
-| BER.3.16 | Keine Gruppenkonten | SOLLTE | (✔) keine Abweichung gemessen | teilweise | `ssh-root-login` |
+| BER.3.16 | Keine Gruppenkonten | SOLLTE | (✔) keine Abweichung gemessen | teilweise | `konten-gemeinsam-genutzt` |
 | BER.6.2 | Blockieren von Passwort Recycling | SOLLTE | (✘) Abweichung gemessen | teilweise | `passwort-wiederverwendung` |
 | BER.6.3 | Trivialpasswörter | SOLLTE | (✔) keine Abweichung gemessen | teilweise | `passwort-trivial` |
 | BER.6.5 | Anlassbezogene Passwortwechsel | SOLLTE | (✘) Abweichung gemessen | teilweise | `passwort-wechselzwang` |
@@ -64,6 +64,20 @@
 Je Anforderung steht, ob im gemessenen Teil eine Abweichung vorlag. „Erfüllt“ oder „nicht erfüllt“ heißt es nur, wo die Messung den Anforderungssatz vollständig entscheidet. Was eine Messung nicht sieht, steht bei der Prüfung unter „Nicht erfasst“.
 
 ## Ergebnis je Prüfung
+
+### ✘ Fehlgeschlagene Anmeldungen mit Passwort sperren das Konto vorübergehend
+
+- **Prüfung:** `anmeldeversuche-lokal`
+- **Ergebnis:** nicht erfüllt
+- **Befund:** Anmeldungen mit Passwort (Konsole, su, sudo) werden nach Fehlversuchen nicht gesperrt.
+- **Belege:**
+  - `PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login`
+- **Abhilfe:** pam_faillock aktivieren (RHEL: „authselect enable-feature with-faillock“; Debian/Ubuntu: pam_faillock in common-auth und common-account eintragen). Dabei eine zweite Sitzung offen halten; ein Fehler in PAM sperrt alle aus. Ist das System vor fremdem Zugang zur Konsole geschützt, kann die Abweichung als Ausnahme begründet werden.
+- **BER.3.10 Anmeldeversuchsgrenze am System** (SOLLTE, Stufe normal-SdT)
+  - Anforderungssatz: „Berechtigung für IT-Systeme SOLLTE weitere Anmeldeversuche nach Erreichen von {einem maximalen Schwellwert an} fehlgeschlagenen Versuchen vorübergehend blockieren.“
+  - Abdeckung: teilweise; Grundlage: Wortlaut/Hinweis des BSI
+  - Begründung: Der Hinweis bezieht die Anforderung ausdrücklich auch auf die lokale Anmeldung. Ein Dienst, der Absender-Adressen sperrt, greift dort nicht. Geprüft wird, ob PAM das Konto nach Fehlversuchen vorübergehend sperrt (pam_faillock); das gilt für Konsole, su, sudo und Passwort-Anmeldungen über PAM-Dienste.
+  - Nicht erfasst: Den konkreten Schwellwert der Institution, Bildschirmsperren grafischer Oberflächen mit eigener Zählung und Anmeldungen, die PAM umgehen.
 
 ### ✘ DNS-Anfragen werden verschlüsselt übertragen
 
@@ -277,8 +291,8 @@ Je Anforderung steht, ob im gemessenen Teil eine Abweichung vorlag. „Erfüllt�
 - **KONF.7.14 Code-Signierung im Betriebssystemkern** (SOLLTE, Stufe normal-SdT)
   - Anforderungssatz: „Konfiguration für IT-Systeme SOLLTE die Signaturprüfung für nachladbaren Code im Kernelmodus aktivieren.“
   - Abdeckung: voll; Grundlage: Wortlaut/Hinweis des BSI
-  - Begründung: Die Anforderung verlangt, die Signaturprüfung für nachladbaren Code im Kernelmodus zu aktivieren; der Hinweis nennt die erzwungene Signaturprüfung von Kernelmodulen unter Linux. Geprüft wird, ob der Kernel unsignierte Module abweist.
-  - Nicht erfasst: Der Anforderungssatz verlangt das Einschalten der Prüfung; das wird vollständig gemessen. Nicht bewertet wird, welche Signaturschlüssel der Kernel als vertrauenswürdig führt (laut Hinweis maßgeblich für die Schutzwirkung). eBPF-Programme sind keine Kernelmodule und werden von dieser Prüfung nicht erfasst.
+  - Begründung: Die Anforderung verlangt, die Signaturprüfung für nachladbaren Code im Kernelmodus zu aktivieren; der Hinweis nennt als Umsetzung die erzwungene Signaturprüfung von Kernelmodulen unter Linux. Geprüft wird, ob der Kernel unsignierte Module abweist.
+  - Nicht erfasst: Der Anforderungssatz verlangt das Einschalten der Prüfung; das wird vollständig gemessen. Nicht bewertet wird, welche Signaturschlüssel der Kernel als vertrauenswürdig führt (laut Hinweis maßgeblich für die Schutzwirkung); der Beleg listet sie auf. eBPF-Programme sind keine Kernelmodule und werden nicht signaturgeprüft; der Beleg nennt, ob unprivilegierte Prozesse sie laden dürfen.
 
 ### ? Auf dem Netz lauschen nur benötigte Dienste und keine Altprotokolle
 
@@ -391,30 +405,32 @@ Je Anforderung steht, ob im gemessenen Teil eine Abweichung vorlag. „Erfüllt�
 
 - **Prüfung:** `angriffserkennung`
 - **Ergebnis:** erfüllt
-- **Befund:** Erkennungssystem aktiv: fail2ban
+- **Befund:** Überwacht werden nur Anmeldeversuche (fail2ban); andere Angriffe erkennt dieser Dienst nicht.
 - **Art:** Suche nach bekannten Produkten oder Mustern; ein Negativbefund ist ein Indiz.
 - **Belege:**
   - `Aktive Units: fail2ban.service`
+  - `fail2ban, aktivierte Jails: sshd`
+  - `Reichweite: nur fehlgeschlagene Anmeldungen an den überwachten Diensten.`
 - **DET.4.2 Automatische Angriffserkennung** (SOLLTE, Stufe normal-SdT)
   - Anforderungssatz: „Detektion für IT-Systeme SOLLTE diese auf Anzeichen für Angriffe durch {einen automatisierten Mechanismus} überwachen.“
   - Abdeckung: teilweise; Grundlage: Wortlaut/Hinweis des BSI
-  - Begründung: Die Anforderung verlangt, IT-Systeme durch einen automatisierten Mechanismus auf Anzeichen für Angriffe zu überwachen; der Hinweis nennt netz- und hostbasierte Erkennungssysteme. Geprüft wird, ob ein bekanntes Erkennungssystem auf dem Host läuft.
-  - Nicht erfasst: Netzbasierte Erkennung außerhalb des Hosts, nicht gelistete Produkte, die Güte der Regeln und ob Alarme ausgewertet werden.
+  - Begründung: Die Anforderung verlangt, IT-Systeme durch einen automatisierten Mechanismus auf Anzeichen für Angriffe zu überwachen; der Hinweis nennt netz- und hostbasierte Erkennungssysteme und lässt bereits vorhandene Mechanismen zu. Geprüft wird, ob ein bekanntes Erkennungssystem auf dem Host läuft. Dienste, die nur fehlgeschlagene Anmeldungen auswerten (fail2ban, sshguard), zählen als Mechanismus; der Befund weist ihre begrenzte Reichweite aus.
+  - Nicht erfasst: Netzbasierte Erkennung außerhalb des Hosts, nicht gelistete Produkte, die Güte der Regeln und ob Alarme ausgewertet werden. Läuft nur fail2ban oder sshguard, bleiben alle Angriffe ohne fehlgeschlagene Anmeldung unerkannt.
 
-### ✔ Fehlgeschlagene Anmeldeversuche führen zu einer vorübergehenden Sperre
+### ✔ Fehlgeschlagene Anmeldeversuche über das Netz führen zu einer vorübergehenden Sperre
 
 - **Prüfung:** `anmeldeversuche-begrenzt`
 - **Ergebnis:** erfüllt
-- **Befund:** Sperre nach Fehlversuchen eingerichtet: fail2ban.service
+- **Befund:** Sperre nach Fehlversuchen über das Netz eingerichtet: fail2ban (Jails: sshd)
 - **Belege:**
   - `PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login`
-  - `Aktiv: fail2ban.service`
+  - `fail2ban läuft, aktivierte Jails: sshd`
   - `sshd MaxAuthTries = 6 (begrenzt Versuche je Verbindung, sperrt nicht)`
 - **BER.3.10 Anmeldeversuchsgrenze am System** (SOLLTE, Stufe normal-SdT)
   - Anforderungssatz: „Berechtigung für IT-Systeme SOLLTE weitere Anmeldeversuche nach Erreichen von {einem maximalen Schwellwert an} fehlgeschlagenen Versuchen vorübergehend blockieren.“
   - Abdeckung: teilweise; Grundlage: Wortlaut/Hinweis des BSI
-  - Begründung: Die Anforderung verlangt, weitere Anmeldeversuche nach einem Schwellwert vorübergehend zu blockieren. Geprüft wird, ob pam_faillock (lokal und über PAM-Dienste) oder ein Dienst, der Angreifer-Adressen sperrt (fail2ban, CrowdSec, sshguard), eingerichtet ist.
-  - Nicht erfasst: Den konkreten Schwellwert der Institution, Anmeldungen an Anwendungen (BER.3.11) und Authentifizierung, die PAM umgeht (SSH-Schlüssel).
+  - Begründung: Die Anforderung verlangt, weitere Anmeldeversuche nach einem Schwellwert vorübergehend zu blockieren; der Hinweis nennt neben der lokalen Anmeldung den Zugriff über Fernwartungsprotokolle. Geprüft wird für Anmeldungen über das Netz, ob pam_faillock greift oder ein Dienst mit mindestens einer aktivierten Regel Angreifer-Adressen sperrt (fail2ban, CrowdSec, sshguard).
+  - Nicht erfasst: Den konkreten Schwellwert der Institution, Anmeldungen an Anwendungen (BER.3.11) und welche Dienste ein Adresssperr-Dienst überwacht. Ein solcher Dienst sperrt Absender-Adressen, keine Konten: Versuche von vielen Adressen greifen weiter. Die lokale Anmeldung bewertet die Prüfung „anmeldeversuche-lokal“.
 
 ### ✔ Eine automatische Datensicherung ist eingerichtet
 
@@ -487,6 +503,20 @@ Je Anforderung steht, ob im gemessenen Teil eine Abweichung vorlag. „Erfüllt�
   - Abdeckung: teilweise; Grundlage: Auslegung des Projekts
   - Begründung: Die Anforderung verlangt, Systemfunktionen zum Schutz vor der Ausnutzung bekannter Lücken zu aktivieren, und nennt Beispiele anderer Betriebssysteme. Unter Linux entsprechen dem die geprüften sysctl-Schalter, die gängige Angriffstechniken erschweren.
   - Nicht erfasst: Weitere Schutzfunktionen (Lockdown, seccomp, SELinux/AppArmor) und ob laufende Programme mit Schutzmechanismen gebaut wurden. Die Auswahl der Schalter ist eine Auslegung dieses Projekts.
+
+### ✔ Kein Konto lässt erkennbar mehrere Personen über SSH herein
+
+- **Prüfung:** `konten-gemeinsam-genutzt`
+- **Ergebnis:** erfüllt
+- **Befund:** SSH nimmt nur Schlüssel an, und kein Konto lässt mehr als einen Schlüssel zu.
+- **Belege:**
+  - `sshd authorizedkeysfile = .ssh/authorized_keys .ssh/authorized_keys2`
+  - `Konten mit zugelassenen SSH-Schlüsseln (Anzahl): keine`
+- **BER.3.16 Keine Gruppenkonten** (SOLLTE, Stufe normal-SdT)
+  - Anforderungssatz: „Berechtigung SOLLTE Gruppenkonten im Regelbetrieb untersagen.“
+  - Abdeckung: teilweise; Grundlage: Auslegung des Projekts
+  - Begründung: Ein Gruppenkonto ist laut Hinweis ein Zugangskonto, das mehrere natürliche Personen gemeinsam nutzen. Auf einem Linux-System zeigt sich das typischerweise daran, dass für ein Konto mehrere SSH-Schlüssel zugelassen sind. Geprüft wird, ob die Anmeldung über SSH nur mit Schlüssel möglich und je Konto höchstens ein Schlüssel zugelassen ist.
+  - Nicht erfasst: Wem ein Schlüssel gehört: Mehrere Geräte einer Person sehen aus wie mehrere Personen, ein weitergegebener Schlüssel wie eine. Ebenso geteilte Passwörter, die lokale Anmeldung, der Wechsel in ein gemeinsames Konto mit su oder sudo und Konten in Anwendungen. Ein Fund führt deshalb nur zu „nicht feststellbar“.
 
 ### ✔ Kein Konto lässt sich ohne Passwort anmelden
 
@@ -624,11 +654,6 @@ Je Anforderung steht, ob im gemessenen Teil eine Abweichung vorlag. „Erfüllt�
   - Abdeckung: teilweise; Grundlage: Auslegung des Projekts
   - Begründung: Die Anforderung verlangt, Fernwartungsfunktionen einzuschränken. Der direkte Zugang des Superusers ist die weitreichendste Fernwartungsfunktion eines Linux-Systems.
   - Nicht erfasst: Andere Fernwartungswege; ob nach der Anmeldung Rechte personenbezogen erweitert werden.
-- **BER.3.16 Keine Gruppenkonten** (SOLLTE, Stufe normal-SdT)
-  - Anforderungssatz: „Berechtigung SOLLTE Gruppenkonten im Regelbetrieb untersagen.“
-  - Abdeckung: teilweise; Grundlage: Auslegung des Projekts
-  - Begründung: „root“ ist keiner natürlichen Person zugeordnet. Melden sich mehrere Administrierende direkt als root an, wird es im Regelbetrieb zum Gruppenkonto im Sinne des Hinweises.
-  - Nicht erfasst: Ob root tatsächlich von mehreren Personen genutzt wird. Bei genau einer administrierenden Person kann die Abweichung begründet akzeptiert werden.
 
 ### ✔ Sicherheitsupdates werden automatisch installiert
 

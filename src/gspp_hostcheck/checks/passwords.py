@@ -6,6 +6,7 @@ from typing import Dict, List, Optional
 
 from ..registry import check
 from ..util.conf import find_pam_module, pam_arg, pam_lines, parse_keyvalue, systemd_conf
+from ..util.fail2ban import enabled_jails
 from ..util.sshd import load_sshd
 from ..util.systemd import any_unit_on
 from .accounts import _usable_hash, parse_shadow
@@ -16,6 +17,7 @@ from . import (
     WORDING,
     Mapping,
     failed,
+    not_applicable,
     passed,
     unknown,
 )
@@ -199,26 +201,12 @@ def password_rotation(sys, cfg):
     return passed("Kein Konto und keine Vorgabe erzwingt einen periodischen Passwortwechsel.", evidence)
 
 
-LOCKOUT_UNITS = ("fail2ban.service", "crowdsec.service", "sshguard.service")
+ADDRESS_GUARDS = ("fail2ban.service", "crowdsec.service", "sshguard.service")
+LOCKOUT_UNITS = ADDRESS_GUARDS  # früherer Name
 
 
-@check(
-    id="anmeldeversuche-begrenzt",
-    title="Fehlgeschlagene Anmeldeversuche führen zu einer vorübergehenden Sperre",
-    mappings=[
-        Mapping(
-            "BER.3.10",
-            PARTIAL,
-            WORDING,
-            "Die Anforderung verlangt, weitere Anmeldeversuche nach einem Schwellwert vorübergehend zu "
-            "blockieren. Geprüft wird, ob pam_faillock (lokal und über PAM-Dienste) oder ein Dienst, der "
-            "Angreifer-Adressen sperrt (fail2ban, CrowdSec, sshguard), eingerichtet ist.",
-            "Den konkreten Schwellwert der Institution, Anmeldungen an Anwendungen (BER.3.11) und "
-            "Authentifizierung, die PAM umgeht (SSH-Schlüssel).",
-        ),
-    ],
-)
-def login_attempt_limit(sys, cfg):
+def _pam_lockout(sys):
+    """(wirksame PAM-Mechanismen, Belege, ausgewertete Dateien)."""
     files, lines = _stack(sys, AUTH_STACKS)
     evidence: List[str] = []
     if files:
@@ -238,26 +226,99 @@ def login_attempt_limit(sys, cfg):
         evidence.append(f"pam_tally2 aktiv ({tally[0][0]}): deny = {deny or 'nicht gesetzt'}")
         if deny and deny != "0":
             mechanisms.append("pam_tally2")
-    on, units = any_unit_on(sys, LOCKOUT_UNITS)
-    if units:
-        evidence.append("Aktiv: " + ", ".join(units))
-        mechanisms += units
+    return mechanisms, evidence, files
+
+
+@check(
+    id="anmeldeversuche-begrenzt",
+    title="Fehlgeschlagene Anmeldeversuche über das Netz führen zu einer vorübergehenden Sperre",
+    mappings=[
+        Mapping(
+            "BER.3.10",
+            PARTIAL,
+            WORDING,
+            "Die Anforderung verlangt, weitere Anmeldeversuche nach einem Schwellwert vorübergehend zu "
+            "blockieren; der Hinweis nennt neben der lokalen Anmeldung den Zugriff über Fernwartungsprotokolle. "
+            "Geprüft wird für Anmeldungen über das Netz, ob pam_faillock greift oder ein Dienst mit mindestens "
+            "einer aktivierten Regel Angreifer-Adressen sperrt (fail2ban, CrowdSec, sshguard).",
+            "Den konkreten Schwellwert der Institution, Anmeldungen an Anwendungen (BER.3.11) und welche Dienste "
+            "ein Adresssperr-Dienst überwacht. Ein solcher Dienst sperrt Absender-Adressen, keine Konten: "
+            "Versuche von vielen Adressen greifen weiter. Die lokale Anmeldung bewertet die Prüfung "
+            "„anmeldeversuche-lokal“.",
+        ),
+    ],
+)
+def login_attempt_limit(sys, cfg):
+    mechanisms, evidence, files = _pam_lockout(sys)
+    on, units = any_unit_on(sys, ADDRESS_GUARDS)
+    for unit in units:
+        if unit != "fail2ban.service":
+            mechanisms.append(unit)
+            continue
+        jails = enabled_jails(sys)
+        if jails is None:
+            evidence.append("fail2ban läuft; die aktivierten Jails waren nicht feststellbar.")
+            mechanisms.append(unit)
+        elif jails:
+            evidence.append("fail2ban läuft, aktivierte Jails: " + ", ".join(jails))
+            mechanisms.append(f"fail2ban (Jails: {', '.join(jails)})")
+        else:
+            evidence.append("fail2ban läuft, aber kein Jail ist aktiviert: Es wird nichts gesperrt.")
+    others = [unit for unit in units if unit != "fail2ban.service"]
+    if others:
+        evidence.append("Aktiv: " + ", ".join(others))
     sshd = load_sshd(sys)
     if sshd is not None:
         evidence.append(
             f"sshd MaxAuthTries = {sshd.get('maxauthtries') or 'unbekannt'} (begrenzt Versuche je Verbindung, sperrt nicht)"
         )
     if mechanisms:
-        return passed("Sperre nach Fehlversuchen eingerichtet: " + ", ".join(mechanisms), evidence)
+        return passed("Sperre nach Fehlversuchen über das Netz eingerichtet: " + ", ".join(mechanisms), evidence)
     if not files and on is None:
         return unknown("Weder PAM-Konfiguration noch Dienstzustand auswertbar.", evidence)
     if on is None:
         evidence.append("Der Zustand von fail2ban, CrowdSec und sshguard war nicht feststellbar.")
     return failed(
-        "Es ist keine vorübergehende Sperre nach Fehlversuchen eingerichtet.",
+        "Es ist keine vorübergehende Sperre nach Fehlversuchen über das Netz eingerichtet.",
+        evidence,
+        "fail2ban mit einem Jail für die erreichbaren Dienste einrichten oder pam_faillock aktivieren.",
+    )
+
+
+@check(
+    id="anmeldeversuche-lokal",
+    title="Fehlgeschlagene Anmeldungen mit Passwort sperren das Konto vorübergehend",
+    mappings=[
+        Mapping(
+            "BER.3.10",
+            PARTIAL,
+            WORDING,
+            "Der Hinweis bezieht die Anforderung ausdrücklich auch auf die lokale Anmeldung. Ein Dienst, der "
+            "Absender-Adressen sperrt, greift dort nicht. Geprüft wird, ob PAM das Konto nach Fehlversuchen "
+            "vorübergehend sperrt (pam_faillock); das gilt für Konsole, su, sudo und Passwort-Anmeldungen "
+            "über PAM-Dienste.",
+            "Den konkreten Schwellwert der Institution, Bildschirmsperren grafischer Oberflächen mit eigener "
+            "Zählung und Anmeldungen, die PAM umgehen.",
+        ),
+    ],
+)
+def login_attempt_limit_local(sys, cfg):
+    mechanisms, evidence, files = _pam_lockout(sys)
+    if mechanisms:
+        return passed("PAM sperrt das Konto nach Fehlversuchen: " + ", ".join(mechanisms), evidence)
+    if not files:
+        return unknown("Die PAM-Konfiguration war nicht auswertbar.", evidence)
+    shadow = parse_shadow(sys)
+    if shadow is not None and not any(_usable_hash(fields[1]) for fields in shadow if len(fields) > 1):
+        evidence.append("/etc/shadow: Kein Konto hat ein Passwort, mit dem man sich anmelden kann.")
+        return not_applicable("Kein Konto hat ein Passwort; eine Anmeldung mit Passwort ist nicht möglich.", evidence)
+    return failed(
+        "Anmeldungen mit Passwort (Konsole, su, sudo) werden nach Fehlversuchen nicht gesperrt.",
         evidence,
         "pam_faillock aktivieren (RHEL: „authselect enable-feature with-faillock“; Debian/Ubuntu: pam_faillock "
-        "in common-auth eintragen) oder fail2ban für erreichbare Dienste einrichten.",
+        "in common-auth und common-account eintragen). Dabei eine zweite Sitzung offen halten; ein Fehler in "
+        "PAM sperrt alle aus. Ist das System vor fremdem Zugang zur Konsole geschützt, kann die Abweichung "
+        "als Ausnahme begründet werden.",
     )
 
 

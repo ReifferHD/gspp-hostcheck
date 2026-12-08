@@ -11,15 +11,15 @@ Die Zuordnung ist die Einschätzung dieses Projekts und nicht vom BSI geprüft. 
 - **Grundlage Wortlaut:** Der Anforderungssatz oder der Umsetzungshinweis des BSI nennt das Geprüfte.
 - **Grundlage Auslegung:** Das Projekt leitet die Prüfung aus dem Zweck der Anforderung ab.
 
-Stand: 48 Prüfungen zu 43 Anforderungen.
+Stand: 50 Prüfungen zu 43 Anforderungen.
 
 ## Übersicht
 
 | Anforderung | Titel | Verbindlichkeit | Prüfungen |
 |---|---|---|---|
-| [BER.3.10](#ber310) | Anmeldeversuchsgrenze am System | SOLLTE | `anmeldeversuche-begrenzt` |
+| [BER.3.10](#ber310) | Anmeldeversuchsgrenze am System | SOLLTE | `anmeldeversuche-begrenzt`, `anmeldeversuche-lokal` |
 | [BER.3.12](#ber312) | Systemsperre bei Inaktivität | SOLLTE | `sitzung-inaktivitaet` |
-| [BER.3.16](#ber316) | Keine Gruppenkonten | SOLLTE | `ssh-root-login` |
+| [BER.3.16](#ber316) | Keine Gruppenkonten | SOLLTE | `konten-gemeinsam-genutzt` |
 | [BER.5.10](#ber510) | Zugriffsbeschränkung pro IT-System | SOLLTE | `authentifizierungsmittel-dateirechte` |
 | [BER.6.2](#ber62) | Blockieren von Passwort Recycling | SOLLTE | `passwort-wiederverwendung` |
 | [BER.6.3](#ber63) | Trivialpasswörter | SOLLTE | `passwort-trivial` |
@@ -69,11 +69,17 @@ Stand: 48 Prüfungen zu 43 Anforderungen.
 
 > Berechtigung für IT-Systeme SOLLTE weitere Anmeldeversuche nach Erreichen von {einem maximalen Schwellwert an} fehlgeschlagenen Versuchen vorübergehend blockieren.
 
-**`anmeldeversuche-begrenzt`** — Fehlgeschlagene Anmeldeversuche führen zu einer vorübergehenden Sperre
+**`anmeldeversuche-begrenzt`** — Fehlgeschlagene Anmeldeversuche über das Netz führen zu einer vorübergehenden Sperre
 
 - Abdeckung: teilweise · Grundlage: Wortlaut
-- Begründung: Die Anforderung verlangt, weitere Anmeldeversuche nach einem Schwellwert vorübergehend zu blockieren. Geprüft wird, ob pam_faillock (lokal und über PAM-Dienste) oder ein Dienst, der Angreifer-Adressen sperrt (fail2ban, CrowdSec, sshguard), eingerichtet ist.
-- Nicht erfasst: Den konkreten Schwellwert der Institution, Anmeldungen an Anwendungen (BER.3.11) und Authentifizierung, die PAM umgeht (SSH-Schlüssel).
+- Begründung: Die Anforderung verlangt, weitere Anmeldeversuche nach einem Schwellwert vorübergehend zu blockieren; der Hinweis nennt neben der lokalen Anmeldung den Zugriff über Fernwartungsprotokolle. Geprüft wird für Anmeldungen über das Netz, ob pam_faillock greift oder ein Dienst mit mindestens einer aktivierten Regel Angreifer-Adressen sperrt (fail2ban, CrowdSec, sshguard).
+- Nicht erfasst: Den konkreten Schwellwert der Institution, Anmeldungen an Anwendungen (BER.3.11) und welche Dienste ein Adresssperr-Dienst überwacht. Ein solcher Dienst sperrt Absender-Adressen, keine Konten: Versuche von vielen Adressen greifen weiter. Die lokale Anmeldung bewertet die Prüfung „anmeldeversuche-lokal“.
+
+**`anmeldeversuche-lokal`** — Fehlgeschlagene Anmeldungen mit Passwort sperren das Konto vorübergehend
+
+- Abdeckung: teilweise · Grundlage: Wortlaut
+- Begründung: Der Hinweis bezieht die Anforderung ausdrücklich auch auf die lokale Anmeldung. Ein Dienst, der Absender-Adressen sperrt, greift dort nicht. Geprüft wird, ob PAM das Konto nach Fehlversuchen vorübergehend sperrt (pam_faillock); das gilt für Konsole, su, sudo und Passwort-Anmeldungen über PAM-Dienste.
+- Nicht erfasst: Den konkreten Schwellwert der Institution, Bildschirmsperren grafischer Oberflächen mit eigener Zählung und Anmeldungen, die PAM umgehen.
 
 ### BER.3.12
 
@@ -94,11 +100,11 @@ Stand: 48 Prüfungen zu 43 Anforderungen.
 
 > Berechtigung SOLLTE Gruppenkonten im Regelbetrieb untersagen.
 
-**`ssh-root-login`** — Kein direkter Root-Login über SSH
+**`konten-gemeinsam-genutzt`** — Kein Konto lässt erkennbar mehrere Personen über SSH herein
 
 - Abdeckung: teilweise · Grundlage: Auslegung
-- Begründung: „root“ ist keiner natürlichen Person zugeordnet. Melden sich mehrere Administrierende direkt als root an, wird es im Regelbetrieb zum Gruppenkonto im Sinne des Hinweises.
-- Nicht erfasst: Ob root tatsächlich von mehreren Personen genutzt wird. Bei genau einer administrierenden Person kann die Abweichung begründet akzeptiert werden.
+- Begründung: Ein Gruppenkonto ist laut Hinweis ein Zugangskonto, das mehrere natürliche Personen gemeinsam nutzen. Auf einem Linux-System zeigt sich das typischerweise daran, dass für ein Konto mehrere SSH-Schlüssel zugelassen sind. Geprüft wird, ob die Anmeldung über SSH nur mit Schlüssel möglich und je Konto höchstens ein Schlüssel zugelassen ist.
+- Nicht erfasst: Wem ein Schlüssel gehört: Mehrere Geräte einer Person sehen aus wie mehrere Personen, ein weitergegebener Schlüssel wie eine. Ebenso geteilte Passwörter, die lokale Anmeldung, der Wechsel in ein gemeinsames Konto mit su oder sudo und Konten in Anwendungen. Ein Fund führt deshalb nur zu „nicht feststellbar“.
 
 ### BER.5.10
 
@@ -244,8 +250,8 @@ Stand: 48 Prüfungen zu 43 Anforderungen.
 **`angriffserkennung`** — Ein automatischer Mechanismus überwacht das System auf Angriffe
 
 - Abdeckung: teilweise · Grundlage: Wortlaut · Indiz (Suche nach bekannten Produkten)
-- Begründung: Die Anforderung verlangt, IT-Systeme durch einen automatisierten Mechanismus auf Anzeichen für Angriffe zu überwachen; der Hinweis nennt netz- und hostbasierte Erkennungssysteme. Geprüft wird, ob ein bekanntes Erkennungssystem auf dem Host läuft.
-- Nicht erfasst: Netzbasierte Erkennung außerhalb des Hosts, nicht gelistete Produkte, die Güte der Regeln und ob Alarme ausgewertet werden.
+- Begründung: Die Anforderung verlangt, IT-Systeme durch einen automatisierten Mechanismus auf Anzeichen für Angriffe zu überwachen; der Hinweis nennt netz- und hostbasierte Erkennungssysteme und lässt bereits vorhandene Mechanismen zu. Geprüft wird, ob ein bekanntes Erkennungssystem auf dem Host läuft. Dienste, die nur fehlgeschlagene Anmeldungen auswerten (fail2ban, sshguard), zählen als Mechanismus; der Befund weist ihre begrenzte Reichweite aus.
+- Nicht erfasst: Netzbasierte Erkennung außerhalb des Hosts, nicht gelistete Produkte, die Güte der Regeln und ob Alarme ausgewertet werden. Läuft nur fail2ban oder sshguard, bleiben alle Angriffe ohne fehlgeschlagene Anmeldung unerkannt.
 
 ### DET.5.10
 
@@ -553,8 +559,8 @@ Stand: 48 Prüfungen zu 43 Anforderungen.
 **`kernel-modulsignatur`** — Der Kernel lädt nur signierte Module
 
 - Abdeckung: voll · Grundlage: Wortlaut
-- Begründung: Die Anforderung verlangt, die Signaturprüfung für nachladbaren Code im Kernelmodus zu aktivieren; der Hinweis nennt die erzwungene Signaturprüfung von Kernelmodulen unter Linux. Geprüft wird, ob der Kernel unsignierte Module abweist.
-- Nicht erfasst: Der Anforderungssatz verlangt das Einschalten der Prüfung; das wird vollständig gemessen. Nicht bewertet wird, welche Signaturschlüssel der Kernel als vertrauenswürdig führt (laut Hinweis maßgeblich für die Schutzwirkung). eBPF-Programme sind keine Kernelmodule und werden von dieser Prüfung nicht erfasst.
+- Begründung: Die Anforderung verlangt, die Signaturprüfung für nachladbaren Code im Kernelmodus zu aktivieren; der Hinweis nennt als Umsetzung die erzwungene Signaturprüfung von Kernelmodulen unter Linux. Geprüft wird, ob der Kernel unsignierte Module abweist.
+- Nicht erfasst: Der Anforderungssatz verlangt das Einschalten der Prüfung; das wird vollständig gemessen. Nicht bewertet wird, welche Signaturschlüssel der Kernel als vertrauenswürdig führt (laut Hinweis maßgeblich für die Schutzwirkung); der Beleg listet sie auf. eBPF-Programme sind keine Kernelmodule und werden nicht signaturgeprüft; der Beleg nennt, ob unprivilegierte Prozesse sie laden dürfen.
 
 ### KONF.7.15
 

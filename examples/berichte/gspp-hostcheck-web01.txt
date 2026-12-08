@@ -1,7 +1,16 @@
 gspp-hostcheck 0.1.0 · Host web01 · Debian GNU/Linux 12
-Geprüft: 2026-12-08T14:50:16+00:00 · Katalog: Anwenderkatalog Grundschutz++ des BSI, Stand 2026-11-19, Commit dc44ea4fb581 der Stand-der-Technik-Bibliothek (CC BY-SA 4.0)
+Geprüft: 2026-12-08T20:57:51+00:00 · Katalog: Anwenderkatalog Grundschutz++ des BSI, Stand 2026-11-19, Commit dc44ea4fb581 der Stand-der-Technik-Bibliothek (CC BY-SA 4.0)
 Hinweis: Geprüft wurde das Dateisystem unter examples/demo-server ohne Kommandos; Laufzeitzustände
 fehlen.
+
+✘ nicht erfüllt        anmeldeversuche-lokal
+    Anmeldungen mit Passwort (Konsole, su, sudo) werden nach Fehlversuchen nicht gesperrt.
+    Anforderung: BER.3.10 (SOLLTE, teilweise)
+    Beleg: PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login
+    Abhilfe: pam_faillock aktivieren (RHEL: „authselect enable-feature with-faillock“;
+    Debian/Ubuntu: pam_faillock in common-auth und common-account eintragen). Dabei eine zweite
+    Sitzung offen halten; ein Fehler in PAM sperrt alle aus. Ist das System vor fremdem Zugang zur
+    Konsole geschützt, kann die Abweichung als Ausnahme begründet werden.
 
 ✘ nicht erfüllt        dns-verschluesselung
     Der Systemresolver sendet DNS-Anfragen unverschlüsselt an die eingetragenen Server.
@@ -170,15 +179,17 @@ A nicht erfüllt (Ausnahme dokumentiert) schadcode-echtzeit
     Abhilfe: Am laufenden System erneut prüfen.
 
 ✔ erfüllt              angriffserkennung
-    Erkennungssystem aktiv: fail2ban
+    Überwacht werden nur Anmeldeversuche (fail2ban); andere Angriffe erkennt dieser Dienst nicht.
     Anforderung: DET.4.2 (SOLLTE, teilweise)
     Beleg: Aktive Units: fail2ban.service
+    Beleg: fail2ban, aktivierte Jails: sshd
+    Beleg: Reichweite: nur fehlgeschlagene Anmeldungen an den überwachten Diensten.
 
 ✔ erfüllt              anmeldeversuche-begrenzt
-    Sperre nach Fehlversuchen eingerichtet: fail2ban.service
+    Sperre nach Fehlversuchen über das Netz eingerichtet: fail2ban (Jails: sshd)
     Anforderung: BER.3.10 (SOLLTE, teilweise)
     Beleg: PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login
-    Beleg: Aktiv: fail2ban.service
+    Beleg: fail2ban läuft, aktivierte Jails: sshd
     Beleg: sshd MaxAuthTries = 6 (begrenzt Versuche je Verbindung, sperrt nicht)
 
 ✔ erfüllt              datensicherung-automatisch
@@ -217,6 +228,12 @@ A nicht erfüllt (Ausnahme dokumentiert) schadcode-echtzeit
     sysctl-Dateien)
     Beleg: fs.protected_hardlinks = 1 (erwartet 1; Schutz vor Hardlink-Angriffen; Quelle:
     sysctl-Dateien)
+
+✔ erfüllt              konten-gemeinsam-genutzt
+    SSH nimmt nur Schlüssel an, und kein Konto lässt mehr als einen Schlüssel zu.
+    Anforderung: BER.3.16 (SOLLTE, teilweise)
+    Beleg: sshd authorizedkeysfile = .ssh/authorized_keys .ssh/authorized_keys2
+    Beleg: Konten mit zugelassenen SSH-Schlüsseln (Anzahl): keine
 
 ✔ erfüllt              konten-leeres-passwort
     Kein Konto hat ein leeres Passwort.
@@ -271,7 +288,7 @@ A nicht erfüllt (Ausnahme dokumentiert) schadcode-echtzeit
 
 ✔ erfüllt              ssh-root-login
     Direkter Root-Login über SSH ist abgeschaltet.
-    Anforderung: KONF.4.4 (SOLLTE, teilweise), BER.3.16 (SOLLTE, teilweise)
+    Anforderung: KONF.4.4 (SOLLTE, teilweise)
     Beleg: sshd permitrootlogin = no (Quelle: Konfigurationsdateien)
 
 ✔ erfüllt              updates-automatische-installation
@@ -314,8 +331,8 @@ A nicht erfüllt (Ausnahme dokumentiert) schadcode-echtzeit
     ClamAV ist nicht installiert; andere Produkte aktualisieren sich über ihren Agenten.
     Anforderung: KONF.7.6 (SOLLTE, teilweise)
 
-Prüfungen:     20 erfüllt · 11 nicht erfüllt · 12 nicht feststellbar · 3 nicht anwendbar · 1 mit dokumentierter Ausnahme
-Anforderungen: 11 mit gemessener Abweichung · 12 nicht feststellbar · 17 ohne gemessene Abweichung · 1 nicht anwendbar · 1 mit dokumentierter Ausnahme
+Prüfungen:     21 erfüllt · 12 nicht erfüllt · 12 nicht feststellbar · 3 nicht anwendbar · 1 mit dokumentierter Ausnahme
+Anforderungen: 12 mit gemessener Abweichung · 12 nicht feststellbar · 16 ohne gemessene Abweichung · 1 nicht anwendbar · 1 mit dokumentierter Ausnahme
 Je Anforderung steht, ob im gemessenen Teil eine Abweichung vorlag. „Erfüllt“ oder „nicht erfüllt“
 heißt es nur, wo die Messung den Anforderungssatz vollständig entscheidet. Was eine Messung nicht
 sieht, steht bei der Prüfung unter „Nicht erfasst“.

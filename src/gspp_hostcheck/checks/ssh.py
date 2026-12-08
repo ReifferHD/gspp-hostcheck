@@ -155,15 +155,6 @@ def ssh_key_only(sys, cfg):
             "Superusers ist die weitreichendste Fernwartungsfunktion eines Linux-Systems.",
             "Andere Fernwartungswege; ob nach der Anmeldung Rechte personenbezogen erweitert werden.",
         ),
-        Mapping(
-            "BER.3.16",
-            PARTIAL,
-            INTERPRETATION,
-            "„root“ ist keiner natürlichen Person zugeordnet. Melden sich mehrere Administrierende direkt als "
-            "root an, wird es im Regelbetrieb zum Gruppenkonto im Sinne des Hinweises.",
-            "Ob root tatsächlich von mehreren Personen genutzt wird. Bei genau einer administrierenden "
-            "Person kann die Abweichung begründet akzeptiert werden.",
-        ),
     ],
 )
 def ssh_root_login(sys, cfg):

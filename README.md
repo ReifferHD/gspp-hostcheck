@@ -42,7 +42,7 @@ gspp-hostcheck 0.1.0 · Host web01 · Debian GNU/Linux 12 · Kernel 6.1.0-28-amd
 – nicht anwendbar      docker-api · Docker ist auf diesem System nicht installiert.
 ```
 
-Stand: 48 Prüfungen zu 43 Anforderungen des Anwenderkatalogs (Katalogstand 19.11.2026). Version
+Stand: 50 Prüfungen zu 43 Anforderungen des Anwenderkatalogs (Katalogstand 19.11.2026). Version
 0.1.0 ist eine erste Fassung; siehe [Grenzen](#grenzen).
 
 **In English:** gspp-hostcheck is a read-only command-line tool that checks a Linux host against
@@ -125,9 +125,9 @@ laufen, das die Liste nicht kennt.
 
 | Bereich | Beispiele | Anforderungen |
 |---|---|---|
-| Fernzugang (SSH) | Root-Login, Passwort-Anmeldung, Weiterleitungen, veraltete Kryptoverfahren, Hostschlüssel | KONF.4.3, KONF.4.4, KONF.4.1.1, KONF.2.2, BER.7.2, BER.3.16 |
-| Konten und Rechte | leere Passwörter, UID 0, sudo ohne Passwort, Dateirechte von Schlüsseln und Hashes | KONF.5.1, KONF.6.4, BER.5.10 |
-| Passwörter und Sitzungen | Trivialpasswörter, Wiederverwendung, erzwungener Wechsel, Sperre nach Fehlversuchen, Inaktivität | BER.6.2, BER.6.3, BER.6.5, BER.3.10, BER.3.12 |
+| Fernzugang (SSH) | Root-Login, Passwort-Anmeldung, Weiterleitungen, veraltete Kryptoverfahren, Hostschlüssel | KONF.4.3, KONF.4.4, KONF.4.1.1, KONF.2.2, BER.7.2 |
+| Konten und Rechte | leere Passwörter, UID 0, sudo ohne Passwort, mehrere SSH-Schlüssel je Konto, Dateirechte von Schlüsseln und Hashes | KONF.5.1, KONF.6.4, BER.3.16, BER.5.10 |
+| Passwörter und Sitzungen | Trivialpasswörter, Wiederverwendung, erzwungener Wechsel, Sperre nach Fehlversuchen (über das Netz und lokal), Inaktivität | BER.6.2, BER.6.3, BER.6.5, BER.3.10, BER.3.12 |
 | Updates | automatische Suche und Installation, ausstehende Sicherheitsupdates, ausstehender Neustart | KONF.8.1, KONF.8.1.1, DET.5.10 |
 | Netz | lokale Firewall ein- und ausgehend, offene Ports, DNS-Server und DNS-Verschlüsselung, Zeitquellen | KONF.7.15, KONF.2.4, KONF.4.2, KONF.4.2.1, KONF.4.5 |
 | Protokollierung | dauerhafte Speicherung, Anmeldungen, Befehle, Speicherplatz, Schutz vor Veränderung | DET.3.2, DET.3.2.1, DET.3.2.2, DET.3.2.4, DET.3.6, DET.3.7 |

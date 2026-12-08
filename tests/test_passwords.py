@@ -96,6 +96,53 @@ def test_lockout_by_fail2ban():
     files = enable(pam(), "fail2ban.service")
     result = run("anmeldeversuche-begrenzt", files)
     assert result.status is Status.PASS and "fail2ban" in result.summary
+    assert any("nicht feststellbar" in line for line in result.evidence)
+
+
+def test_fail2ban_counts_only_with_an_enabled_jail():
+    jail_conf = "[INCLUDES]\nbefore = paths-debian.conf\n[DEFAULT]\nenabled = false\nbanaction = %(banaction_allports)s\n[sshd]\nport = ssh\n[nginx-http-auth]\nport = http,https\n"
+    idle = enable(pam(**{"/etc/fail2ban/jail.conf": jail_conf}), "fail2ban.service")
+    result = run("anmeldeversuche-begrenzt", idle)
+    assert result.status is Status.FAIL
+    assert any("kein Jail" in line for line in result.evidence)
+
+    active = dict(idle)
+    active["/etc/fail2ban/jail.local"] = "[DEFAULT]\nbantime = 1h\n[sshd]\nenabled = true\nbackend = systemd\n"
+    result = run("anmeldeversuche-begrenzt", active)
+    assert result.status is Status.PASS and "Jails: sshd" in result.summary
+
+    overridden = dict(active)
+    overridden["/etc/fail2ban/jail.d/zz.local"] = "[sshd]\nenabled = false\n"
+    assert run("anmeldeversuche-begrenzt", overridden).status is Status.FAIL
+
+
+def test_enabled_jails_order_and_broken_config():
+    from gspp_hostcheck.system import FakeSystem
+    from gspp_hostcheck.util.fail2ban import enabled_jails
+
+    assert enabled_jails(FakeSystem(files={})) is None
+    debian = {"/etc/fail2ban/jail.conf": "[DEFAULT]\nenabled = false\n[sshd]\n[recidive]\n", "/etc/fail2ban/jail.d/defaults-debian.conf": "[sshd]\nenabled = true\n"}
+    assert enabled_jails(FakeSystem(files=debian)) == ["sshd"]
+    everything = {"/etc/fail2ban/jail.local": "[DEFAULT]\nenabled = true\n[sshd]\n[recidive]\nenabled = no\n"}
+    assert enabled_jails(FakeSystem(files=everything)) == ["sshd"]
+    assert enabled_jails(FakeSystem(files={"/etc/fail2ban/jail.local": "enabled = true\n"})) is None
+
+
+def test_local_lockout_needs_pam_and_address_bans_do_not_count():
+    with_password = {"/etc/shadow": ("root:*:19000::::::\nanna:$y$j9T$abc:19000::::::\n", 0o640)}
+    guarded = enable(pam(**with_password), "fail2ban.service")
+    result = run("anmeldeversuche-lokal", guarded)
+    assert result.status is Status.FAIL and "Ausnahme" in result.remediation
+    faillock = pam(auth="auth required pam_faillock.so preauth\nauth [default=die] pam_faillock.so authfail\n", **with_password)
+    assert run("anmeldeversuche-lokal", faillock).status is Status.PASS
+    assert run("anmeldeversuche-lokal", base_files()).status is Status.UNKNOWN
+
+
+def test_local_lockout_not_applicable_without_any_password():
+    locked = pam(**{"/etc/shadow": ("root:*:19000::::::\nanna:!:19000::::::\n", 0o640)})
+    assert run("anmeldeversuche-lokal", locked).status is Status.NA
+    unreadable = pam(**{"/etc/shadow": (None, 0o640)})
+    assert run("anmeldeversuche-lokal", unreadable, root=False).status is Status.FAIL
 
 
 def test_parse_seconds():

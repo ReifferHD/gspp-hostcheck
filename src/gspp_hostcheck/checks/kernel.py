@@ -189,6 +189,27 @@ def kernel_hardening(sys, cfg):
     return passed("Alle geprüften Schutzschalter sind gesetzt.", evidence)
 
 
+def _trust_anchor_evidence(sys) -> List[str]:
+    """Belege zu dem, was die Prüfung nicht bewertet: Vertrauensanker und eBPF."""
+    lines: List[str] = []
+    keys = sys.read("/proc/keys")
+    names: List[str] = []
+    for line in (keys or "").splitlines():
+        match = re.search(r"\sasymmetri\w*\s+(.+?)(?::\s+[0-9a-f]{8,})?(?::\s+X509\.|$)", line)
+        if match and match.group(1).strip() not in names:
+            names.append(match.group(1).strip())
+    if names:
+        shown = "; ".join(names[:8]) + (" …" if len(names) > 8 else "")
+        lines.append(f"Dem Kernel bekannte Signaturschlüssel ({len(names)}, nicht bewertet): {shown}")
+    else:
+        lines.append("Signaturschlüssel des Kernels nicht einsehbar (/proc/keys); die Vertrauensanker sind nicht bewertet.")
+    bpf = _sysctl(sys, "kernel.unprivileged_bpf_disabled")
+    if bpf is not None:
+        meaning = "eBPF nur für privilegierte Prozesse" if bpf in ("1", "2") else "eBPF auch für unprivilegierte Prozesse"
+        lines.append(f"kernel.unprivileged_bpf_disabled = {bpf} ({meaning}; eBPF-Programme werden nicht signaturgeprüft)")
+    return lines
+
+
 @check(
     id="kernel-modulsignatur",
     title="Der Kernel lädt nur signierte Module",
@@ -198,12 +219,13 @@ def kernel_hardening(sys, cfg):
             FULL,
             WORDING,
             "Die Anforderung verlangt, die Signaturprüfung für nachladbaren Code im Kernelmodus zu "
-            "aktivieren; der Hinweis nennt die erzwungene Signaturprüfung von Kernelmodulen unter Linux. "
-            "Geprüft wird, ob der Kernel unsignierte Module abweist.",
+            "aktivieren; der Hinweis nennt als Umsetzung die erzwungene Signaturprüfung von Kernelmodulen "
+            "unter Linux. Geprüft wird, ob der Kernel unsignierte Module abweist.",
             "Der Anforderungssatz verlangt das Einschalten der Prüfung; das wird vollständig gemessen. Nicht "
             "bewertet wird, welche Signaturschlüssel der Kernel als vertrauenswürdig führt (laut Hinweis "
-            "maßgeblich für die Schutzwirkung). eBPF-Programme sind keine Kernelmodule und werden von dieser "
-            "Prüfung nicht erfasst.",
+            "maßgeblich für die Schutzwirkung); der Beleg listet sie auf. eBPF-Programme sind keine "
+            "Kernelmodule und werden nicht signaturgeprüft; der Beleg nennt, ob unprivilegierte Prozesse sie "
+            "laden dürfen.",
         ),
     ],
 )
@@ -223,6 +245,7 @@ def kernel_module_signing(sys, cfg):
         evidence.append(f"kernel.modules_disabled = {disabled}")
     if enforce is None and lockdown is None and disabled is None:
         return unknown("Der Kernel stellt keine Angaben zur Modulsignatur bereit.")
+    evidence += _trust_anchor_evidence(sys)
     if enforce is not None and enforce.strip() == "Y":
         return passed("Der Kernel erzwingt signierte Module (sig_enforce).", evidence)
     if lockdown is not None and re.search(r"\[(integrity|confidentiality)\]", lockdown):

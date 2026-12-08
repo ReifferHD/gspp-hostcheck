@@ -207,8 +207,9 @@ def test_oscal_partial_measurements_stay_observations_with_statement_reference()
     root_login = observation("ssh-root-login")
     values = {(p["name"], p["value"]) for p in root_login["props"]}
     assert ("status", "nicht_erfuellt") in values
-    assert ("statement-id", "KONF.4.4_stm") in values and ("statement-id", "BER.3.16_stm") in values
-    statement = next(p for p in root_login["props"] if p["value"] == "BER.3.16_stm")
+    assert ("statement-id", "KONF.4.4_stm") in values
+    assert ("statement-id", "BER.3.16_stm") not in values
+    statement = next(p for p in root_login["props"] if p["value"] == "KONF.4.4_stm")
     assert "partial" in statement["remarks"] and "interpretation" in statement["remarks"]
     assert ("status", "erfuellt") in {(p["name"], p["value"]) for p in observation("ssh-nur-schluessel")["props"]}
 

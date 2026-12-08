@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="gspp-hostcheck web01" tests="47" failures="11" errors="0" skipped="15">
-<testsuite name="gspp-hostcheck web01" tests="47" failures="11" errors="0" skipped="15" timestamp="2026-12-08T17:22:43+00:00" hostname="web01">
+<testsuites name="gspp-hostcheck web01" tests="49" failures="12" errors="0" skipped="15">
+<testsuite name="gspp-hostcheck web01" tests="49" failures="12" errors="0" skipped="15" timestamp="2026-12-08T20:57:51+00:00" hostname="web01">
 <properties><property name="werkzeug" value="gspp-hostcheck 0.1.0"/><property name="katalog-commit" value="dc44ea4fb581"/><property name="hinweis" value="Dieser Bericht ist ein Hilfsmittel und weder Zertifikat noch Testat. Er zeigt, was sich auf dem geprüften System zum Prüfzeitpunkt messen ließ. Ob eine Anforderung des Grundschutz++ erfüllt ist, entscheidet die Institution im Rahmen ihres ISMS. Die Zuordnung von Prüfung zu Anforderung ist die Einschätzung dieses Projekts und nicht vom BSI geprüft."/></properties>
+<testcase classname="gspp-hostcheck.anmeldeversuche-lokal" name="Fehlgeschlagene Anmeldungen mit Passwort sperren das Konto vorübergehend"><properties><property name="check" value="anmeldeversuche-lokal"/><property name="anforderungen" value="BER.3.10"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Anmeldungen mit Passwort (Konsole, su, sudo) werden nach Fehlversuchen nicht gesperrt." type="nicht_erfuellt">Anmeldungen mit Passwort (Konsole, su, sudo) werden nach Fehlversuchen nicht gesperrt.
+Belege:
+  - PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login
+Abhilfe: pam_faillock aktivieren (RHEL: „authselect enable-feature with-faillock“; Debian/Ubuntu: pam_faillock in common-auth und common-account eintragen). Dabei eine zweite Sitzung offen halten; ein Fehler in PAM sperrt alle aus. Ist das System vor fremdem Zugang zur Konsole geschützt, kann die Abweichung als Ausnahme begründet werden.
+Anforderungen: BER.3.10</failure></testcase>
 <testcase classname="gspp-hostcheck.dns-verschluesselung" name="DNS-Anfragen werden verschlüsselt übertragen"><properties><property name="check" value="dns-verschluesselung"/><property name="anforderungen" value="KONF.4.2.1"/><property name="status" value="nicht_erfuellt"/></properties><failure message="Der Systemresolver sendet DNS-Anfragen unverschlüsselt an die eingetragenen Server." type="nicht_erfuellt">Der Systemresolver sendet DNS-Anfragen unverschlüsselt an die eingetragenen Server.
 Belege:
   - /etc/resolv.conf: 192.0.2.53, 192.0.2.54
@@ -98,14 +103,16 @@ Anforderungen: DET.5.10</system-out></testcase>
 <testcase classname="gspp-hostcheck.usb-einschraenkung" name="Der Anschluss von USB-Geräten ist eingeschränkt"><properties><property name="check" value="usb-einschraenkung"/><property name="anforderungen" value="KONF.3.7"/><property name="status" value="nicht_feststellbar"/></properties><skipped message="nicht feststellbar: Im Dateisystem ist keine USB-Einschränkung konfiguriert (USBGuard, Treibersperre); ob das System USB-Anschlüsse hat, ist ohne Laufzeitzustand nicht sichtbar."/><system-out>Im Dateisystem ist keine USB-Einschränkung konfiguriert (USBGuard, Treibersperre); ob das System USB-Anschlüsse hat, ist ohne Laufzeitzustand nicht sichtbar.
 Abhilfe: Am laufenden System erneut prüfen.
 Anforderungen: KONF.3.7</system-out></testcase>
-<testcase classname="gspp-hostcheck.angriffserkennung" name="Ein automatischer Mechanismus überwacht das System auf Angriffe"><properties><property name="check" value="angriffserkennung"/><property name="anforderungen" value="DET.4.2"/><property name="status" value="erfuellt"/></properties><system-out>Erkennungssystem aktiv: fail2ban
+<testcase classname="gspp-hostcheck.angriffserkennung" name="Ein automatischer Mechanismus überwacht das System auf Angriffe"><properties><property name="check" value="angriffserkennung"/><property name="anforderungen" value="DET.4.2"/><property name="status" value="erfuellt"/></properties><system-out>Überwacht werden nur Anmeldeversuche (fail2ban); andere Angriffe erkennt dieser Dienst nicht.
 Belege:
   - Aktive Units: fail2ban.service
+  - fail2ban, aktivierte Jails: sshd
+  - Reichweite: nur fehlgeschlagene Anmeldungen an den überwachten Diensten.
 Anforderungen: DET.4.2</system-out></testcase>
-<testcase classname="gspp-hostcheck.anmeldeversuche-begrenzt" name="Fehlgeschlagene Anmeldeversuche führen zu einer vorübergehenden Sperre"><properties><property name="check" value="anmeldeversuche-begrenzt"/><property name="anforderungen" value="BER.3.10"/><property name="status" value="erfuellt"/></properties><system-out>Sperre nach Fehlversuchen eingerichtet: fail2ban.service
+<testcase classname="gspp-hostcheck.anmeldeversuche-begrenzt" name="Fehlgeschlagene Anmeldeversuche über das Netz führen zu einer vorübergehenden Sperre"><properties><property name="check" value="anmeldeversuche-begrenzt"/><property name="anforderungen" value="BER.3.10"/><property name="status" value="erfuellt"/></properties><system-out>Sperre nach Fehlversuchen über das Netz eingerichtet: fail2ban (Jails: sshd)
 Belege:
   - PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login
-  - Aktiv: fail2ban.service
+  - fail2ban läuft, aktivierte Jails: sshd
   - sshd MaxAuthTries = 6 (begrenzt Versuche je Verbindung, sperrt nicht)
 Anforderungen: BER.3.10</system-out></testcase>
 <testcase classname="gspp-hostcheck.datensicherung-automatisch" name="Eine automatische Datensicherung ist eingerichtet"><properties><property name="check" value="datensicherung-automatisch"/><property name="anforderungen" value="NOT.4.4"/><property name="status" value="erfuellt"/></properties><system-out>Ein automatischer Sicherungslauf ist auf dem Host erkennbar.
@@ -134,6 +141,11 @@ Belege:
   - fs.protected_symlinks = 1 (erwartet 1; Schutz vor Symlink-Angriffen; Quelle: sysctl-Dateien)
   - fs.protected_hardlinks = 1 (erwartet 1; Schutz vor Hardlink-Angriffen; Quelle: sysctl-Dateien)
 Anforderungen: KONF.7.16</system-out></testcase>
+<testcase classname="gspp-hostcheck.konten-gemeinsam-genutzt" name="Kein Konto lässt erkennbar mehrere Personen über SSH herein"><properties><property name="check" value="konten-gemeinsam-genutzt"/><property name="anforderungen" value="BER.3.16"/><property name="status" value="erfuellt"/></properties><system-out>SSH nimmt nur Schlüssel an, und kein Konto lässt mehr als einen Schlüssel zu.
+Belege:
+  - sshd authorizedkeysfile = .ssh/authorized_keys .ssh/authorized_keys2
+  - Konten mit zugelassenen SSH-Schlüsseln (Anzahl): keine
+Anforderungen: BER.3.16</system-out></testcase>
 <testcase classname="gspp-hostcheck.konten-leeres-passwort" name="Kein Konto lässt sich ohne Passwort anmelden"><properties><property name="check" value="konten-leeres-passwort"/><property name="anforderungen" value="KONF.5.1"/><property name="status" value="erfuellt"/></properties><system-out>Kein Konto hat ein leeres Passwort.
 Belege:
   - /etc/passwd: 5 Konten, davon mit leerem Passwortfeld: 0
@@ -176,10 +188,10 @@ Belege:
   - sshd passwordauthentication = no (Quelle: Konfigurationsdateien)
   - sshd kbdinteractiveauthentication = no (Quelle: Konfigurationsdateien)
 Anforderungen: KONF.4.3</system-out></testcase>
-<testcase classname="gspp-hostcheck.ssh-root-login" name="Kein direkter Root-Login über SSH"><properties><property name="check" value="ssh-root-login"/><property name="anforderungen" value="KONF.4.4 BER.3.16"/><property name="status" value="erfuellt"/></properties><system-out>Direkter Root-Login über SSH ist abgeschaltet.
+<testcase classname="gspp-hostcheck.ssh-root-login" name="Kein direkter Root-Login über SSH"><properties><property name="check" value="ssh-root-login"/><property name="anforderungen" value="KONF.4.4"/><property name="status" value="erfuellt"/></properties><system-out>Direkter Root-Login über SSH ist abgeschaltet.
 Belege:
   - sshd permitrootlogin = no (Quelle: Konfigurationsdateien)
-Anforderungen: KONF.4.4, BER.3.16</system-out></testcase>
+Anforderungen: KONF.4.4</system-out></testcase>
 <testcase classname="gspp-hostcheck.updates-automatische-installation" name="Sicherheitsupdates werden automatisch installiert"><properties><property name="check" value="updates-automatische-installation"/><property name="anforderungen" value="KONF.8.1.1"/><property name="status" value="erfuellt"/></properties><system-out>unattended-upgrades installiert Updates automatisch.
 Belege:
   - APT::Periodic::Unattended-Upgrade = 1 (Quelle: /etc/apt/apt.conf.d/20auto-upgrades, /etc/apt/apt.conf.d/50unattended-upgrades)

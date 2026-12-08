@@ -119,3 +119,76 @@ def test_private_key_owned_by_someone_else():
 
 def test_nothing_to_check_is_unknown():
     assert run("authentifizierungsmittel-dateirechte", base_files()).status is Status.UNKNOWN
+
+
+KEY_A = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAAAA anna@laptop"
+KEY_B = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBBBB ben@pc"
+KEY_ONLY = "PasswordAuthentication no\nKbdInteractiveAuthentication no\n"
+
+
+def shared(keys, sshd=KEY_ONLY, **extra):
+    data = files(**{"/etc/ssh/sshd_config": sshd, "/home/anna/.ssh/authorized_keys": keys})
+    data.update(extra)
+    return data
+
+
+def test_parse_authorized_keys_handles_options_comments_and_authorities():
+    from gspp_hostcheck.checks.accounts import parse_authorized_keys
+
+    text = (
+        "# Kommentar\n\n"
+        + KEY_A
+        + '\ncommand="/usr/bin/backup --all",no-pty ssh-rsa AAAAB3Nza backup job\n'
+        + "cert-authority,principals=ops ssh-ed25519 AAAACA Firmen-CA\n"
+        + "kaputte zeile\n"
+    )
+    keys, authorities = parse_authorized_keys(text)
+    assert [(kind, comment) for kind, _, comment in keys] == [("ssh-ed25519", "anna@laptop"), ("ssh-rsa", "backup job")]
+    assert authorities == 1
+
+
+def test_shared_account_one_key_per_account_passes():
+    result = run("konten-gemeinsam-genutzt", shared(KEY_A + "\n"))
+    assert result.status is Status.PASS
+    assert any("anna (1)" in line for line in result.evidence)
+
+
+def test_shared_account_several_keys_are_an_indication_not_a_verdict():
+    result = run("konten-gemeinsam-genutzt", shared(KEY_A + "\n" + KEY_B + "\n"))
+    assert result.status is Status.UNKNOWN
+    assert any("anna@laptop" in line and "ben@pc" in line for line in result.evidence)
+    assert "Ausnahme" in result.remediation
+
+
+def test_shared_account_same_key_in_both_files_counts_once():
+    data = shared(KEY_A + "\n", **{"/home/anna/.ssh/authorized_keys2": KEY_A + "\n"})
+    assert run("konten-gemeinsam-genutzt", data).status is Status.PASS
+
+
+def test_shared_account_certificate_authority_is_flagged():
+    result = run("konten-gemeinsam-genutzt", shared("cert-authority ssh-ed25519 AAAACA Firmen-CA\n"))
+    assert result.status is Status.UNKNOWN and any("cert-authority" in line for line in result.evidence)
+
+
+def test_shared_account_password_login_hides_sharing():
+    result = run("konten-gemeinsam-genutzt", shared(KEY_A + "\n", sshd="PasswordAuthentication yes\n"))
+    assert result.status is Status.UNKNOWN and "Passwort" in result.summary
+
+
+def test_shared_account_custom_key_file_and_command():
+    custom = files(
+        **{
+            "/etc/ssh/sshd_config": KEY_ONLY + "AuthorizedKeysFile /etc/ssh/keys/%u\n",
+            "/etc/ssh/keys/anna": KEY_A + "\n" + KEY_B + "\n",
+        }
+    )
+    assert run("konten-gemeinsam-genutzt", custom).status is Status.UNKNOWN
+    command = shared(KEY_A + "\n", sshd=KEY_ONLY + "AuthorizedKeysCommand /usr/bin/sss_ssh_authorizedkeys\n")
+    result = run("konten-gemeinsam-genutzt", command)
+    assert result.status is Status.UNKNOWN and "AuthorizedKeysCommand" in result.summary
+
+
+def test_shared_account_unreadable_keys_and_missing_sshd_are_unknown():
+    hidden = shared((None, 0o600))
+    assert run("konten-gemeinsam-genutzt", hidden, root=False).status is Status.UNKNOWN
+    assert run("konten-gemeinsam-genutzt", files()).status is Status.UNKNOWN

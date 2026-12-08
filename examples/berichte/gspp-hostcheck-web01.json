@@ -17,8 +17,8 @@
     "os_id": "debian",
     "os_like": ""
   },
-  "started": "2026-12-08T14:50:16+00:00",
-  "finished": "2026-12-08T14:50:16+00:00",
+  "started": "2026-12-08T20:57:51+00:00",
+  "finished": "2026-12-08T20:57:51+00:00",
   "config": "examples/demo-server.ini",
   "catalog": {
     "attribution": "Bundesamt für Sicherheit in der Informationstechnik (BSI), Stand-der-Technik-Bibliothek",
@@ -33,17 +33,17 @@
   },
   "summary": {
     "checks": {
-      "erfuellt": 20,
-      "nicht_erfuellt": 11,
+      "erfuellt": 21,
+      "nicht_erfuellt": 12,
       "nicht_feststellbar": 12,
       "nicht_anwendbar": 3,
       "ausnahmen": 1
     },
     "requirements": {
-      "abweichung_gemessen": 11,
+      "abweichung_gemessen": 12,
       "nicht_erfuellt": 0,
       "nicht_feststellbar": 12,
-      "keine_abweichung_gemessen": 17,
+      "keine_abweichung_gemessen": 16,
       "erfuellt": 0,
       "nicht_anwendbar": 1,
       "ausnahmen": 1
@@ -118,13 +118,6 @@
           "basis": "auslegung",
           "rationale": "Die Anforderung verlangt, Fernwartungsfunktionen einzuschränken. Der direkte Zugang des Superusers ist die weitreichendste Fernwartungsfunktion eines Linux-Systems.",
           "not_seen": "Andere Fernwartungswege; ob nach der Anmeldung Rechte personenbezogen erweitert werden."
-        },
-        {
-          "control": "BER.3.16",
-          "coverage": "teilweise",
-          "basis": "auslegung",
-          "rationale": "„root“ ist keiner natürlichen Person zugeordnet. Melden sich mehrere Administrierende direkt als root an, wird es im Regelbetrieb zum Gruppenkonto im Sinne des Hinweises.",
-          "not_seen": "Ob root tatsächlich von mehreren Personen genutzt wird. Bei genau einer administrierenden Person kann die Abweichung begründet akzeptiert werden."
         }
       ]
     },
@@ -488,6 +481,28 @@
       ]
     },
     {
+      "id": "konten-gemeinsam-genutzt",
+      "title": "Kein Konto lässt erkennbar mehrere Personen über SSH herein",
+      "status": "erfuellt",
+      "summary": "SSH nimmt nur Schlüssel an, und kein Konto lässt mehr als einen Schlüssel zu.",
+      "evidence": [
+        "sshd authorizedkeysfile = .ssh/authorized_keys .ssh/authorized_keys2",
+        "Konten mit zugelassenen SSH-Schlüsseln (Anzahl): keine"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "BER.3.16",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Ein Gruppenkonto ist laut Hinweis ein Zugangskonto, das mehrere natürliche Personen gemeinsam nutzen. Auf einem Linux-System zeigt sich das typischerweise daran, dass für ein Konto mehrere SSH-Schlüssel zugelassen sind. Geprüft wird, ob die Anmeldung über SSH nur mit Schlüssel möglich und je Konto höchstens ein Schlüssel zugelassen ist.",
+          "not_seen": "Wem ein Schlüssel gehört: Mehrere Geräte einer Person sehen aus wie mehrere Personen, ein weitergegebener Schlüssel wie eine. Ebenso geteilte Passwörter, die lokale Anmeldung, der Wechsel in ein gemeinsames Konto mit su oder sudo und Konten in Anwendungen. Ein Fund führt deshalb nur zu „nicht feststellbar“."
+        }
+      ]
+    },
+    {
       "id": "passwort-trivial",
       "title": "Triviale Passwörter werden beim Setzen abgelehnt",
       "status": "erfuellt",
@@ -554,12 +569,12 @@
     },
     {
       "id": "anmeldeversuche-begrenzt",
-      "title": "Fehlgeschlagene Anmeldeversuche führen zu einer vorübergehenden Sperre",
+      "title": "Fehlgeschlagene Anmeldeversuche über das Netz führen zu einer vorübergehenden Sperre",
       "status": "erfuellt",
-      "summary": "Sperre nach Fehlversuchen eingerichtet: fail2ban.service",
+      "summary": "Sperre nach Fehlversuchen über das Netz eingerichtet: fail2ban (Jails: sshd)",
       "evidence": [
         "PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login",
-        "Aktiv: fail2ban.service",
+        "fail2ban läuft, aktivierte Jails: sshd",
         "sshd MaxAuthTries = 6 (begrenzt Versuche je Verbindung, sperrt nicht)"
       ],
       "remediation": "",
@@ -570,8 +585,29 @@
           "control": "BER.3.10",
           "coverage": "teilweise",
           "basis": "wortlaut",
-          "rationale": "Die Anforderung verlangt, weitere Anmeldeversuche nach einem Schwellwert vorübergehend zu blockieren. Geprüft wird, ob pam_faillock (lokal und über PAM-Dienste) oder ein Dienst, der Angreifer-Adressen sperrt (fail2ban, CrowdSec, sshguard), eingerichtet ist.",
-          "not_seen": "Den konkreten Schwellwert der Institution, Anmeldungen an Anwendungen (BER.3.11) und Authentifizierung, die PAM umgeht (SSH-Schlüssel)."
+          "rationale": "Die Anforderung verlangt, weitere Anmeldeversuche nach einem Schwellwert vorübergehend zu blockieren; der Hinweis nennt neben der lokalen Anmeldung den Zugriff über Fernwartungsprotokolle. Geprüft wird für Anmeldungen über das Netz, ob pam_faillock greift oder ein Dienst mit mindestens einer aktivierten Regel Angreifer-Adressen sperrt (fail2ban, CrowdSec, sshguard).",
+          "not_seen": "Den konkreten Schwellwert der Institution, Anmeldungen an Anwendungen (BER.3.11) und welche Dienste ein Adresssperr-Dienst überwacht. Ein solcher Dienst sperrt Absender-Adressen, keine Konten: Versuche von vielen Adressen greifen weiter. Die lokale Anmeldung bewertet die Prüfung „anmeldeversuche-lokal“."
+        }
+      ]
+    },
+    {
+      "id": "anmeldeversuche-lokal",
+      "title": "Fehlgeschlagene Anmeldungen mit Passwort sperren das Konto vorübergehend",
+      "status": "nicht_erfuellt",
+      "summary": "Anmeldungen mit Passwort (Konsole, su, sudo) werden nach Fehlversuchen nicht gesperrt.",
+      "evidence": [
+        "PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login"
+      ],
+      "remediation": "pam_faillock aktivieren (RHEL: „authselect enable-feature with-faillock“; Debian/Ubuntu: pam_faillock in common-auth und common-account eintragen). Dabei eine zweite Sitzung offen halten; ein Fehler in PAM sperrt alle aus. Ist das System vor fremdem Zugang zur Konsole geschützt, kann die Abweichung als Ausnahme begründet werden.",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "BER.3.10",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Der Hinweis bezieht die Anforderung ausdrücklich auch auf die lokale Anmeldung. Ein Dienst, der Absender-Adressen sperrt, greift dort nicht. Geprüft wird, ob PAM das Konto nach Fehlversuchen vorübergehend sperrt (pam_faillock); das gilt für Konsole, su, sudo und Passwort-Anmeldungen über PAM-Dienste.",
+          "not_seen": "Den konkreten Schwellwert der Institution, Bildschirmsperren grafischer Oberflächen mit eigener Zählung und Anmeldungen, die PAM umgehen."
         }
       ]
     },
@@ -796,8 +832,8 @@
           "control": "KONF.7.14",
           "coverage": "voll",
           "basis": "wortlaut",
-          "rationale": "Die Anforderung verlangt, die Signaturprüfung für nachladbaren Code im Kernelmodus zu aktivieren; der Hinweis nennt die erzwungene Signaturprüfung von Kernelmodulen unter Linux. Geprüft wird, ob der Kernel unsignierte Module abweist.",
-          "not_seen": "Der Anforderungssatz verlangt das Einschalten der Prüfung; das wird vollständig gemessen. Nicht bewertet wird, welche Signaturschlüssel der Kernel als vertrauenswürdig führt (laut Hinweis maßgeblich für die Schutzwirkung). eBPF-Programme sind keine Kernelmodule und werden von dieser Prüfung nicht erfasst."
+          "rationale": "Die Anforderung verlangt, die Signaturprüfung für nachladbaren Code im Kernelmodus zu aktivieren; der Hinweis nennt als Umsetzung die erzwungene Signaturprüfung von Kernelmodulen unter Linux. Geprüft wird, ob der Kernel unsignierte Module abweist.",
+          "not_seen": "Der Anforderungssatz verlangt das Einschalten der Prüfung; das wird vollständig gemessen. Nicht bewertet wird, welche Signaturschlüssel der Kernel als vertrauenswürdig führt (laut Hinweis maßgeblich für die Schutzwirkung); der Beleg listet sie auf. eBPF-Programme sind keine Kernelmodule und werden nicht signaturgeprüft; der Beleg nennt, ob unprivilegierte Prozesse sie laden dürfen."
         }
       ]
     },
@@ -885,9 +921,11 @@
       "id": "angriffserkennung",
       "title": "Ein automatischer Mechanismus überwacht das System auf Angriffe",
       "status": "erfuellt",
-      "summary": "Erkennungssystem aktiv: fail2ban",
+      "summary": "Überwacht werden nur Anmeldeversuche (fail2ban); andere Angriffe erkennt dieser Dienst nicht.",
       "evidence": [
-        "Aktive Units: fail2ban.service"
+        "Aktive Units: fail2ban.service",
+        "fail2ban, aktivierte Jails: sshd",
+        "Reichweite: nur fehlgeschlagene Anmeldungen an den überwachten Diensten."
       ],
       "remediation": "",
       "heuristic": true,
@@ -897,8 +935,8 @@
           "control": "DET.4.2",
           "coverage": "teilweise",
           "basis": "wortlaut",
-          "rationale": "Die Anforderung verlangt, IT-Systeme durch einen automatisierten Mechanismus auf Anzeichen für Angriffe zu überwachen; der Hinweis nennt netz- und hostbasierte Erkennungssysteme. Geprüft wird, ob ein bekanntes Erkennungssystem auf dem Host läuft.",
-          "not_seen": "Netzbasierte Erkennung außerhalb des Hosts, nicht gelistete Produkte, die Güte der Regeln und ob Alarme ausgewertet werden."
+          "rationale": "Die Anforderung verlangt, IT-Systeme durch einen automatisierten Mechanismus auf Anzeichen für Angriffe zu überwachen; der Hinweis nennt netz- und hostbasierte Erkennungssysteme und lässt bereits vorhandene Mechanismen zu. Geprüft wird, ob ein bekanntes Erkennungssystem auf dem Host läuft. Dienste, die nur fehlgeschlagene Anmeldungen auswerten (fail2ban, sshguard), zählen als Mechanismus; der Befund weist ihre begrenzte Reichweite aus.",
+          "not_seen": "Netzbasierte Erkennung außerhalb des Hosts, nicht gelistete Produkte, die Güte der Regeln und ob Alarme ausgewertet werden. Läuft nur fail2ban oder sshguard, bleiben alle Angriffe ohne fehlgeschlagene Anmeldung unerkannt."
         }
       ]
     },
@@ -1075,12 +1113,13 @@
       "title": "Anmeldeversuchsgrenze am System",
       "modal": "SOLLTE",
       "level": "normal-SdT",
-      "status": "erfuellt",
-      "result": "keine_abweichung_gemessen",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
       "coverage": "teilweise",
       "accepted": false,
       "checks": [
-        "anmeldeversuche-begrenzt"
+        "anmeldeversuche-begrenzt",
+        "anmeldeversuche-lokal"
       ]
     },
     {
@@ -1106,7 +1145,7 @@
       "coverage": "teilweise",
       "accepted": false,
       "checks": [
-        "ssh-root-login"
+        "konten-gemeinsam-genutzt"
       ]
     },
     {
