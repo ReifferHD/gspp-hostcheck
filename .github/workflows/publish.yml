@@ -1,0 +1,54 @@
+name: Veröffentlichen auf PyPI
+
+# Läuft, wenn eine Versionsmarke wie v0.2.0 gepusht wird.
+# Der Upload nutzt Trusted Publishing: kein Passwort und kein Token im Repository.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Installieren
+        run: python -m pip install -e ".[dev]" pyflakes build twine
+      - name: Marke passt zur Version im Paket?
+        run: |
+          version="$(python -c 'import gspp_hostcheck; print(gspp_hostcheck.__version__)')"
+          test "v${version}" = "${GITHUB_REF_NAME}" || { echo "Marke ${GITHUB_REF_NAME} passt nicht zu Version ${version}"; exit 1; }
+      - name: Codeprüfung und Tests
+        run: |
+          python -m pyflakes src tests tools
+          python -m pytest
+          python tools/gen_mappings.py --check
+      - name: Paket bauen und prüfen
+        run: |
+          python -m build
+          python -m twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  hochladen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/gspp-hostcheck
+    permissions:
+      id-token: write  # nötig für Trusted Publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

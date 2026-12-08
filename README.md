@@ -283,7 +283,8 @@ willkommen.
 
 ## Lizenz
 
-Der Programmcode steht unter der [MIT-Lizenz](LICENSE).
+Der Programmcode steht unter der [MIT-Lizenz](LICENSE); was sie nicht abdeckt, steht in
+[NOTICE.md](NOTICE.md).
 
 Die Anforderungstexte stammen aus dem Anwenderkatalog Grundschutz++ des Bundesamts für Sicherheit
 in der Informationstechnik (BSI) und stehen unter
