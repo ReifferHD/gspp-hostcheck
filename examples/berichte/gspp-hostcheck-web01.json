@@ -2,7 +2,7 @@
   "schema": 1,
   "tool": {
     "name": "gspp-hostcheck",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "hinweis": "Dieser Bericht ist ein Hilfsmittel und weder Zertifikat noch Testat. Er zeigt, was sich auf dem geprüften System zum Prüfzeitpunkt messen ließ. Ob eine Anforderung des Grundschutz++ erfüllt ist, entscheidet die Institution im Rahmen ihres ISMS. Die Zuordnung von Prüfung zu Anforderung ist die Einschätzung dieses Projekts und nicht vom BSI geprüft.",
   "host": {
@@ -17,8 +17,8 @@
     "os_id": "debian",
     "os_like": ""
   },
-  "started": "2026-12-08T20:57:51+00:00",
-  "finished": "2026-12-08T20:57:51+00:00",
+  "started": "2026-12-08T21:32:14+00:00",
+  "finished": "2026-12-08T21:32:14+00:00",
   "config": "examples/demo-server.ini",
   "catalog": {
     "attribution": "Bundesamt für Sicherheit in der Informationstechnik (BSI), Stand-der-Technik-Bibliothek",

@@ -1,6 +1,6 @@
 # Änderungen
 
-## Unveröffentlicht
+## 0.2.0 (08.12.2026)
 
 Funde aus dem ersten Lauf auf echter Hardware (Ubuntu 26.04, Kernel 7.0).
 

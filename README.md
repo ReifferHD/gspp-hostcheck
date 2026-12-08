@@ -24,7 +24,7 @@ Gekürzter Auszug aus einer Terminalausgabe:
 
 ```console
 $ sudo gspp-hostcheck
-gspp-hostcheck 0.1.0 · Host web01 · Debian GNU/Linux 12 · Kernel 6.1.0-28-amd64
+gspp-hostcheck 0.2.0 · Host web01 · Debian GNU/Linux 12 · Kernel 6.1.0-28-amd64
 
 ✘ nicht erfüllt        ssh-weiterleitungen
     Uneingeschränkt aktiv: X11Forwarding, AllowTcpForwarding.
@@ -43,7 +43,7 @@ gspp-hostcheck 0.1.0 · Host web01 · Debian GNU/Linux 12 · Kernel 6.1.0-28-amd
 ```
 
 Stand: 50 Prüfungen zu 43 Anforderungen des Anwenderkatalogs (Katalogstand 19.11.2026). Version
-0.1.0 ist eine erste Fassung; siehe [Grenzen](#grenzen).
+0.2.0 ist eine frühe Fassung; siehe [Grenzen](#grenzen).
 
 **In English:** gspp-hostcheck is a read-only command-line tool that checks a Linux host against
 the technically measurable requirements of the German BSI *Grundschutz++* catalogue. Every check
@@ -275,8 +275,11 @@ weitere Anforderungen aus `gspp-hostcheck coverage`.
 ## Entstehung
 
 Der Code ist mit Unterstützung eines KI-Assistenten (Claude von Anthropic) entstanden. Was getestet
-ist und was nicht, steht unter [Grenzen](#grenzen); die Zuordnungen stehen zur Durchsicht offen in
-[docs/zuordnungen.md](docs/zuordnungen.md).
+ist und was nicht, steht unter [Grenzen](#grenzen). Die Zuordnungen wurden ebenfalls mit
+KI-Unterstützung erstellt und für Version 0.2.0 gegen die Umsetzungshinweise des Katalogs
+durchgesehen; die Funde stehen im [CHANGELOG](CHANGELOG.md). Vom BSI geprüft sind sie nicht. Sie
+stehen zur Durchsicht offen in [docs/zuordnungen.md](docs/zuordnungen.md), Widerspruch ist
+willkommen.
 
 ## Lizenz
 

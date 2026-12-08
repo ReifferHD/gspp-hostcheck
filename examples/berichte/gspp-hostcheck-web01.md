@@ -1,8 +1,8 @@
 # Grundschutz++-Prüfbericht: web01
 
 - **System:** Host web01 · Debian GNU/Linux 12
-- **Prüfzeitraum:** 2026-12-08T20:57:51+00:00 bis 2026-12-08T20:57:51+00:00
-- **Werkzeug:** gspp-hostcheck 0.1.0
+- **Prüfzeitraum:** 2026-12-08T21:32:14+00:00 bis 2026-12-08T21:32:14+00:00
+- **Werkzeug:** gspp-hostcheck 0.2.0
 - **Katalog:** Anwenderkatalog Grundschutz++ des BSI, Stand 2026-11-19, Commit dc44ea4fb581 der Stand-der-Technik-Bibliothek (CC BY-SA 4.0)
 - **Konfiguration:** `examples/demo-server.ini`
 - **Hinweis:** Geprüft wurde das Dateisystem unter examples/demo-server ohne Kommandos; Laufzeitzustände fehlen.
