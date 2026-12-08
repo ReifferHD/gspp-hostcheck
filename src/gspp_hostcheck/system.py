@@ -26,6 +26,28 @@ ACCESS_DENIED = "denied"
 MAX_READ = 4 * 1024 * 1024
 
 
+# Dateien unter /proc/sys lehnen einen einzelnen read() mit sehr großer Länge ab
+# (ENOMEM, der Kernel reserviert dafür einen Puffer der angefragten Größe).
+# Deshalb in kleinen Stücken bis höchstens MAX_READ lesen.
+READ_CHUNK = 64 * 1024
+
+
+def _read_limited(real: str) -> Optional[bytes]:
+    try:
+        with open(real, "rb") as handle:
+            parts = []
+            total = 0
+            while total < MAX_READ:
+                chunk = handle.read(min(READ_CHUNK, MAX_READ - total))
+                if not chunk:
+                    break
+                parts.append(chunk)
+                total += len(chunk)
+    except OSError:
+        return None
+    return b"".join(parts)
+
+
 @dataclass(frozen=True)
 class FileStat:
     mode: int  # nur Berechtigungsbits (0o7777)
@@ -147,19 +169,13 @@ class HostSystem(System):
 
     def read(self, path: str) -> Optional[str]:
         real = self._real(path)
-        try:
-            with open(real, "rb") as handle:
-                data = handle.read(MAX_READ)
-        except (FileNotFoundError, NotADirectoryError, IsADirectoryError, PermissionError, OSError):
+        data = _read_limited(real)
+        if data is None:
             return None
         return data.decode("utf-8", errors="replace")
 
     def read_bytes(self, path: str) -> Optional[bytes]:
-        try:
-            with open(self._real(path), "rb") as handle:
-                return handle.read(MAX_READ)
-        except OSError:
-            return None
+        return _read_limited(self._real(path))
 
     def access(self, path: str) -> str:
         real = self._real(path)
