@@ -86,7 +86,8 @@ def test_html_is_self_contained_and_escapes_content():
     assert "Ticket &lt;4711&gt;" in output and "Ticket <4711>" not in output
     assert not re.search(r"<(script|link|img)\b", output)
     assert 'src="http' not in output and "@import" not in output
-    assert output.count("<details") == output.count("</details>") == len(RUN.outcomes)
+    assert output.count("<details") == output.count("</details>") == 2 * len(RUN.outcomes)
+    assert output.count('<details class="check"') == len(RUN.outcomes)
 
 
 def test_json_report_structure():

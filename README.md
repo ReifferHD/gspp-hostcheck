@@ -9,10 +9,10 @@ der Anforderungen hält dieser Server gerade ein? gspp-hostcheck liest dafür Ko
 Zustand eines Hosts, ordnet jeden Befund einem Anforderungssatz aus dem Katalog zu und schreibt
 einen Bericht für Menschen sowie OSCAL Assessment Results für Werkzeuge.
 
-![HTML-Bericht für das Beispielsystem web01: Übersicht mit Zahlen je Status und Ergebnis je Anforderung](docs/bilder/bericht-light.png)
+![HTML-Bericht für das Beispielsystem web01: Übersicht mit Zahlen je Status und erste Befunde](docs/bilder/bericht-light.png)
 
 <details>
-<summary>Einzelbefund mit Beleg, Abhilfe und zugeordneter Anforderung</summary>
+<summary>Einzelbefund mit aufgeklappter Anforderung und Begründung</summary>
 
 ![Ergebnis je Prüfung: DNS-Verschlüsselung nicht erfüllt, mit Beleg, Abhilfe, Anforderungssatz und Begründung der Zuordnung](docs/bilder/bericht-pruefungen.png)
 

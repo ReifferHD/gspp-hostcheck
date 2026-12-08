@@ -14,6 +14,9 @@ Neu:
 
 - Ausgabeformat `junit` (JUnit-XML) für CI-Systeme. Jede Prüfung ist ein Testfall;
   `--report-dir` schreibt zusätzlich `*.junit.xml`.
+- HTML-Bericht aufgeräumt: oben nur Host, Prüfzeitpunkt und Zahlen; Befunde vor der
+  Anforderungstabelle; Anforderungssatz und Begründung je Befund aufklappbar; Katalogstand und
+  vollständiger Hinweis unter „Über diesen Bericht“.
 
 ## 0.1.0
 

@@ -1,6 +1,7 @@
 """Bericht als eine eigenständige HTML-Datei (ohne externe Ressourcen)."""
 from __future__ import annotations
 
+from datetime import datetime, timedelta
 from html import escape as e
 from typing import List
 
@@ -59,9 +60,31 @@ summary .cid{color:var(--muted);font-size:.85rem;margin-left:auto}
 .body ul{margin:.3rem 0;padding-left:1.2rem}
 .stmt{font-style:italic}
 footer{margin-top:3rem;color:var(--muted);font-size:.85rem}
+.why{border:0;background:none;margin:.6rem 0 0}
+.why>summary{padding:.2rem 0;color:var(--muted);font-size:.9rem;display:block}
+.why>summary::before{content:"▸ "}.why[open]>summary::before{content:"▾ "}
+.why .body{border:0;padding:0}
+.lead{color:var(--muted);margin:.2rem 0 0}
 a{color:inherit}
 @media print{details{break-inside:avoid}body{background:#fff}}
 """
+
+
+SHORT_DISCLAIMER = "Hilfsmittel, kein Zertifikat. Die Zuordnung zu Anforderungen ist nicht vom BSI geprüft."
+
+
+def _lead(run: Run) -> str:
+    host = run.host
+    parts = [f"{host.os_name} {host.os_version}".strip()]
+    try:
+        when = datetime.fromisoformat(run.started)
+        stamp = when.strftime("%d.%m.%Y, %H:%M")
+        if when.utcoffset() == timedelta(0):
+            stamp += " UTC"
+        parts.append(f"geprüft am {stamp}")
+    except ValueError:
+        parts.append(f"geprüft {run.started}")
+    return " · ".join(parts)
 
 
 def _tile(count: int, label: str, css: str) -> str:
@@ -77,15 +100,11 @@ def render(run: Run, catalog: Catalog, **_: object) -> str:
     out.append('<meta name="viewport" content="width=device-width, initial-scale=1">')
     out.append(f"<title>Grundschutz++-Prüfbericht: {e(run.host.hostname)}</title>")
     out.append(f"<style>{CSS}</style></head><body><main>")
-    out.append(f"<h1>Grundschutz++-Prüfbericht: {e(run.host.hostname)}</h1>")
-    out.append(f'<p class="meta">{e(host_line(run))}</p>')
-    out.append(f'<p class="meta">Prüfzeitraum {e(run.started)} bis {e(run.finished)} · gspp-hostcheck {e(run.tool_version)}</p>')
-    out.append(f'<p class="meta">Katalog: {e(catalog_line(run, catalog))}</p>')
+    out.append(f"<h1>Prüfbericht {e(run.host.hostname)}</h1>")
+    out.append(f'<p class="lead">{e(_lead(run))}</p>')
     for note in run_notes(run):
         out.append(f'<p class="note">{e(note)}</p>')
-    out.append(f'<p class="disclaimer">{e(DISCLAIMER)}</p>')
 
-    out.append("<h2>Prüfungen</h2>")
     out.append('<div class="tiles">')
     out.append(_tile(counts["nicht_erfuellt"], "nicht erfüllt", "s-nicht_erfuellt"))
     out.append(_tile(counts["nicht_feststellbar"], "nicht feststellbar", "s-nicht_feststellbar"))
@@ -94,12 +113,48 @@ def render(run: Run, catalog: Catalog, **_: object) -> str:
     if counts["ausnahmen"]:
         out.append(_tile(counts["ausnahmen"], "mit dokumentierter Ausnahme", "s-ausnahme"))
     out.append("</div>")
+    out.append(f'<p class="meta">{e(SHORT_DISCLAIMER)} <a href="#hinweis">Mehr dazu</a></p>')
+
+    out.append("<h2>Befunde</h2>")
+    for outcome in sorted_outcomes(run):
+        result = outcome.result
+        accepted = outcome.accepted_reason is not None
+        css = "s-ausnahme" if accepted else f"s-{result.status.value}"
+        is_open = " open" if result.status is Status.FAIL and not accepted else ""
+        out.append(f'<details class="check" id="{e(outcome.check.id)}"{is_open}><summary>')
+        out.append(f'<span class="state {css}">{SYMBOL[result.status]} {e(status_label(outcome))}</span>')
+        out.append(f"<span>{e(outcome.check.title)}</span>")
+        out.append(f'<span class="cid"><code>{e(outcome.check.id)}</code></span></summary><div class="body">')
+        out.append(f"<p><strong>Befund:</strong> {e(result.summary)}</p>")
+        if accepted:
+            out.append(f"<p><strong>Dokumentierte Ausnahme:</strong> {e(str(outcome.accepted_reason))}</p>")
+        if outcome.check.heuristic:
+            out.append("<p>Art: Suche nach bekannten Produkten oder Mustern; ein Negativbefund ist ein Indiz.</p>")
+        if result.evidence:
+            out.append("<h3>Belege</h3><ul>")
+            out += [f"<li><code>{e(item)}</code></li>" for item in result.evidence]
+            out.append("</ul>")
+        if result.remediation and result.status is not Status.PASS:
+            out.append(f"<h3>Abhilfe</h3><p>{e(result.remediation)}</p>")
+        controls = ", ".join(m.control for m in outcome.check.mappings)
+        out.append(f'<details class="why"><summary>Zugeordnete Anforderung: {e(controls)}</summary><div class="body"><ul>')
+        for mapping in outcome.check.mappings:
+            entry = catalog.get(mapping.control)
+            out.append(
+                f"<li><strong>{e(mapping.control)} {e(entry.title)}</strong> ({e(entry.modal)}, Stufe {e(entry.level)})"
+                f'<br><span class="stmt">„{e(entry.statement)}“</span>'
+                f"<br>Abdeckung: {e(mapping.coverage)} · Grundlage: {e(basis_label(mapping.basis))}"
+                f"<br>Begründung: {e(mapping.rationale)}"
+                + (f"<br>Nicht erfasst: {e(mapping.not_seen)}" if mapping.not_seen else "")
+                + "</li>"
+            )
+        out.append("</ul></div></details></div></details>")
+
+    out.append("<h2>Ergebnis je Anforderung</h2>")
     out.append(
         f'<p class="meta">Berührte Anforderungen: {len(run.requirements)} · '
         f"{e(requirement_summary_line(req_counts))}</p>"
     )
-
-    out.append("<h2>Ergebnis je Anforderung</h2>")
     out.append('<div class="scroll"><table><thead><tr><th>Anforderung</th><th>Titel</th><th>Verbindlichkeit</th>'
                "<th>Ergebnis der Messung</th><th>Abdeckung</th><th>Prüfungen</th></tr></thead><tbody>")
     for req in run.requirements:
@@ -116,40 +171,11 @@ def render(run: Run, catalog: Catalog, **_: object) -> str:
         f'<p class="meta">{e(REQUIREMENT_NOTE)}</p>'
     )
 
-    out.append("<h2>Ergebnis je Prüfung</h2>")
-    for outcome in sorted_outcomes(run):
-        result = outcome.result
-        accepted = outcome.accepted_reason is not None
-        css = "s-ausnahme" if accepted else f"s-{result.status.value}"
-        is_open = " open" if result.status is Status.FAIL and not accepted else ""
-        out.append(f'<details id="{e(outcome.check.id)}"{is_open}><summary>')
-        out.append(f'<span class="state {css}">{SYMBOL[result.status]} {e(status_label(outcome))}</span>')
-        out.append(f"<span>{e(outcome.check.title)}</span>")
-        out.append(f'<span class="cid"><code>{e(outcome.check.id)}</code></span></summary><div class="body">')
-        out.append(f"<p><strong>Befund:</strong> {e(result.summary)}</p>")
-        if accepted:
-            out.append(f"<p><strong>Dokumentierte Ausnahme:</strong> {e(str(outcome.accepted_reason))}</p>")
-        if outcome.check.heuristic:
-            out.append("<p>Art: Suche nach bekannten Produkten oder Mustern; ein Negativbefund ist ein Indiz.</p>")
-        if result.evidence:
-            out.append("<h3>Belege</h3><ul>")
-            out += [f"<li><code>{e(item)}</code></li>" for item in result.evidence]
-            out.append("</ul>")
-        if result.remediation and result.status is not Status.PASS:
-            out.append(f"<h3>Abhilfe</h3><p>{e(result.remediation)}</p>")
-        out.append("<h3>Zugeordnete Anforderungen</h3><ul>")
-        for mapping in outcome.check.mappings:
-            entry = catalog.get(mapping.control)
-            out.append(
-                f"<li><strong>{e(mapping.control)} {e(entry.title)}</strong> ({e(entry.modal)}, Stufe {e(entry.level)})"
-                f'<br><span class="stmt">„{e(entry.statement)}“</span>'
-                f"<br>Abdeckung: {e(mapping.coverage)} · Grundlage: {e(basis_label(mapping.basis))}"
-                f"<br>Begründung: {e(mapping.rationale)}"
-                + (f"<br>Nicht erfasst: {e(mapping.not_seen)}" if mapping.not_seen else "")
-                + "</li>"
-            )
-        out.append("</ul></div></details>")
-
+    out.append(f'<h2 id="hinweis">Über diesen Bericht</h2>')
+    out.append(f'<p class="meta">{e(host_line(run))}</p>')
+    out.append(f'<p class="meta">Prüfzeitraum {e(run.started)} bis {e(run.finished)} · gspp-hostcheck {e(run.tool_version)}</p>')
+    out.append(f'<p class="meta">Katalog: {e(catalog_line(run, catalog))}</p>')
+    out.append(f'<p class="disclaimer">{e(DISCLAIMER)}</p>')
     out.append(
         "<footer><p>Anforderungstexte: © Bundesamt für Sicherheit in der Informationstechnik (BSI), "
         f'<a href="{e(catalog.source_url)}">Stand-der-Technik-Bibliothek</a>, Lizenz CC BY-SA 4.0. '
