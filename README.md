@@ -68,7 +68,7 @@ reports are in German, like the catalogue.
 
 ## Schnellstart
 
-Voraussetzung ist Python 3.9 oder neuer. Weitere Pakete braucht das Werkzeug nicht.
+Voraussetzung ist Python 3.10 oder neuer. Weitere Pakete braucht das Werkzeug nicht.
 
 ```console
 $ git clone https://github.com/KONTO/gspp-hostcheck.git

@@ -12,6 +12,7 @@ Funde aus dem ersten Lauf auf echter Hardware (Ubuntu 26.04, Kernel 7.0).
 
 Neu:
 
+- Mindestversion Python 3.10 (3.9 ist seit Oktober 2025 ohne Unterstützung).
 - Ausgabeformat `junit` (JUnit-XML) für CI-Systeme. Jede Prüfung ist ein Testfall;
   `--report-dir` schreibt zusätzlich `*.junit.xml`.
 - HTML-Bericht aufgeräumt: oben nur Host, Prüfzeitpunkt und Zahlen; Befunde vor der

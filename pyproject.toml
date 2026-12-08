@@ -7,7 +7,7 @@ name = "gspp-hostcheck"
 version = "0.1.0"
 description = "Misst technisch prüfbare Anforderungen des BSI Grundschutz++ auf Linux-Systemen und schreibt OSCAL Assessment Results"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 keywords = ["grundschutz", "bsi", "oscal", "compliance-as-code", "linux", "security", "audit"]
 classifiers = [
