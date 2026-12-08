@@ -1,5 +1,5 @@
 gspp-hostcheck 0.1.0 · Host web01 · Debian GNU/Linux 12
-Geprüft: 2026-12-06T22:36:07+00:00 · Katalog: Anwenderkatalog Grundschutz++ des BSI, Stand 2026-11-19, Commit dc44ea4fb581 der Stand-der-Technik-Bibliothek (CC BY-SA 4.0)
+Geprüft: 2026-12-08T14:50:16+00:00 · Katalog: Anwenderkatalog Grundschutz++ des BSI, Stand 2026-11-19, Commit dc44ea4fb581 der Stand-der-Technik-Bibliothek (CC BY-SA 4.0)
 Hinweis: Geprüft wurde das Dateisystem unter examples/demo-server ohne Kommandos; Laufzeitzustände
 fehlen.
 

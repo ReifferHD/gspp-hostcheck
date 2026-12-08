@@ -17,8 +17,8 @@
     "os_id": "debian",
     "os_like": ""
   },
-  "started": "2026-12-06T22:36:07+00:00",
-  "finished": "2026-12-06T22:36:07+00:00",
+  "started": "2026-12-08T14:50:16+00:00",
+  "finished": "2026-12-08T14:50:16+00:00",
   "config": "examples/demo-server.ini",
   "catalog": {
     "attribution": "Bundesamt für Sicherheit in der Informationstechnik (BSI), Stand-der-Technik-Bibliothek",
@@ -1030,7 +1030,7 @@
     },
     {
       "id": "netzdienste",
-      "title": "Von außen erreichbar sind nur benötigte Dienste und keine Altprotokolle",
+      "title": "Auf dem Netz lauschen nur benötigte Dienste und keine Altprotokolle",
       "status": "nicht_feststellbar",
       "summary": "Offene Ports lassen sich nur am laufenden System ermitteln (/proc/net fehlt).",
       "evidence": [],

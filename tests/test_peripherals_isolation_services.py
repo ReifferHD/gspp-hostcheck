@@ -141,3 +141,16 @@ def test_legacy_protocols_fail_regardless_of_allowlist():
 def test_services_nothing_listening_and_no_proc():
     assert run("netzdienste", net(tcp=HEADER, tcp6=TCP6_LOOP)).status is Status.PASS
     assert run("netzdienste", base_files()).status is Status.UNKNOWN
+
+
+def test_dhcp_client_ports_are_not_rated():
+    # 68/udp gehört zum DHCP-Client des Systems; er bietet keinen Dienst an.
+    result = run("netzdienste", net(udp=UDP), params={"erlaubte_ports": "22/tcp, 443/tcp"})
+    assert result.status is Status.PASS
+    assert "68/udp" not in result.evidence[0]
+    assert any("DHCP-Client" in line and "68/udp" in line for line in result.evidence)
+
+
+def test_evidence_states_that_firewall_is_not_considered():
+    result = run("netzdienste", net())
+    assert "Firewall nicht berücksichtigt" in result.evidence[0]

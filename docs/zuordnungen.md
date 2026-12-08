@@ -283,7 +283,7 @@ Stand: 48 Prüfungen zu 43 Anforderungen.
 
 > Konfiguration für IT-Systeme SOLLTE nicht benötigte Systemfunktionen deaktivieren.
 
-**`netzdienste`** — Von außen erreichbar sind nur benötigte Dienste und keine Altprotokolle
+**`netzdienste`** — Auf dem Netz lauschen nur benötigte Dienste und keine Altprotokolle
 
 - Abdeckung: teilweise · Grundlage: Wortlaut
 - Begründung: Die Anforderung verlangt, nicht benötigte Systemfunktionen zu deaktivieren; der Hinweis nennt nicht verwendete Netzprotokolle und nicht benötigte Dienste. Geprüft werden die Ports, auf denen das System Verbindungen von außen annimmt: gegen die Soll-Liste der Institution und gegen eine Liste von Klartext-Altprotokollen.

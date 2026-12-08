@@ -1,10 +1,10 @@
 {
   "assessment-results": {
-    "uuid": "abbf0b50-8b5e-5a2b-87e9-dcea66dec4b8",
+    "uuid": "a95d040c-121c-5bed-ae18-e4ddd7554c56",
     "metadata": {
       "title": "Grundschutz++-Prüfergebnisse für web01",
-      "last-modified": "2026-12-06T22:36:07+00:00",
-      "version": "2026-12-06T22:36:07+00:00",
+      "last-modified": "2026-12-08T14:50:16+00:00",
+      "version": "2026-12-08T14:50:16+00:00",
       "oscal-version": "1.1.3",
       "props": [
         {
@@ -15,22 +15,22 @@
       ],
       "links": [
         {
-          "href": "#47047148-cf0b-5b7c-89b3-f9b22da2bc57",
+          "href": "#010ce83b-0706-50d9-8577-d334dd8d03d1",
           "rel": "reference"
         }
       ],
       "remarks": "Dieser Bericht ist ein Hilfsmittel und weder Zertifikat noch Testat. Er zeigt, was sich auf dem geprüften System zum Prüfzeitpunkt messen ließ. Ob eine Anforderung des Grundschutz++ erfüllt ist, entscheidet die Institution im Rahmen ihres ISMS. Die Zuordnung von Prüfung zu Anforderung ist die Einschätzung dieses Projekts und nicht vom BSI geprüft."
     },
     "import-ap": {
-      "href": "#e53f63e6-54db-5c4f-a866-df9ad2b64fdf"
+      "href": "#9ab9f385-070e-58e8-9dbd-0d90123dffc8"
     },
     "results": [
       {
-        "uuid": "a1349608-61fe-53e9-bc3c-533a246aaec4",
+        "uuid": "4340e992-40fb-5e6e-ae0c-8993c1823c77",
         "title": "Automatisierte Prüfung von web01",
         "description": "Lauf von gspp-hostcheck 0.1.0 auf Host web01 · Debian GNU/Linux 12. Gemessen wurden technisch prüfbare Anforderungen des Anwenderkatalogs Grundschutz++.",
-        "start": "2026-12-06T22:36:07+00:00",
-        "end": "2026-12-06T22:36:07+00:00",
+        "start": "2026-12-08T14:50:16+00:00",
+        "end": "2026-12-08T14:50:16+00:00",
         "props": [
           {
             "name": "tool",
@@ -51,7 +51,7 @@
         "local-definitions": {
           "inventory-items": [
             {
-              "uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+              "uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
               "description": "Geprüftes System: Host web01 · Debian GNU/Linux 12",
               "props": [
                 {
@@ -335,7 +335,7 @@
         },
         "observations": [
           {
-            "uuid": "2b14f8d6-11fc-5a35-93d3-17b876c85359",
+            "uuid": "c4812dad-7ccf-548a-889d-e93fd7e41a46",
             "title": "SSH lehnt Konten mit leerem Passwort ab",
             "description": "SSH lehnt leere Passwörter ab.",
             "props": [
@@ -372,11 +372,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -387,7 +387,7 @@
             ]
           },
           {
-            "uuid": "9060bfca-869a-527b-8ba0-27ea98171151",
+            "uuid": "cdf75e82-d59d-514e-86cb-0c84d90e0ded",
             "title": "SSH-Anmeldung nur mit Schlüssel, nicht mit Passwort",
             "description": "SSH nimmt nur Schlüssel an; Passwort-Anmeldung ist abgeschaltet.",
             "props": [
@@ -418,11 +418,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -436,7 +436,7 @@
             ]
           },
           {
-            "uuid": "ae58c604-cb1a-5605-bf71-4ad7f56149ae",
+            "uuid": "a0932f1e-a30e-523f-8675-cd2ebd5989bb",
             "title": "Kein direkter Root-Login über SSH",
             "description": "Direkter Root-Login über SSH ist abgeschaltet.",
             "props": [
@@ -473,11 +473,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -488,7 +488,7 @@
             ]
           },
           {
-            "uuid": "28eafd90-ed36-5961-badb-2adca1eaee55",
+            "uuid": "7f5946a6-ec30-5035-8fd7-32defe0ad023",
             "title": "SSH-Server leitet keinen Authentisierungsagenten weiter",
             "description": "Der SSH-Server erlaubt die Weiterleitung des Authentisierungsagenten.",
             "props": [
@@ -519,11 +519,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -535,7 +535,7 @@
             "remarks": "Abhilfe: „AllowAgentForwarding no“ setzen; für Sprungserver „ProxyJump“ statt Agent-Weiterleitung verwenden."
           },
           {
-            "uuid": "02125498-6cd0-55c2-87dc-dcd44ec2573f",
+            "uuid": "da222468-88bb-5c98-aff0-d278aa9ebf70",
             "title": "SSH-Server schränkt X11- und Port-Weiterleitung ein",
             "description": "Uneingeschränkt aktiv: X11Forwarding, AllowTcpForwarding.",
             "props": [
@@ -566,11 +566,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -585,7 +585,7 @@
             "remarks": "Abhilfe: „X11Forwarding no“ und „AllowTcpForwarding no“ (oder „local“) setzen; benötigte Ausnahmen gezielt in einem Match-Block erlauben."
           },
           {
-            "uuid": "84b8f424-6976-590b-a708-10ba2cdf56ac",
+            "uuid": "836f4bad-f303-5e1a-9606-e6db8f48a4f5",
             "title": "SSH-Server bietet keine veralteten Kryptoverfahren an",
             "description": "Die wirksame Verfahrensliste liefert nur „sshd -T“; dafür sind Root-Rechte und ein installierter sshd nötig.",
             "props": [
@@ -616,15 +616,15 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "remarks": "Abhilfe: Mit Root-Rechten erneut ausführen."
           },
           {
-            "uuid": "5613e55e-ae34-5f46-92a1-5c9a2ef3fe0c",
+            "uuid": "1321fff1-0384-54ee-8142-0ec19b1ef445",
             "title": "SSH-Hostschlüssel haben eine ausreichende Länge",
             "description": "Keine öffentlichen Hostschlüssel unter /etc/ssh gefunden.",
             "props": [
@@ -655,14 +655,14 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00"
+            "collected": "2026-12-08T14:50:16+00:00"
           },
           {
-            "uuid": "2879d398-d839-58ac-b1f5-8066c30b5c34",
+            "uuid": "cc92b74f-e1ee-525a-aa12-4c2f5fa1801b",
             "title": "Das System sucht selbsttätig nach Sicherheitsupdates",
             "description": "Die Paketlisten werden regelmäßig automatisch aktualisiert.",
             "props": [
@@ -693,11 +693,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -711,7 +711,7 @@
             ]
           },
           {
-            "uuid": "eeb3dd9a-bf07-5b4b-98f2-c693584aefef",
+            "uuid": "18baff34-736a-5cbe-bb73-c264e852553a",
             "title": "Sicherheitsupdates werden automatisch installiert",
             "description": "unattended-upgrades installiert Updates automatisch.",
             "props": [
@@ -742,11 +742,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -763,7 +763,7 @@
             ]
           },
           {
-            "uuid": "d37cab9f-55d8-5b35-b8ec-c5d359f4e677",
+            "uuid": "59e0c90e-620f-5a14-bdf7-970774cd85c9",
             "title": "Keine Sicherheitsupdates stehen aus",
             "description": "Ausstehende Updates lassen sich nur am laufenden System ermitteln.",
             "props": [
@@ -794,14 +794,14 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00"
+            "collected": "2026-12-08T14:50:16+00:00"
           },
           {
-            "uuid": "f53e47b6-4a53-5a43-9bb7-034d3c171187",
+            "uuid": "5e4fdde6-31b5-5432-a1e6-96f2fad52937",
             "title": "Kein Neustart steht aus, damit Updates wirksam werden",
             "description": "Welcher Kernel läuft, ist ohne laufendes System nicht bekannt; ein Vergleich mit /boot ist nicht möglich.",
             "props": [
@@ -832,11 +832,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "relevant-evidence": [
               {
                 "description": "neuester installierter Kernel: 6.1.0-28-amd64"
@@ -844,7 +844,7 @@
             ]
           },
           {
-            "uuid": "3035afc4-b9ab-59a4-a8d2-caa4127382f4",
+            "uuid": "8203aeb9-b458-5c96-af47-b5f63af9f915",
             "title": "Lokale Firewall sperrt eingehende Verbindungen standardmäßig",
             "description": "Eingehende Verbindungen sind standardmäßig gesperrt.",
             "props": [
@@ -875,11 +875,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -893,7 +893,7 @@
             ]
           },
           {
-            "uuid": "e514fbdf-2051-5e30-a6dd-f888a5442007",
+            "uuid": "da2f89bc-edaa-5395-a60f-45776f78162e",
             "title": "Lokale Firewall schränkt ausgehende Verbindungen ein",
             "description": "Ausgehende Verbindungen sind nicht standardmäßig gesperrt.",
             "props": [
@@ -924,11 +924,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -943,7 +943,7 @@
             "remarks": "Abhilfe: Ausgehend standardmäßig sperren und benötigte Ziele freigeben (DNS, Zeitquelle, Paketquellen, Protokollserver), z. B. „ufw default deny outgoing“ mit passenden „ufw allow out“-Regeln. Erst testen, dann dauerhaft setzen."
           },
           {
-            "uuid": "99356b97-ad56-5563-b38c-717f67e9712a",
+            "uuid": "349f613b-c021-5123-bc43-ba21630dc122",
             "title": "Fest eingebaute Datenträger sind verschlüsselt",
             "description": "Die Zuordnung von Dateisystemen zu Geräten lässt sich nur am laufenden System ermitteln.",
             "props": [
@@ -974,14 +974,14 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00"
+            "collected": "2026-12-08T14:50:16+00:00"
           },
           {
-            "uuid": "7b022688-9b85-5666-8478-8c3a93bc8745",
+            "uuid": "e78c99cd-8542-594c-9c02-00059ad0908a",
             "title": "Das System nutzt nur autorisierte Zeitquellen",
             "description": "Alle konfigurierten Zeitquellen stehen auf der Soll-Liste.",
             "props": [
@@ -1012,11 +1012,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1033,7 +1033,7 @@
             ]
           },
           {
-            "uuid": "8868e0df-db60-5d3f-8ea4-b816de75bed3",
+            "uuid": "ee4bd89f-7d1f-5464-9bab-f07f631d57e7",
             "title": "Das System nutzt nur autorisierte DNS-Server",
             "description": "Alle eingetragenen DNS-Server stehen auf der Soll-Liste.",
             "props": [
@@ -1064,11 +1064,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1082,7 +1082,7 @@
             ]
           },
           {
-            "uuid": "795aaf87-c965-5b67-96ca-6282fc76af74",
+            "uuid": "1c222111-26f0-5b2c-844d-1f40815777f3",
             "title": "DNS-Anfragen werden verschlüsselt übertragen",
             "description": "Der Systemresolver sendet DNS-Anfragen unverschlüsselt an die eingetragenen Server.",
             "props": [
@@ -1113,11 +1113,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1129,7 +1129,7 @@
             "remarks": "Abhilfe: Einen Resolver mit DNS over TLS einrichten, z. B. systemd-resolved mit „DNSOverTLS=yes“ oder unbound mit „forward-tls-upstream: yes“."
           },
           {
-            "uuid": "86da5320-2521-5b85-8d87-50cf50c63f8a",
+            "uuid": "079bbb1e-21a6-5eca-94a4-8fa465308b7c",
             "title": "Kein Konto lässt sich ohne Passwort anmelden",
             "description": "Kein Konto hat ein leeres Passwort.",
             "props": [
@@ -1160,11 +1160,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1178,7 +1178,7 @@
             ]
           },
           {
-            "uuid": "99967e8b-1081-5885-85ec-b2c87fb66c86",
+            "uuid": "4292195d-a32a-537c-a30f-6e062b77d15b",
             "title": "Nur root hat die Benutzerkennung 0",
             "description": "Nur root hat die UID 0.",
             "props": [
@@ -1209,11 +1209,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1224,7 +1224,7 @@
             ]
           },
           {
-            "uuid": "3ff67bac-92fa-5a0a-8854-596fa432999d",
+            "uuid": "b2603c61-4016-5218-8aed-e5e2372dbfb3",
             "title": "sudo verlangt für uneingeschränkte Rechte eine Authentifizierung",
             "description": "Uneingeschränkte sudo-Rechte ohne Passwort: /etc/sudoers.d/90-deploy: deploy",
             "props": [
@@ -1255,11 +1255,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1271,7 +1271,7 @@
             "remarks": "Abhilfe: „NOPASSWD:“ entfernen oder auf die tatsächlich benötigten Kommandos beschränken."
           },
           {
-            "uuid": "8eef5af4-b363-53b1-8102-9c191c3a6889",
+            "uuid": "7172cd1b-1b2a-524a-9bbf-c7cc1f00d4be",
             "title": "Triviale Passwörter werden beim Setzen abgelehnt",
             "description": "pam_pwquality lehnt Wörterbuch- und Trivialpasswörter ab.",
             "props": [
@@ -1302,11 +1302,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1320,7 +1320,7 @@
             ]
           },
           {
-            "uuid": "bd47830d-d8e8-5a88-a330-5b1e3ae14cbc",
+            "uuid": "8e1247d9-2306-5fa4-90ba-54f10c9c2909",
             "title": "Früher verwendete Passwörter werden abgelehnt",
             "description": "Es ist keine Passwort-Historie eingerichtet.",
             "props": [
@@ -1351,11 +1351,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1367,7 +1367,7 @@
             "remarks": "Abhilfe: pam_pwhistory in den Passwort-Stack aufnehmen, z. B. „password required pam_pwhistory.so remember=10 use_authtok“ vor pam_unix."
           },
           {
-            "uuid": "af4bd136-46c9-5e41-9f5d-8bf76ddd9c26",
+            "uuid": "8c9d9f2d-2080-5352-b035-219966065166",
             "title": "Passwörter laufen nicht nach festem Intervall ab",
             "description": "Das System erzwingt einen periodischen Passwortwechsel (betroffene Konten: deploy (90 Tage)).",
             "props": [
@@ -1398,11 +1398,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1417,7 +1417,7 @@
             "remarks": "Abhilfe: In /etc/login.defs „PASS_MAX_DAYS 99999“ setzen und für bestehende Konten „chage -M 99999 NAME“ ausführen; Wechsel stattdessen bei Verdacht auf Kompromittierung anstoßen."
           },
           {
-            "uuid": "c4d45096-628a-52e0-95e8-cb578173205a",
+            "uuid": "980907d1-06d9-5956-9a29-a2c6d67b310f",
             "title": "Fehlgeschlagene Anmeldeversuche führen zu einer vorübergehenden Sperre",
             "description": "Sperre nach Fehlversuchen eingerichtet: fail2ban.service",
             "props": [
@@ -1448,11 +1448,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1469,7 +1469,7 @@
             ]
           },
           {
-            "uuid": "2ce6b62e-a770-5761-8112-9698a2ce5892",
+            "uuid": "cabf10c3-bbdd-546e-8617-205710c35ee5",
             "title": "Untätige Sitzungen werden nach einer Frist gesperrt oder beendet",
             "description": "Untätige Sitzungen enden nach 600 s.",
             "props": [
@@ -1500,11 +1500,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1518,7 +1518,7 @@
             ]
           },
           {
-            "uuid": "2afbb324-288b-5187-aa99-bf91fc0ad168",
+            "uuid": "b32f7a54-fe42-5530-a108-41fcff39579d",
             "title": "Systemereignisse werden dauerhaft protokolliert",
             "description": "Systemprotokolle werden dauerhaft gespeichert; keine Zeitgrenze unterschreitet die Soll-Frist.",
             "props": [
@@ -1555,11 +1555,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1582,7 +1582,7 @@
             ]
           },
           {
-            "uuid": "55d956d9-4dd6-5a0b-b48f-6aeb7cf251e1",
+            "uuid": "9a3b9fce-33f3-539d-a987-7c16a88c70c7",
             "title": "Erfolgreiche und fehlgeschlagene Anmeldungen werden protokolliert",
             "description": "Anmeldeereignisse von PAM und sshd landen im dauerhaften Systemprotokoll.",
             "props": [
@@ -1613,11 +1613,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1634,7 +1634,7 @@
             ]
           },
           {
-            "uuid": "3c9a639e-7bfc-5e6f-ba5a-7792ba623309",
+            "uuid": "25da7b08-52be-52ec-9d3b-14cbd1d0544a",
             "title": "Ausgeführte Kommandozeilenbefehle werden protokolliert",
             "description": "Kein bekannter Mechanismus protokolliert ausgeführte Befehle (geprüft: auditd mit execve-Regel, pam_tty_audit, snoopy).",
             "props": [
@@ -1665,11 +1665,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1687,7 +1687,7 @@
             "remarks": "Abhilfe: auditd installieren und eine Regel ergänzen, z. B. in /etc/audit/rules.d/exec.rules: „-a always,exit -F arch=b64 -S execve -k exec“ (und entsprechend für b32)."
           },
           {
-            "uuid": "3f4d1775-fd42-57a4-bf1c-7cf0b794f927",
+            "uuid": "d2a1ca98-0bd7-50db-9e19-b1e5cc88d704",
             "title": "Der Speicher für Protokolle ist begrenzt und nicht erschöpft",
             "description": "Rotation ist eingerichtet; der freie Speicher ließ sich nicht messen.",
             "props": [
@@ -1718,11 +1718,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "relevant-evidence": [
               {
                 "description": "journald: Storage = auto, /var/log/journal vorhanden → dauerhaft"
@@ -1736,7 +1736,7 @@
             ]
           },
           {
-            "uuid": "9d32e1cd-bdc4-5d54-9632-6e3f9d6912e4",
+            "uuid": "f5361c38-ac03-55bd-8e91-44da8f62e95c",
             "title": "Protokolle sind vor nachträglicher Veränderung auf dem System geschützt",
             "description": "Protokolle liegen nur lokal und unversiegelt vor; wer Root-Rechte hat, kann sie unbemerkt ändern (geprüft: rsyslog-Weiterleitung, gängige Versand-Agenten, journald-Versiegelung).",
             "props": [
@@ -1767,18 +1767,18 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
             "remarks": "Abhilfe: Protokolle an einen getrennten Server weiterleiten (rsyslog, systemd-journal-upload) oder mit „journalctl --setup-keys“ die Versiegelung einrichten und den Prüfschlüssel getrennt aufbewahren."
           },
           {
-            "uuid": "b31fe959-823f-5256-8651-6b397df883ad",
+            "uuid": "9490a48c-f34b-5ffc-8224-36342d746e81",
             "title": "Adressraum-Randomisierung und Ausführungsschutz sind aktiv",
             "description": "ASLR ist vollständig aktiv.",
             "props": [
@@ -1809,11 +1809,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1824,7 +1824,7 @@
             ]
           },
           {
-            "uuid": "90289db9-875f-5c91-acc1-94df60003de6",
+            "uuid": "22bdc06a-5695-5f11-8211-cf0fa319dc00",
             "title": "Bekannte Prozessor-Schwachstellen sind abgemildert",
             "description": "Der Kernel stellt keine Angaben unter /sys/devices/system/cpu/vulnerabilities bereit.",
             "props": [
@@ -1855,14 +1855,14 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00"
+            "collected": "2026-12-08T14:50:16+00:00"
           },
           {
-            "uuid": "ca53be0a-0721-59f3-a4b6-ac47b2171cb0",
+            "uuid": "2867c843-287a-525d-a96a-a26a30a190b0",
             "title": "Schutzfunktionen des Kernels gegen Ausnutzung sind eingeschaltet",
             "description": "Alle geprüften Schutzschalter sind gesetzt.",
             "props": [
@@ -1893,11 +1893,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -1920,7 +1920,7 @@
             ]
           },
           {
-            "uuid": "5b5f31bc-8d8a-57e9-aa9e-7c8f97cfb4b4",
+            "uuid": "939e60f9-043b-52f9-aee0-450e3d257a43",
             "title": "Der Kernel lädt nur signierte Module",
             "description": "Der Kernel stellt keine Angaben zur Modulsignatur bereit.",
             "props": [
@@ -1951,14 +1951,14 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00"
+            "collected": "2026-12-08T14:50:16+00:00"
           },
           {
-            "uuid": "a03c79e6-e0c1-5f14-b78c-25c543930f6b",
+            "uuid": "d40aa64c-82e7-519b-b49f-7182e8462107",
             "title": "Der Startvorgang ist durch Secure Boot abgesichert",
             "description": "Der Secure-Boot-Zustand lässt sich nur am laufenden System ermitteln.",
             "props": [
@@ -1989,14 +1989,14 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00"
+            "collected": "2026-12-08T14:50:16+00:00"
           },
           {
-            "uuid": "fa6ae043-be95-5a26-8c96-ea6fe4669f46",
+            "uuid": "58221aa7-eec0-5ad4-adc2-37c8d35d56bd",
             "title": "Dateien werden beim Öffnen automatisch auf Schadcode geprüft",
             "description": "Kein bekannter Agent mit Echtzeitprüfung gefunden.",
             "props": [
@@ -2032,11 +2032,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -2048,7 +2048,7 @@
             "remarks": "Abhilfe: Einen Echtzeit-Scanner einrichten (z. B. ClamAV mit clamonacc oder eine EDR-Lösung). Läuft ein anderes Produkt, dieses als Ausnahme mit Begründung eintragen."
           },
           {
-            "uuid": "ad1b1e3f-d860-57b8-9568-59e2759c0836",
+            "uuid": "4641f8f8-bd36-5411-8944-b488a407735d",
             "title": "Das Dateisystem wird regelmäßig auf Schadcode durchsucht",
             "description": "Kein regelmäßiger Scan auf Schadcode gefunden.",
             "props": [
@@ -2079,11 +2079,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -2095,7 +2095,7 @@
             "remarks": "Abhilfe: Einen geplanten Scan einrichten, z. B. täglich „clamscan -ri /home /srv“ per Timer, und Funde melden lassen."
           },
           {
-            "uuid": "71f12c36-cede-5ce4-a85d-b6cb6248b629",
+            "uuid": "1cd198dd-7933-5938-bd6b-27b7f1a39409",
             "title": "Die Erkennungsmuster des Virenscanners werden automatisch aktualisiert",
             "description": "ClamAV ist nicht installiert; andere Produkte aktualisieren sich über ihren Agenten.",
             "props": [
@@ -2126,14 +2126,14 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00"
+            "collected": "2026-12-08T14:50:16+00:00"
           },
           {
-            "uuid": "2eef1ba8-5091-5327-8b14-1e9162b5f04c",
+            "uuid": "ab3cdf56-355b-5602-b6b6-3fde87454447",
             "title": "Ein automatischer Mechanismus überwacht das System auf Angriffe",
             "description": "Erkennungssystem aktiv: fail2ban",
             "props": [
@@ -2164,11 +2164,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -2179,7 +2179,7 @@
             ]
           },
           {
-            "uuid": "7b1152c0-7cca-5c79-b0f8-43a74df0cbf6",
+            "uuid": "8c081d40-8a61-5819-b6ec-fc086696d865",
             "title": "Hostbasierte Angriffserkennung oder Integritätsprüfung ist aktiv",
             "description": "Keine bekannte hostbasierte Angriffserkennung oder Integritätsprüfung gefunden.",
             "props": [
@@ -2210,11 +2210,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -2226,7 +2226,7 @@
             "remarks": "Abhilfe: Zum Beispiel AIDE einrichten („aideinit“, täglicher Timer) oder einen Wazuh-Agenten installieren."
           },
           {
-            "uuid": "5df1e7ea-a890-5c46-ab0f-ddace77fa1d1",
+            "uuid": "6c04a5e5-6965-5365-8b39-ea1633acbcb6",
             "title": "Der Anschluss von USB-Geräten ist eingeschränkt",
             "description": "Im Dateisystem ist keine USB-Einschränkung konfiguriert (USBGuard, Treibersperre); ob das System USB-Anschlüsse hat, ist ohne Laufzeitzustand nicht sichtbar.",
             "props": [
@@ -2257,15 +2257,15 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "remarks": "Abhilfe: Am laufenden System erneut prüfen."
           },
           {
-            "uuid": "f0fbcf80-1304-52e9-aaa5-7d51ddaa4008",
+            "uuid": "0fa80653-4afb-5b79-92aa-7d8bc5f84e16",
             "title": "Wechselmedien werden nicht automatisch eingebunden",
             "description": "Es läuft kein Dienst, der Wechselmedien automatisch einbindet.",
             "props": [
@@ -2296,11 +2296,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -2314,7 +2314,7 @@
             ]
           },
           {
-            "uuid": "8a63f3cc-669c-59b0-a77e-7ce7732361ed",
+            "uuid": "653b4fd8-0a17-56a4-90d5-5d2426e35dc0",
             "title": "Ein verbindlicher Zugriffsschutz (SELinux oder AppArmor) schränkt Anwendungen ein",
             "description": "Der Laufzeitzustand von SELinux und AppArmor ist im Abbild nicht sichtbar.",
             "props": [
@@ -2351,14 +2351,14 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00"
+            "collected": "2026-12-08T14:50:16+00:00"
           },
           {
-            "uuid": "3c15835e-01e1-5879-9dd0-9d33a166fdc7",
+            "uuid": "55a8e6e6-2269-5fc2-80a5-cb828372ffc7",
             "title": "Kein Container läuft mit Rechten, die die Isolierung aufheben",
             "description": "Docker ist auf diesem System nicht aktiv (kein Docker-Socket).",
             "props": [
@@ -2389,14 +2389,14 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00"
+            "collected": "2026-12-08T14:50:16+00:00"
           },
           {
-            "uuid": "cedd99b1-3ae9-5f9f-9e30-4b6efed023fd",
+            "uuid": "49e357e9-4e14-59b8-9244-55dc7faa6b84",
             "title": "Die Docker-Verwaltungsschnittstelle ist nicht ungeschützt über das Netz erreichbar",
             "description": "Docker ist auf diesem System nicht installiert.",
             "props": [
@@ -2427,15 +2427,15 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00"
+            "collected": "2026-12-08T14:50:16+00:00"
           },
           {
-            "uuid": "38df842b-7a87-5f40-939d-cfb85d02ab6a",
-            "title": "Von außen erreichbar sind nur benötigte Dienste und keine Altprotokolle",
+            "uuid": "482fe118-5b36-5574-8512-14ef02759535",
+            "title": "Auf dem Netz lauschen nur benötigte Dienste und keine Altprotokolle",
             "description": "Offene Ports lassen sich nur am laufenden System ermitteln (/proc/net fehlt).",
             "props": [
               {
@@ -2465,14 +2465,14 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00"
+            "collected": "2026-12-08T14:50:16+00:00"
           },
           {
-            "uuid": "640c5310-d007-519f-a50b-cd4e36629d14",
+            "uuid": "7825c835-f183-53ef-b3b0-828391a11b2f",
             "title": "Eine automatische Datensicherung ist eingerichtet",
             "description": "Ein automatischer Sicherungslauf ist auf dem Host erkennbar.",
             "props": [
@@ -2503,11 +2503,11 @@
             ],
             "subjects": [
               {
-                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "subject-uuid": "fce0208a-8109-5c49-a1a0-66c3dbf1f02e",
                 "type": "inventory-item"
               }
             ],
-            "collected": "2026-12-06T22:36:07+00:00",
+            "collected": "2026-12-08T14:50:16+00:00",
             "types": [
               "finding"
             ],
@@ -2523,7 +2523,7 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "47047148-cf0b-5b7c-89b3-f9b22da2bc57",
+          "uuid": "010ce83b-0706-50d9-8577-d334dd8d03d1",
           "title": "Anwenderkatalog Grundschutz++",
           "description": "Katalog des BSI, Version 2026-11-19T08:31:48.012242+00:00, Commit dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35. Lizenz CC BY-SA 4.0.",
           "rlinks": [
@@ -2534,7 +2534,7 @@
           ]
         },
         {
-          "uuid": "e53f63e6-54db-5c4f-a866-df9ad2b64fdf",
+          "uuid": "9ab9f385-070e-58e8-9dbd-0d90123dffc8",
           "title": "Kein formaler Prüfplan",
           "description": "Für diesen Lauf lag kein OSCAL Assessment Plan vor. Umfang und Vorgehen ergeben sich aus den Prüfungen von gspp-hostcheck. Mit --assessment-plan lässt sich ein Prüfplan verknüpfen."
         }

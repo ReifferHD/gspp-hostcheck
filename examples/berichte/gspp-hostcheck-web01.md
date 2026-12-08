@@ -1,7 +1,7 @@
 # Grundschutz++-Prüfbericht: web01
 
 - **System:** Host web01 · Debian GNU/Linux 12
-- **Prüfzeitraum:** 2026-12-06T22:36:07+00:00 bis 2026-12-06T22:36:07+00:00
+- **Prüfzeitraum:** 2026-12-08T14:50:16+00:00 bis 2026-12-08T14:50:16+00:00
 - **Werkzeug:** gspp-hostcheck 0.1.0
 - **Katalog:** Anwenderkatalog Grundschutz++ des BSI, Stand 2026-11-19, Commit dc44ea4fb581 der Stand-der-Technik-Bibliothek (CC BY-SA 4.0)
 - **Konfiguration:** `examples/demo-server.ini`
@@ -280,7 +280,7 @@ Je Anforderung steht, ob im gemessenen Teil eine Abweichung vorlag. „Erfüllt�
   - Begründung: Die Anforderung verlangt, die Signaturprüfung für nachladbaren Code im Kernelmodus zu aktivieren; der Hinweis nennt die erzwungene Signaturprüfung von Kernelmodulen unter Linux. Geprüft wird, ob der Kernel unsignierte Module abweist.
   - Nicht erfasst: Der Anforderungssatz verlangt das Einschalten der Prüfung; das wird vollständig gemessen. Nicht bewertet wird, welche Signaturschlüssel der Kernel als vertrauenswürdig führt (laut Hinweis maßgeblich für die Schutzwirkung). eBPF-Programme sind keine Kernelmodule und werden von dieser Prüfung nicht erfasst.
 
-### ? Von außen erreichbar sind nur benötigte Dienste und keine Altprotokolle
+### ? Auf dem Netz lauschen nur benötigte Dienste und keine Altprotokolle
 
 - **Prüfung:** `netzdienste`
 - **Ergebnis:** nicht feststellbar

@@ -1,5 +1,15 @@
 # Änderungen
 
+## Unveröffentlicht
+
+Funde aus dem ersten Lauf auf echter Hardware (Ubuntu 26.04, Kernel 7.0).
+
+- Dateien unter `/proc/sys` werden in Stücken gelesen. Ein einzelner Lesezugriff mit 4 MiB
+  scheiterte dort mit ENOMEM; laufender Kernel, ASLR und Container-Erkennung blieben unbekannt.
+- `netzdienste`: Der Beleg nennt die Ports jetzt „auf Netzadressen lauschend (Firewall nicht
+  berücksichtigt)“ statt „von außen erreichbar“. Die Ports des DHCP-Clients (68/udp, 546/udp)
+  werden nicht mehr bewertet, sondern getrennt aufgeführt.
+
 ## 0.1.0
 
 Erste Fassung.

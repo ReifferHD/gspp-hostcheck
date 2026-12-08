@@ -1,4 +1,4 @@
-"""Von außen erreichbare Netzdienste."""
+"""Auf dem Netz lauschende Dienste."""
 from __future__ import annotations
 
 import ipaddress
@@ -19,6 +19,11 @@ LEGACY = {
     ("tcp", 513): "rlogin",
     ("tcp", 514): "rsh",
 }
+
+
+# Ports, auf denen der DHCP-Client des Systems Antworten zur eigenen Adressvergabe erwartet.
+# Sie bieten keinen Dienst für Dritte an und werden deshalb nicht bewertet.
+DHCP_CLIENT = {("udp", 68), ("udp", 546)}
 
 
 def _decode_v4(hex_addr: str) -> str:
@@ -94,7 +99,7 @@ def _parse_allowed(items: List[str]) -> Set[Tuple[str, int]]:
 
 @check(
     id="netzdienste",
-    title="Von außen erreichbar sind nur benötigte Dienste und keine Altprotokolle",
+    title="Auf dem Netz lauschen nur benötigte Dienste und keine Altprotokolle",
     params=("erlaubte_ports",),
     mappings=[
         Mapping(
@@ -114,9 +119,15 @@ def network_services(sys, cfg):
     sockets = listening_sockets(sys)
     if sockets is None:
         return unknown("Offene Ports lassen sich nur am laufenden System ermitteln (/proc/net fehlt).")
-    external = sorted({(proto, port) for proto, address, port in sockets if not _is_loopback(address)})
+    bound = sorted({(proto, port) for proto, address, port in sockets if not _is_loopback(address)})
+    dhcp = [entry for entry in bound if entry in DHCP_CLIENT]
+    external = [entry for entry in bound if entry not in DHCP_CLIENT]
     listing = ", ".join(f"{port}/{proto}" for proto, port in external) or "keine"
-    evidence = [f"Von außen erreichbare Ports: {listing}"]
+    evidence = [f"Auf Netzadressen lauschende Ports (Firewall nicht berücksichtigt): {listing}"]
+    if dhcp:
+        evidence.append(
+            "Nicht bewertet, DHCP-Client des Systems: " + ", ".join(f"{port}/{proto}" for proto, port in dhcp)
+        )
     legacy = [f"{port}/{proto} ({LEGACY[(proto, port)]})" for proto, port in external if (proto, port) in LEGACY]
     if legacy:
         return failed(
@@ -125,7 +136,7 @@ def network_services(sys, cfg):
             "Die Dienste abschalten und durch SSH/SFTP bzw. verschlüsselte Nachfolger ersetzen.",
         )
     if not external:
-        return passed("Das System nimmt keine Verbindungen von außen an.", evidence)
+        return passed("Kein Dienst lauscht auf einer Netzadresse.", evidence)
     allowed = _parse_allowed(cfg.get_list("erlaubte_ports"))
     if not allowed:
         return unknown(
@@ -137,8 +148,8 @@ def network_services(sys, cfg):
     extra = [f"{port}/{proto}" for proto, port in external if (proto, port) not in allowed]
     if extra:
         return failed(
-            "Erreichbar, aber nicht auf der Soll-Liste: " + ", ".join(extra),
+            "Lauschend, aber nicht auf der Soll-Liste: " + ", ".join(extra),
             evidence,
             "Die Dienste abschalten, an 127.0.0.1 binden oder in die Soll-Liste aufnehmen.",
         )
-    return passed("Alle von außen erreichbaren Ports stehen auf der Soll-Liste.", evidence)
+    return passed("Alle auf dem Netz lauschenden Ports stehen auf der Soll-Liste.", evidence)

@@ -25,7 +25,7 @@ gspp-hostcheck 0.1.0 · Host web01 · Debian GNU/Linux 12 · Kernel 6.1.0-28-amd
 ? nicht feststellbar   netzdienste
     Offene Ports ermittelt; ob sie benötigt werden, lässt sich ohne Soll-Liste nicht bewerten.
     Anforderung: KONF.2.4 (SOLLTE, teilweise)
-    Beleg: Von außen erreichbare Ports: 22/tcp, 443/tcp
+    Beleg: Auf Netzadressen lauschende Ports (Firewall nicht berücksichtigt): 22/tcp, 443/tcp
 
 ✔ erfüllt              ssh-root-login · Direkter Root-Login über SSH ist abgeschaltet.
 – nicht anwendbar      docker-api · Docker ist auf diesem System nicht installiert.
