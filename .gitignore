@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Berichte enthalten Details des geprüften Systems
+/berichte/
+gspp-hostcheck-*.txt
+gspp-hostcheck-*.md
+gspp-hostcheck-*.html
+gspp-hostcheck-*.json
+!examples/berichte/*

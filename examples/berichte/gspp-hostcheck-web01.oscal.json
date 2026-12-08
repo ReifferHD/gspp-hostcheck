@@ -1,0 +1,2544 @@
+{
+  "assessment-results": {
+    "uuid": "abbf0b50-8b5e-5a2b-87e9-dcea66dec4b8",
+    "metadata": {
+      "title": "Grundschutz++-Prüfergebnisse für web01",
+      "last-modified": "2026-12-06T22:36:07+00:00",
+      "version": "2026-12-06T22:36:07+00:00",
+      "oscal-version": "1.1.3",
+      "props": [
+        {
+          "name": "generator",
+          "ns": "urn:gspp-hostcheck:ns:1",
+          "value": "gspp-hostcheck 0.1.0"
+        }
+      ],
+      "links": [
+        {
+          "href": "#47047148-cf0b-5b7c-89b3-f9b22da2bc57",
+          "rel": "reference"
+        }
+      ],
+      "remarks": "Dieser Bericht ist ein Hilfsmittel und weder Zertifikat noch Testat. Er zeigt, was sich auf dem geprüften System zum Prüfzeitpunkt messen ließ. Ob eine Anforderung des Grundschutz++ erfüllt ist, entscheidet die Institution im Rahmen ihres ISMS. Die Zuordnung von Prüfung zu Anforderung ist die Einschätzung dieses Projekts und nicht vom BSI geprüft."
+    },
+    "import-ap": {
+      "href": "#e53f63e6-54db-5c4f-a866-df9ad2b64fdf"
+    },
+    "results": [
+      {
+        "uuid": "a1349608-61fe-53e9-bc3c-533a246aaec4",
+        "title": "Automatisierte Prüfung von web01",
+        "description": "Lauf von gspp-hostcheck 0.1.0 auf Host web01 · Debian GNU/Linux 12. Gemessen wurden technisch prüfbare Anforderungen des Anwenderkatalogs Grundschutz++.",
+        "start": "2026-12-06T22:36:07+00:00",
+        "end": "2026-12-06T22:36:07+00:00",
+        "props": [
+          {
+            "name": "tool",
+            "ns": "urn:gspp-hostcheck:ns:1",
+            "value": "gspp-hostcheck 0.1.0"
+          },
+          {
+            "name": "catalog-commit",
+            "ns": "urn:gspp-hostcheck:ns:1",
+            "value": "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35"
+          },
+          {
+            "name": "privileged",
+            "ns": "urn:gspp-hostcheck:ns:1",
+            "value": "false"
+          }
+        ],
+        "local-definitions": {
+          "inventory-items": [
+            {
+              "uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+              "description": "Geprüftes System: Host web01 · Debian GNU/Linux 12",
+              "props": [
+                {
+                  "name": "hostname",
+                  "ns": "urn:gspp-hostcheck:ns:1",
+                  "value": "web01"
+                },
+                {
+                  "name": "os-name",
+                  "ns": "urn:gspp-hostcheck:ns:1",
+                  "value": "Debian GNU/Linux"
+                },
+                {
+                  "name": "os-version",
+                  "ns": "urn:gspp-hostcheck:ns:1",
+                  "value": "12"
+                },
+                {
+                  "name": "kernel",
+                  "ns": "urn:gspp-hostcheck:ns:1",
+                  "value": "-"
+                }
+              ]
+            }
+          ]
+        },
+        "reviewed-controls": {
+          "description": "Anforderungen, zu denen mindestens eine Prüfung hinsehen konnte. Ein finding gibt es nur, wo die Messung den Anforderungssatz vollständig entscheidet; alles andere steht als observation mit der Eigenschaft statement-id.",
+          "control-selections": [
+            {
+              "include-controls": [
+                {
+                  "control-id": "BER.3.10",
+                  "statement-ids": [
+                    "BER.3.10_stm"
+                  ]
+                },
+                {
+                  "control-id": "BER.3.12",
+                  "statement-ids": [
+                    "BER.3.12_stm"
+                  ]
+                },
+                {
+                  "control-id": "BER.3.16",
+                  "statement-ids": [
+                    "BER.3.16_stm"
+                  ]
+                },
+                {
+                  "control-id": "BER.6.2",
+                  "statement-ids": [
+                    "BER.6.2_stm"
+                  ]
+                },
+                {
+                  "control-id": "BER.6.3",
+                  "statement-ids": [
+                    "BER.6.3_stm"
+                  ]
+                },
+                {
+                  "control-id": "BER.6.5",
+                  "statement-ids": [
+                    "BER.6.5_stm"
+                  ]
+                },
+                {
+                  "control-id": "BER.7.2",
+                  "statement-ids": [
+                    "BER.7.2_stm"
+                  ]
+                },
+                {
+                  "control-id": "DET.3.2",
+                  "statement-ids": [
+                    "DET.3.2_stm"
+                  ]
+                },
+                {
+                  "control-id": "DET.3.2.1",
+                  "statement-ids": [
+                    "DET.3.2.1_stm"
+                  ]
+                },
+                {
+                  "control-id": "DET.3.2.2",
+                  "statement-ids": [
+                    "DET.3.2.2_stm"
+                  ]
+                },
+                {
+                  "control-id": "DET.3.2.4",
+                  "statement-ids": [
+                    "DET.3.2.4_stm"
+                  ]
+                },
+                {
+                  "control-id": "DET.3.6",
+                  "statement-ids": [
+                    "DET.3.6_stm"
+                  ]
+                },
+                {
+                  "control-id": "DET.3.7",
+                  "statement-ids": [
+                    "DET.3.7_stm"
+                  ]
+                },
+                {
+                  "control-id": "DET.4.2",
+                  "statement-ids": [
+                    "DET.4.2_stm"
+                  ]
+                },
+                {
+                  "control-id": "DET.5.10",
+                  "statement-ids": [
+                    "DET.5.10_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.2.2",
+                  "statement-ids": [
+                    "KONF.2.2_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.2.4",
+                  "statement-ids": [
+                    "KONF.2.4_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.2.9",
+                  "statement-ids": [
+                    "KONF.2.9_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.3.2",
+                  "statement-ids": [
+                    "KONF.3.2_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.3.7",
+                  "statement-ids": [
+                    "KONF.3.7_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.3.8",
+                  "statement-ids": [
+                    "KONF.3.8_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.4.1.1",
+                  "statement-ids": [
+                    "KONF.4.1.1_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.4.2",
+                  "statement-ids": [
+                    "KONF.4.2_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.4.2.1",
+                  "statement-ids": [
+                    "KONF.4.2.1_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.4.3",
+                  "statement-ids": [
+                    "KONF.4.3_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.4.4",
+                  "statement-ids": [
+                    "KONF.4.4_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.4.5",
+                  "statement-ids": [
+                    "KONF.4.5_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.5.1",
+                  "statement-ids": [
+                    "KONF.5.1_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.6.1",
+                  "statement-ids": [
+                    "KONF.6.1_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.6.1.2",
+                  "statement-ids": [
+                    "KONF.6.1.2_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.6.4",
+                  "statement-ids": [
+                    "KONF.6.4_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.7.1",
+                  "statement-ids": [
+                    "KONF.7.1_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.7.2",
+                  "statement-ids": [
+                    "KONF.7.2_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.7.3",
+                  "statement-ids": [
+                    "KONF.7.3_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.7.14",
+                  "statement-ids": [
+                    "KONF.7.14_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.7.15",
+                  "statement-ids": [
+                    "KONF.7.15_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.7.16",
+                  "statement-ids": [
+                    "KONF.7.16_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.7.16.1",
+                  "statement-ids": [
+                    "KONF.7.16.1_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.8.1",
+                  "statement-ids": [
+                    "KONF.8.1_stm"
+                  ]
+                },
+                {
+                  "control-id": "KONF.8.1.1",
+                  "statement-ids": [
+                    "KONF.8.1.1_stm"
+                  ]
+                },
+                {
+                  "control-id": "NOT.4.4",
+                  "statement-ids": [
+                    "NOT.4.4_stm"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "observations": [
+          {
+            "uuid": "2b14f8d6-11fc-5a35-93d3-17b876c85359",
+            "title": "SSH lehnt Konten mit leerem Passwort ab",
+            "description": "SSH lehnt leere Passwörter ab.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "ssh-leere-passwoerter"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.4.3_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Andere Fernwartungswege (RDP, VNC, Herstellerlösungen, Web-Konsolen) und die Güte der Authentifizierungsmittel."
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.5.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Lokale Anmeldung, Bildschirmsperre und weitere Zugangswege."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "sshd permitemptypasswords = no (Quelle: OpenSSH-Vorgabe (nicht gesetzt))"
+              }
+            ]
+          },
+          {
+            "uuid": "9060bfca-869a-527b-8ba0-27ea98171151",
+            "title": "SSH-Anmeldung nur mit Schlüssel, nicht mit Passwort",
+            "description": "SSH nimmt nur Schlüssel an; Passwort-Anmeldung ist abgeschaltet.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "ssh-nur-schluessel"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.4.3_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Ob Schlüssel geschützt aufbewahrt werden, ob ein zweiter Faktor verlangt ist (BER.5.8, BER.5.9) und PAM-Module, die zusätzlich abfragen."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "sshd passwordauthentication = no (Quelle: Konfigurationsdateien)"
+              },
+              {
+                "description": "sshd kbdinteractiveauthentication = no (Quelle: Konfigurationsdateien)"
+              }
+            ]
+          },
+          {
+            "uuid": "ae58c604-cb1a-5605-bf71-4ad7f56149ae",
+            "title": "Kein direkter Root-Login über SSH",
+            "description": "Direkter Root-Login über SSH ist abgeschaltet.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "ssh-root-login"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.4.4_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Andere Fernwartungswege; ob nach der Anmeldung Rechte personenbezogen erweitert werden."
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "BER.3.16_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Ob root tatsächlich von mehreren Personen genutzt wird. Bei genau einer administrierenden Person kann die Abweichung begründet akzeptiert werden."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "sshd permitrootlogin = no (Quelle: Konfigurationsdateien)"
+              }
+            ]
+          },
+          {
+            "uuid": "28eafd90-ed36-5961-badb-2adca1eaee55",
+            "title": "SSH-Server leitet keinen Authentisierungsagenten weiter",
+            "description": "Der SSH-Server erlaubt die Weiterleitung des Authentisierungsagenten.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "ssh-agent-weiterleitung"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.4.1.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Client-Einstellungen der Nutzenden (ForwardAgent in ~/.ssh/config), Kerberos-Delegation und andere Formen der Weitergabe von Anmeldeinformationen."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "sshd allowagentforwarding = yes (Quelle: OpenSSH-Vorgabe (nicht gesetzt))"
+              }
+            ],
+            "remarks": "Abhilfe: „AllowAgentForwarding no“ setzen; für Sprungserver „ProxyJump“ statt Agent-Weiterleitung verwenden."
+          },
+          {
+            "uuid": "02125498-6cd0-55c2-87dc-dcd44ec2573f",
+            "title": "SSH-Server schränkt X11- und Port-Weiterleitung ein",
+            "description": "Uneingeschränkt aktiv: X11Forwarding, AllowTcpForwarding.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "ssh-weiterleitungen"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.4.4_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Ob einzelne Weiterleitungen betrieblich benötigt und über Match-Blöcke gezielt erlaubt sind."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "sshd x11forwarding = yes (Quelle: Konfigurationsdateien)"
+              },
+              {
+                "description": "sshd allowtcpforwarding = yes (Quelle: OpenSSH-Vorgabe (nicht gesetzt))"
+              }
+            ],
+            "remarks": "Abhilfe: „X11Forwarding no“ und „AllowTcpForwarding no“ (oder „local“) setzen; benötigte Ausnahmen gezielt in einem Match-Block erlauben."
+          },
+          {
+            "uuid": "84b8f424-6976-590b-a708-10ba2cdf56ac",
+            "title": "SSH-Server bietet keine veralteten Kryptoverfahren an",
+            "description": "Die wirksame Verfahrensliste liefert nur „sshd -T“; dafür sind Root-Rechte und ein installierter sshd nötig.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "ssh-kryptoverfahren"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.2.2_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Kein Abgleich mit der Positivliste der BSI TR-02102-4; andere Dienste (TLS, IPsec, Datenträgerverschlüsselung) sind nicht erfasst."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "remarks": "Abhilfe: Mit Root-Rechten erneut ausführen."
+          },
+          {
+            "uuid": "5613e55e-ae34-5f46-92a1-5c9a2ef3fe0c",
+            "title": "SSH-Hostschlüssel haben eine ausreichende Länge",
+            "description": "Keine öffentlichen Hostschlüssel unter /etc/ssh gefunden.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "ssh-hostschluessel"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "BER.7.2_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Schlüssel der Nutzenden, Zertifikate, TLS-Schlüssel und der Erzeugungsprozess selbst. Den Schwellwert bitte gegen die aktuelle Fassung der TR-02102 prüfen."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00"
+          },
+          {
+            "uuid": "2879d398-d839-58ac-b1f5-8066c30b5c34",
+            "title": "Das System sucht selbsttätig nach Sicherheitsupdates",
+            "description": "Die Paketlisten werden regelmäßig automatisch aktualisiert.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "updates-automatische-suche"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.8.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Software außerhalb der Paketverwaltung (Container-Images, manuell installierte Programme, Firmware) und ob jemand benachrichtigt wird."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "APT::Periodic::Update-Package-Lists = 1 (Quelle: /etc/apt/apt.conf.d/20auto-upgrades, /etc/apt/apt.conf.d/50unattended-upgrades)"
+              },
+              {
+                "description": "apt-daily.timer: aktiviert (laut Unit-Dateien)"
+              }
+            ]
+          },
+          {
+            "uuid": "eeb3dd9a-bf07-5b4b-98f2-c693584aefef",
+            "title": "Sicherheitsupdates werden automatisch installiert",
+            "description": "unattended-upgrades installiert Updates automatisch.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "updates-automatische-installation"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.8.1.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Ob die Installation tatsächlich durchläuft (siehe Prüfung „updates-ausstehend“), Software außerhalb der Paketverwaltung und Firmware."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "APT::Periodic::Unattended-Upgrade = 1 (Quelle: /etc/apt/apt.conf.d/20auto-upgrades, /etc/apt/apt.conf.d/50unattended-upgrades)"
+              },
+              {
+                "description": "unattended-upgrades installiert: ja"
+              },
+              {
+                "description": "apt-daily-upgrade.timer: aktiviert (laut Unit-Dateien)"
+              }
+            ]
+          },
+          {
+            "uuid": "d37cab9f-55d8-5b35-b8ec-c5d359f4e677",
+            "title": "Keine Sicherheitsupdates stehen aus",
+            "description": "Ausstehende Updates lassen sich nur am laufenden System ermitteln.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "updates-ausstehend"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "DET.5.10_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Das Verfahren selbst (Zuständigkeit, Fristen, Tests), andere Systeme des Informationsverbunds und Software außerhalb der Paketverwaltung. Momentaufnahme zum Prüfzeitpunkt."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00"
+          },
+          {
+            "uuid": "f53e47b6-4a53-5a43-9bb7-034d3c171187",
+            "title": "Kein Neustart steht aus, damit Updates wirksam werden",
+            "description": "Welcher Kernel läuft, ist ohne laufendes System nicht bekannt; ein Vergleich mit /boot ist nicht möglich.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "updates-neustart"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "DET.5.10_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Dienste, die nach einem Bibliotheks-Update neu gestartet werden müssten, und Live-Patching, das einen Neustart ersetzt."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "relevant-evidence": [
+              {
+                "description": "neuester installierter Kernel: 6.1.0-28-amd64"
+              }
+            ]
+          },
+          {
+            "uuid": "3035afc4-b9ab-59a4-a8d2-caa4127382f4",
+            "title": "Lokale Firewall sperrt eingehende Verbindungen standardmäßig",
+            "description": "Eingehende Verbindungen sind standardmäßig gesperrt.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "firewall-eingehend"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.7.15_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Ob die freigegebenen Verbindungen tatsächlich nur die betrieblich notwendigen sind (Allowlist-Ansatz laut Hinweis), sowie Filter auf vorgelagerten Netzkomponenten."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "ufw: ENABLED=yes, eingehend DROP, ausgehend ACCEPT, IPV6=yes"
+              },
+              {
+                "description": "Die geladenen Regeln wurden nicht gelesen; das Ergebnis beruht auf der dauerhaften Konfiguration."
+              }
+            ]
+          },
+          {
+            "uuid": "e514fbdf-2051-5e30-a6dd-f888a5442007",
+            "title": "Lokale Firewall schränkt ausgehende Verbindungen ein",
+            "description": "Ausgehende Verbindungen sind nicht standardmäßig gesperrt.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "firewall-ausgehend"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.7.15_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Ob die freigegebenen Verbindungen tatsächlich nur die betrieblich notwendigen sind (Allowlist-Ansatz laut Hinweis), sowie Filter auf vorgelagerten Netzkomponenten."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "ufw: ENABLED=yes, eingehend DROP, ausgehend ACCEPT, IPV6=yes"
+              },
+              {
+                "description": "Die geladenen Regeln wurden nicht gelesen; das Ergebnis beruht auf der dauerhaften Konfiguration."
+              }
+            ],
+            "remarks": "Abhilfe: Ausgehend standardmäßig sperren und benötigte Ziele freigeben (DNS, Zeitquelle, Paketquellen, Protokollserver), z. B. „ufw default deny outgoing“ mit passenden „ufw allow out“-Regeln. Erst testen, dann dauerhaft setzen."
+          },
+          {
+            "uuid": "99356b97-ad56-5563-b38c-717f67e9712a",
+            "title": "Fest eingebaute Datenträger sind verschlüsselt",
+            "description": "Die Zuordnung von Dateisystemen zu Geräten lässt sich nur am laufenden System ermitteln.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "speicher-verschluesselung"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.3.2_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Verschlüsselung unterhalb des Betriebssystems (selbstverschlüsselnde Laufwerke, Hypervisor, Speichersystem, Cloud-Volume), ZFS-eigene Verschlüsselung, die Güte von Verfahren und Schlüssel sowie die bewusst unverschlüsselte Startpartition."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00"
+          },
+          {
+            "uuid": "7b022688-9b85-5666-8478-8c3a93bc8745",
+            "title": "Das System nutzt nur autorisierte Zeitquellen",
+            "description": "Alle konfigurierten Zeitquellen stehen auf der Soll-Liste.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "zeitquellen"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.4.5_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Authentisierung der Zeitquellen (NTS, Schlüssel), Zeitabgleich durch den Hypervisor und ob die Soll-Liste selbst freigegeben wurde."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "Zeitdienst aktiv: chrony"
+              },
+              {
+                "description": "Konfigurierte Quellen: ptbtime1.ptb.de, ptbtime2.ptb.de"
+              },
+              {
+                "description": "Soll-Liste: ptbtime1.ptb.de, ptbtime2.ptb.de"
+              }
+            ]
+          },
+          {
+            "uuid": "8868e0df-db60-5d3f-8ea4-b816de75bed3",
+            "title": "Das System nutzt nur autorisierte DNS-Server",
+            "description": "Alle eingetragenen DNS-Server stehen auf der Soll-Liste.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "dns-server"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.4.2_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Anwendungen mit eigenem Resolver (z. B. Browser mit DNS over HTTPS), Upstream-Server eines lokalen Resolvers und ob die Soll-Liste selbst freigegeben wurde."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "/etc/resolv.conf: 192.0.2.53, 192.0.2.54"
+              },
+              {
+                "description": "Soll-Liste: 192.0.2.53, 192.0.2.54"
+              }
+            ]
+          },
+          {
+            "uuid": "795aaf87-c965-5b67-96ca-6282fc76af74",
+            "title": "DNS-Anfragen werden verschlüsselt übertragen",
+            "description": "Der Systemresolver sendet DNS-Anfragen unverschlüsselt an die eingetragenen Server.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "dns-verschluesselung"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.4.2.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Anwendungen mit eigenem Resolver, das verwendete Kryptoverfahren und ob der Upstream-Server das Zertifikat der Gegenstelle prüft."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "/etc/resolv.conf: 192.0.2.53, 192.0.2.54"
+              }
+            ],
+            "remarks": "Abhilfe: Einen Resolver mit DNS over TLS einrichten, z. B. systemd-resolved mit „DNSOverTLS=yes“ oder unbound mit „forward-tls-upstream: yes“."
+          },
+          {
+            "uuid": "86da5320-2521-5b85-8d87-50cf50c63f8a",
+            "title": "Kein Konto lässt sich ohne Passwort anmelden",
+            "description": "Kein Konto hat ein leeres Passwort.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "konten-leeres-passwort"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.5.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Anmeldung über Verzeichnisdienste, Bildschirmsperre, Biometrie und die Güte vorhandener Passwörter."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "/etc/passwd: 5 Konten, davon mit leerem Passwortfeld: 0"
+              },
+              {
+                "description": "/etc/shadow: 5 Einträge, davon mit leerem Passwort: 0"
+              }
+            ]
+          },
+          {
+            "uuid": "99967e8b-1081-5885-85ec-b2c87fb66c86",
+            "title": "Nur root hat die Benutzerkennung 0",
+            "description": "Nur root hat die UID 0.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "konten-uid0"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.6.4_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Privilegien über sudo, Capabilities, Gruppen wie docker oder setuid-Programme."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "/etc/passwd: Konten mit UID 0: root"
+              }
+            ]
+          },
+          {
+            "uuid": "3ff67bac-92fa-5a0a-8854-596fa432999d",
+            "title": "sudo verlangt für uneingeschränkte Rechte eine Authentifizierung",
+            "description": "Uneingeschränkte sudo-Rechte ohne Passwort: /etc/sudoers.d/90-deploy: deploy",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "sudo-ohne-passwort"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.6.4_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Gezielte NOPASSWD-Freigaben einzelner Kommandos (können ebenfalls zur Rechteausweitung taugen), Regeln aus Verzeichnisdiensten oder weiteren includedir-Ordnern, polkit-Regeln und andere Wege zu Root-Rechten."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "/etc/sudoers.d/90-deploy: deploy ALL=(ALL) NOPASSWD: ALL"
+              }
+            ],
+            "remarks": "Abhilfe: „NOPASSWD:“ entfernen oder auf die tatsächlich benötigten Kommandos beschränken."
+          },
+          {
+            "uuid": "8eef5af4-b363-53b1-8102-9c191c3a6889",
+            "title": "Triviale Passwörter werden beim Setzen abgelehnt",
+            "description": "pam_pwquality lehnt Wörterbuch- und Trivialpasswörter ab.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "passwort-trivial"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "BER.6.3_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Abgleich mit Leak-Datenbanken, Passwörter in Anwendungen und Verzeichnisdiensten sowie von root gesetzte Passwörter, sofern das Modul sie nicht erzwingt."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "Ausgewertet: /etc/pam.d/common-password"
+              },
+              {
+                "description": "pam_pwquality aktiv (/etc/pam.d/common-password): dictcheck = 1, minlen = 8"
+              }
+            ]
+          },
+          {
+            "uuid": "bd47830d-d8e8-5a88-a330-5b1e3ae14cbc",
+            "title": "Früher verwendete Passwörter werden abgelehnt",
+            "description": "Es ist keine Passwort-Historie eingerichtet.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "passwort-wiederverwendung"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "BER.6.2_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Gleiche Passwörter auf mehreren Systemen (im Hinweis: identische lokale Administratorpasswörter) und die Wiederverwendung über verschiedene Dienste hinweg."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "Ausgewertet: /etc/pam.d/common-password"
+              }
+            ],
+            "remarks": "Abhilfe: pam_pwhistory in den Passwort-Stack aufnehmen, z. B. „password required pam_pwhistory.so remember=10 use_authtok“ vor pam_unix."
+          },
+          {
+            "uuid": "af4bd136-46c9-5e41-9f5d-8bf76ddd9c26",
+            "title": "Passwörter laufen nicht nach festem Intervall ab",
+            "description": "Das System erzwingt einen periodischen Passwortwechsel (betroffene Konten: deploy (90 Tage)).",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "passwort-wechselzwang"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "BER.6.5_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Ob bei einem Anlass tatsächlich gewechselt wird, sowie Richtlinien in Verzeichnisdiensten. Achtung: Andere Härtungskataloge (z. B. CIS) verlangen das Gegenteil."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "/etc/login.defs PASS_MAX_DAYS = 99999"
+              },
+              {
+                "description": "/etc/shadow: Konten mit Passwort und Höchstalter: deploy (90 Tage)"
+              }
+            ],
+            "remarks": "Abhilfe: In /etc/login.defs „PASS_MAX_DAYS 99999“ setzen und für bestehende Konten „chage -M 99999 NAME“ ausführen; Wechsel stattdessen bei Verdacht auf Kompromittierung anstoßen."
+          },
+          {
+            "uuid": "c4d45096-628a-52e0-95e8-cb578173205a",
+            "title": "Fehlgeschlagene Anmeldeversuche führen zu einer vorübergehenden Sperre",
+            "description": "Sperre nach Fehlversuchen eingerichtet: fail2ban.service",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "anmeldeversuche-begrenzt"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "BER.3.10_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Den konkreten Schwellwert der Institution, Anmeldungen an Anwendungen (BER.3.11) und Authentifizierung, die PAM umgeht (SSH-Schlüssel)."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login"
+              },
+              {
+                "description": "Aktiv: fail2ban.service"
+              },
+              {
+                "description": "sshd MaxAuthTries = 6 (begrenzt Versuche je Verbindung, sperrt nicht)"
+              }
+            ]
+          },
+          {
+            "uuid": "2ce6b62e-a770-5761-8112-9698a2ce5892",
+            "title": "Untätige Sitzungen werden nach einer Frist gesperrt oder beendet",
+            "description": "Untätige Sitzungen enden nach 600 s.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "sitzung-inaktivitaet"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "BER.3.12_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Bildschirmsperren grafischer Oberflächen, Sitzungen in Anwendungen (BER.3.13) und Programme, die ein Shell-Zeitlimit umgehen (z. B. tmux, laufende Editoren)."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "Soll: höchstens 900 s"
+              },
+              {
+                "description": "/etc/profile.d/tmout.sh: TMOUT=600"
+              }
+            ]
+          },
+          {
+            "uuid": "2afbb324-288b-5187-aa99-bf91fc0ad168",
+            "title": "Systemereignisse werden dauerhaft protokolliert",
+            "description": "Systemprotokolle werden dauerhaft gespeichert; keine Zeitgrenze unterschreitet die Soll-Frist.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "protokollierung-dauerhaft"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "DET.3.2_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Welche Ereignisse als sicherheitsrelevant festgelegt sind, die tatsächlich vorhandene Historie (größenbasierte Rotation kann früher löschen) und Protokolle von Anwendungen."
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "DET.3.2.4_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Fehlermeldungen von Anwendungen, die an der Systemprotokollierung vorbei in eigene Dateien schreiben."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "journald: Storage = auto, /var/log/journal vorhanden → dauerhaft"
+              },
+              {
+                "description": "Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)"
+              },
+              {
+                "description": "journald: MaxRetentionSec = 1month, SystemMaxUse = 2G"
+              },
+              {
+                "description": "Soll-Frist: 30 Tage"
+              },
+              {
+                "description": "Hinweis: Größenbasierte Rotation kann Einträge vor Ablauf der Frist löschen; die vorhandene Historie wurde nicht gemessen."
+              }
+            ]
+          },
+          {
+            "uuid": "55d956d9-4dd6-5a0b-b48f-6aeb7cf251e1",
+            "title": "Erfolgreiche und fehlgeschlagene Anmeldungen werden protokolliert",
+            "description": "Anmeldeereignisse von PAM und sshd landen im dauerhaften Systemprotokoll.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "protokollierung-anmeldungen"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "DET.3.2.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Anmeldungen an Anwendungen und Web-Oberflächen, physische Zutrittskontrolle sowie Dienste, deren Protokollierung abgeschaltet wurde."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "journald: Storage = auto, /var/log/journal vorhanden → dauerhaft"
+              },
+              {
+                "description": "Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)"
+              },
+              {
+                "description": "sshd LogLevel = INFO (Quelle: OpenSSH-Vorgabe (nicht gesetzt))"
+              }
+            ]
+          },
+          {
+            "uuid": "3c9a639e-7bfc-5e6f-ba5a-7792ba623309",
+            "title": "Ausgeführte Kommandozeilenbefehle werden protokolliert",
+            "description": "Kein bekannter Mechanismus protokolliert ausgeführte Befehle (geprüft: auditd mit execve-Regel, pam_tty_audit, snoopy).",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "protokollierung-befehle"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "true"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "DET.3.2.2_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Andere Lösungen (eBPF-Sensoren, EDR-Agenten, zentrale Sitzungsaufzeichnung) und ob die Protokolle ausgewertet werden. sudo allein erfasst nur darüber gestartete Befehle."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "auditd: nicht aktiv"
+              },
+              {
+                "description": "keine Audit-Regeldateien unter /etc/audit vorhanden"
+              },
+              {
+                "description": "sudo protokolliert nur darüber gestartete Befehle; das genügt für die Anforderung nicht."
+              }
+            ],
+            "remarks": "Abhilfe: auditd installieren und eine Regel ergänzen, z. B. in /etc/audit/rules.d/exec.rules: „-a always,exit -F arch=b64 -S execve -k exec“ (und entsprechend für b32)."
+          },
+          {
+            "uuid": "3f4d1775-fd42-57a4-bf1c-7cf0b794f927",
+            "title": "Der Speicher für Protokolle ist begrenzt und nicht erschöpft",
+            "description": "Rotation ist eingerichtet; der freie Speicher ließ sich nicht messen.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "protokollierung-speicher"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "DET.3.6_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Ob jemand bei Engpässen alarmiert wird und ob die Rotation Daten vor Ablauf der Aufbewahrungsfrist löscht."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "relevant-evidence": [
+              {
+                "description": "journald: Storage = auto, /var/log/journal vorhanden → dauerhaft"
+              },
+              {
+                "description": "Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)"
+              },
+              {
+                "description": "Rotation: journald (eingebaute Größenbegrenzung), logrotate (Timer)"
+              }
+            ]
+          },
+          {
+            "uuid": "9d32e1cd-bdc4-5d54-9632-6e3f9d6912e4",
+            "title": "Protokolle sind vor nachträglicher Veränderung auf dem System geschützt",
+            "description": "Protokolle liegen nur lokal und unversiegelt vor; wer Root-Rechte hat, kann sie unbemerkt ändern (geprüft: rsyslog-Weiterleitung, gängige Versand-Agenten, journald-Versiegelung).",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "protokollierung-manipulationsschutz"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "true"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "DET.3.7_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Ob der Zielserver Änderungen revisionssicher dokumentiert, wer dort Zugriff hat und ob der Prüfschlüssel der Versiegelung getrennt aufbewahrt wird."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "remarks": "Abhilfe: Protokolle an einen getrennten Server weiterleiten (rsyslog, systemd-journal-upload) oder mit „journalctl --setup-keys“ die Versiegelung einrichten und den Prüfschlüssel getrennt aufbewahren."
+          },
+          {
+            "uuid": "b31fe959-823f-5256-8651-6b397df883ad",
+            "title": "Adressraum-Randomisierung und Ausführungsschutz sind aktiv",
+            "description": "ASLR ist vollständig aktiv.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "kernel-aslr"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.7.16.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Ob einzelne Programme ohne PIE oder Stack-Schutz gebaut wurden, sowie hardwarebasierte Schutzfunktionen (TEE)."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "sysctl-Dateien: kernel.randomize_va_space = 2"
+              }
+            ]
+          },
+          {
+            "uuid": "90289db9-875f-5c91-acc1-94df60003de6",
+            "title": "Bekannte Prozessor-Schwachstellen sind abgemildert",
+            "description": "Der Kernel stellt keine Angaben unter /sys/devices/system/cpu/vulnerabilities bereit.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "kernel-cpu-schwachstellen"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.7.16.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Fehlende Microcode-Updates, die der Kernel nicht erkennt, und Schwachstellen ohne Eintrag unter /sys/devices/system/cpu/vulnerabilities."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00"
+          },
+          {
+            "uuid": "ca53be0a-0721-59f3-a4b6-ac47b2171cb0",
+            "title": "Schutzfunktionen des Kernels gegen Ausnutzung sind eingeschaltet",
+            "description": "Alle geprüften Schutzschalter sind gesetzt.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "kernel-haertung"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.7.16_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Weitere Schutzfunktionen (Lockdown, seccomp, SELinux/AppArmor) und ob laufende Programme mit Schutzmechanismen gebaut wurden. Die Auswahl der Schalter ist eine Auslegung dieses Projekts."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "kernel.kptr_restrict = 2 (erwartet >= 1; verbirgt Kernel-Adressen; Quelle: sysctl-Dateien)"
+              },
+              {
+                "description": "kernel.dmesg_restrict = 1 (erwartet 1; Kernel-Meldungen nur für Privilegierte; Quelle: sysctl-Dateien)"
+              },
+              {
+                "description": "kernel.yama.ptrace_scope = 1 (erwartet >= 1; kein Anhängen an fremde Prozesse; Quelle: sysctl-Dateien)"
+              },
+              {
+                "description": "fs.protected_symlinks = 1 (erwartet 1; Schutz vor Symlink-Angriffen; Quelle: sysctl-Dateien)"
+              },
+              {
+                "description": "fs.protected_hardlinks = 1 (erwartet 1; Schutz vor Hardlink-Angriffen; Quelle: sysctl-Dateien)"
+              }
+            ]
+          },
+          {
+            "uuid": "5b5f31bc-8d8a-57e9-aa9e-7c8f97cfb4b4",
+            "title": "Der Kernel lädt nur signierte Module",
+            "description": "Der Kernel stellt keine Angaben zur Modulsignatur bereit.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "kernel-modulsignatur"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.7.14_stm",
+                "remarks": "Abdeckung: full; Grundlage: wording. Nicht erfasst: Der Anforderungssatz verlangt das Einschalten der Prüfung; das wird vollständig gemessen. Nicht bewertet wird, welche Signaturschlüssel der Kernel als vertrauenswürdig führt (laut Hinweis maßgeblich für die Schutzwirkung). eBPF-Programme sind keine Kernelmodule und werden von dieser Prüfung nicht erfasst."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00"
+          },
+          {
+            "uuid": "a03c79e6-e0c1-5f14-b78c-25c543930f6b",
+            "title": "Der Startvorgang ist durch Secure Boot abgesichert",
+            "description": "Der Secure-Boot-Zustand lässt sich nur am laufenden System ermitteln.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "secure-boot"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.2.9_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Welche Schlüssel die Firmware akzeptiert, ob Kernel-Kommandozeile und initrd in die Prüfung einbezogen sind und ob ein Hardware-Vertrauensanker (TPM) gemessen startet."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00"
+          },
+          {
+            "uuid": "fa6ae043-be95-5a26-8c96-ea6fe4669f46",
+            "title": "Dateien werden beim Öffnen automatisch auf Schadcode geprüft",
+            "description": "Kein bekannter Agent mit Echtzeitprüfung gefunden.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "schadcode-echtzeit"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "true"
+              },
+              {
+                "name": "accepted-reason",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "Reiner Webserver ohne Datei-Uploads; Risiko am 12.11.2026 vom ISB akzeptiert (Beispiel)"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.7.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Nicht gelistete Produkte, die Aktualität und Konfiguration des Agenten und Prüfungen, die auf einem zentralen System stattfinden (laut Hinweis für Netzlaufwerke zulässig)."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "Gesucht: ElasticEndpoint, cbagentd, clamav-clamonacc, clamonacc, drweb-configd, ds_agent, eea, efs, elastic-endpoint, esets, falcon-sensor, kesl, mdatp, mfetpd, sav-protect, sentinelone, sophos-spl"
+              }
+            ],
+            "remarks": "Abhilfe: Einen Echtzeit-Scanner einrichten (z. B. ClamAV mit clamonacc oder eine EDR-Lösung). Läuft ein anderes Produkt, dieses als Ausnahme mit Begründung eintragen."
+          },
+          {
+            "uuid": "ad1b1e3f-d860-57b8-9568-59e2759c0836",
+            "title": "Das Dateisystem wird regelmäßig auf Schadcode durchsucht",
+            "description": "Kein regelmäßiger Scan auf Schadcode gefunden.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "schadcode-scan"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "true"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.7.2_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Nicht gelistete Produkte, den Umfang des Scans und ob Funde jemanden erreichen (KONF.7.5)."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "Gesucht: cron-Einträge und Timer für clamscan, clamdscan, maldet, rkhunter, chkrootkit; EDR-Agenten"
+              }
+            ],
+            "remarks": "Abhilfe: Einen geplanten Scan einrichten, z. B. täglich „clamscan -ri /home /srv“ per Timer, und Funde melden lassen."
+          },
+          {
+            "uuid": "71f12c36-cede-5ce4-a85d-b6cb6248b629",
+            "title": "Die Erkennungsmuster des Virenscanners werden automatisch aktualisiert",
+            "description": "ClamAV ist nicht installiert; andere Produkte aktualisieren sich über ihren Agenten.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "schadcode-signaturen"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_anwendbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.7.6_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Andere Produkte (aktualisieren sich meist über ihren Agenten) und ob die Aktualisierung gelingt."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00"
+          },
+          {
+            "uuid": "2eef1ba8-5091-5327-8b14-1e9162b5f04c",
+            "title": "Ein automatischer Mechanismus überwacht das System auf Angriffe",
+            "description": "Erkennungssystem aktiv: fail2ban",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "angriffserkennung"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "true"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "DET.4.2_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Netzbasierte Erkennung außerhalb des Hosts, nicht gelistete Produkte, die Güte der Regeln und ob Alarme ausgewertet werden."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "Aktive Units: fail2ban.service"
+              }
+            ]
+          },
+          {
+            "uuid": "7b1152c0-7cca-5c79-b0f8-43a74df0cbf6",
+            "title": "Hostbasierte Angriffserkennung oder Integritätsprüfung ist aktiv",
+            "description": "Keine bekannte hostbasierte Angriffserkennung oder Integritätsprüfung gefunden.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "host-angriffserkennung"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "true"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.7.3_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Nicht gelistete Produkte, die überwachten Pfade und ob Abweichungen jemanden erreichen."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "Gesucht: aide, aidecheck, dailyaidecheck, falco, falco-bpf, falco-kmod, falco-modern-bpf, osqueryd, ossec, ossec-hids, samhain, tripwire, wazuh-agent, cron-Einträge für aide/tripwire/samhain sowie EDR-Agenten"
+              }
+            ],
+            "remarks": "Abhilfe: Zum Beispiel AIDE einrichten („aideinit“, täglicher Timer) oder einen Wazuh-Agenten installieren."
+          },
+          {
+            "uuid": "5df1e7ea-a890-5c46-ab0f-ddace77fa1d1",
+            "title": "Der Anschluss von USB-Geräten ist eingeschränkt",
+            "description": "Im Dateisystem ist keine USB-Einschränkung konfiguriert (USBGuard, Treibersperre); ob das System USB-Anschlüsse hat, ist ohne Laufzeitzustand nicht sichtbar.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "usb-einschraenkung"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.3.7_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Andere Schnittstellen (Bluetooth, Thunderbolt, serielle Ports), virtuelle Peripherie und physische Sperren. „blacklist“ verhindert nur das automatische Laden des Treibers."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "remarks": "Abhilfe: Am laufenden System erneut prüfen."
+          },
+          {
+            "uuid": "f0fbcf80-1304-52e9-aaa5-7d51ddaa4008",
+            "title": "Wechselmedien werden nicht automatisch eingebunden",
+            "description": "Es läuft kein Dienst, der Wechselmedien automatisch einbindet.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "wechselmedien-automount"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.3.8_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Einstellungen der Desktop-Umgebung je Benutzerkonto und eigene udev-Regeln."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "udisks2.service: nicht aktiv"
+              },
+              {
+                "description": "autofs.service: nicht aktiv"
+              }
+            ]
+          },
+          {
+            "uuid": "8a63f3cc-669c-59b0-a77e-7ce7732361ed",
+            "title": "Ein verbindlicher Zugriffsschutz (SELinux oder AppArmor) schränkt Anwendungen ein",
+            "description": "Der Laufzeitzustand von SELinux und AppArmor ist im Abbild nicht sichtbar.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "anwendungsisolierung"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.6.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Welche Anwendungen ein Profil haben und wie eng es gefasst ist; klassische Dateirechte und systemd-Sandboxing einzelner Dienste."
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.6.1.2_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Ob die von der Institution bestimmten Anwendungen tatsächlich isoliert laufen."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00"
+          },
+          {
+            "uuid": "3c15835e-01e1-5879-9dd0-9d33a166fdc7",
+            "title": "Kein Container läuft mit Rechten, die die Isolierung aufheben",
+            "description": "Docker ist auf diesem System nicht aktiv (kein Docker-Socket).",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "docker-privilegierte-container"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_anwendbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.6.1_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Andere Container-Laufzeiten (Podman, containerd direkt, Kubernetes), eingebundene Host-Pfade im Einzelnen und Container, die als root ohne User-Namespaces laufen."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00"
+          },
+          {
+            "uuid": "cedd99b1-3ae9-5f9f-9e30-4b6efed023fd",
+            "title": "Die Docker-Verwaltungsschnittstelle ist nicht ungeschützt über das Netz erreichbar",
+            "description": "Docker ist auf diesem System nicht installiert.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "docker-api"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_anwendbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.6.4_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Mitglieder der Gruppe „docker“ (haben ebenfalls Root-gleiche Rechte, siehe Belege) und Freigaben über Reverse-Proxys."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00"
+          },
+          {
+            "uuid": "38df842b-7a87-5f40-939d-cfb85d02ab6a",
+            "title": "Von außen erreichbar sind nur benötigte Dienste und keine Altprotokolle",
+            "description": "Offene Ports lassen sich nur am laufenden System ermitteln (/proc/net fehlt).",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "netzdienste"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "nicht_feststellbar"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "false"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "KONF.2.4_stm",
+                "remarks": "Abdeckung: partial; Grundlage: wording. Nicht erfasst: Systemfunktionen ohne Netzanschluss (Bluetooth, Kernel-Module, Firmware-Funktionen), Dienste hinter einer Firewall-Freigabe und ob ein erlaubter Dienst sicher konfiguriert ist."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00"
+          },
+          {
+            "uuid": "640c5310-d007-519f-a50b-cd4e36629d14",
+            "title": "Eine automatische Datensicherung ist eingerichtet",
+            "description": "Ein automatischer Sicherungslauf ist auf dem Host erkennbar.",
+            "props": [
+              {
+                "name": "check-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "datensicherung-automatisch"
+              },
+              {
+                "name": "status",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "erfuellt"
+              },
+              {
+                "name": "heuristic",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "true"
+              },
+              {
+                "name": "statement-id",
+                "ns": "urn:gspp-hostcheck:ns:1",
+                "value": "NOT.4.4_stm",
+                "remarks": "Abdeckung: partial; Grundlage: interpretation. Nicht erfasst: Sicherungen, die von außen gezogen werden (Backup-Server, Hypervisor-Snapshots, Speichersystem), sowie Erfolg, Umfang, Verschlüsselung und Wiederherstellbarkeit der Sicherung. Deshalb führt ein Negativbefund nur zu „nicht feststellbar“."
+              }
+            ],
+            "methods": [
+              "TEST"
+            ],
+            "subjects": [
+              {
+                "subject-uuid": "3c47c334-13d2-5bc6-a723-00b9a8c6e83c",
+                "type": "inventory-item"
+              }
+            ],
+            "collected": "2026-12-06T22:36:07+00:00",
+            "types": [
+              "finding"
+            ],
+            "relevant-evidence": [
+              {
+                "description": "Geplante Sicherung in: /etc/cron.d/restic-backup"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "47047148-cf0b-5b7c-89b3-f9b22da2bc57",
+          "title": "Anwenderkatalog Grundschutz++",
+          "description": "Katalog des BSI, Version 2026-11-19T08:31:48.012242+00:00, Commit dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35. Lizenz CC BY-SA 4.0.",
+          "rlinks": [
+            {
+              "href": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/blob/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz%2B%2B/Grundschutz%2B%2B-resolved_catalog.json",
+              "media-type": "application/oscal+json"
+            }
+          ]
+        },
+        {
+          "uuid": "e53f63e6-54db-5c4f-a866-df9ad2b64fdf",
+          "title": "Kein formaler Prüfplan",
+          "description": "Für diesen Lauf lag kein OSCAL Assessment Plan vor. Umfang und Vorgehen ergeben sich aus den Prüfungen von gspp-hostcheck. Mit --assessment-plan lässt sich ein Prüfplan verknüpfen."
+        }
+      ]
+    }
+  }
+}

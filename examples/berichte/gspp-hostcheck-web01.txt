@@ -1,0 +1,326 @@
+gspp-hostcheck 0.1.0 · Host web01 · Debian GNU/Linux 12
+Geprüft: 2026-12-06T22:36:07+00:00 · Katalog: Anwenderkatalog Grundschutz++ des BSI, Stand 2026-11-19, Commit dc44ea4fb581 der Stand-der-Technik-Bibliothek (CC BY-SA 4.0)
+Hinweis: Geprüft wurde das Dateisystem unter examples/demo-server ohne Kommandos; Laufzeitzustände
+fehlen.
+
+✘ nicht erfüllt        dns-verschluesselung
+    Der Systemresolver sendet DNS-Anfragen unverschlüsselt an die eingetragenen Server.
+    Anforderung: KONF.4.2.1 (SOLLTE, teilweise)
+    Beleg: /etc/resolv.conf: 192.0.2.53, 192.0.2.54
+    Abhilfe: Einen Resolver mit DNS over TLS einrichten, z. B. systemd-resolved mit „DNSOverTLS=yes“
+    oder unbound mit „forward-tls-upstream: yes“.
+
+✘ nicht erfüllt        firewall-ausgehend
+    Ausgehende Verbindungen sind nicht standardmäßig gesperrt.
+    Anforderung: KONF.7.15 (SOLLTE, teilweise)
+    Beleg: ufw: ENABLED=yes, eingehend DROP, ausgehend ACCEPT, IPV6=yes
+    Beleg: Die geladenen Regeln wurden nicht gelesen; das Ergebnis beruht auf der dauerhaften
+    Konfiguration.
+    Abhilfe: Ausgehend standardmäßig sperren und benötigte Ziele freigeben (DNS, Zeitquelle,
+    Paketquellen, Protokollserver), z. B. „ufw default deny outgoing“ mit passenden „ufw allow
+    out“-Regeln. Erst testen, dann dauerhaft setzen.
+
+✘ nicht erfüllt        host-angriffserkennung
+    Keine bekannte hostbasierte Angriffserkennung oder Integritätsprüfung gefunden.
+    Anforderung: KONF.7.3 (KANN, teilweise)
+    Art: Indiz. Gesucht wurde nach bekannten Produkten; ein anderes Produkt lässt sich als Ausnahme
+    mit Begründung eintragen.
+    Beleg: Gesucht: aide, aidecheck, dailyaidecheck, falco, falco-bpf, falco-kmod, falco-modern-bpf,
+    osqueryd, ossec, ossec-hids, samhain, tripwire, wazuh-agent, cron-Einträge für
+    aide/tripwire/samhain sowie EDR-Agenten
+    Abhilfe: Zum Beispiel AIDE einrichten („aideinit“, täglicher Timer) oder einen Wazuh-Agenten
+    installieren.
+
+✘ nicht erfüllt        passwort-wechselzwang
+    Das System erzwingt einen periodischen Passwortwechsel (betroffene Konten: deploy (90 Tage)).
+    Anforderung: BER.6.5 (SOLLTE, teilweise)
+    Beleg: /etc/login.defs PASS_MAX_DAYS = 99999
+    Beleg: /etc/shadow: Konten mit Passwort und Höchstalter: deploy (90 Tage)
+    Abhilfe: In /etc/login.defs „PASS_MAX_DAYS 99999“ setzen und für bestehende Konten „chage -M
+    99999 NAME“ ausführen; Wechsel stattdessen bei Verdacht auf Kompromittierung anstoßen.
+
+✘ nicht erfüllt        passwort-wiederverwendung
+    Es ist keine Passwort-Historie eingerichtet.
+    Anforderung: BER.6.2 (SOLLTE, teilweise)
+    Beleg: Ausgewertet: /etc/pam.d/common-password
+    Abhilfe: pam_pwhistory in den Passwort-Stack aufnehmen, z. B. „password required
+    pam_pwhistory.so remember=10 use_authtok“ vor pam_unix.
+
+✘ nicht erfüllt        protokollierung-befehle
+    Kein bekannter Mechanismus protokolliert ausgeführte Befehle (geprüft: auditd mit execve-Regel,
+    pam_tty_audit, snoopy).
+    Anforderung: DET.3.2.2 (SOLLTE, teilweise)
+    Art: Indiz. Gesucht wurde nach bekannten Produkten; ein anderes Produkt lässt sich als Ausnahme
+    mit Begründung eintragen.
+    Beleg: auditd: nicht aktiv
+    Beleg: keine Audit-Regeldateien unter /etc/audit vorhanden
+    Beleg: sudo protokolliert nur darüber gestartete Befehle; das genügt für die Anforderung nicht.
+    Abhilfe: auditd installieren und eine Regel ergänzen, z. B. in /etc/audit/rules.d/exec.rules:
+    „-a always,exit -F arch=b64 -S execve -k exec“ (und entsprechend für b32).
+
+✘ nicht erfüllt        protokollierung-manipulationsschutz
+    Protokolle liegen nur lokal und unversiegelt vor; wer Root-Rechte hat, kann sie unbemerkt ändern
+    (geprüft: rsyslog-Weiterleitung, gängige Versand-Agenten, journald-Versiegelung).
+    Anforderung: DET.3.7 (SOLLTE, teilweise)
+    Art: Indiz. Gesucht wurde nach bekannten Produkten; ein anderes Produkt lässt sich als Ausnahme
+    mit Begründung eintragen.
+    Abhilfe: Protokolle an einen getrennten Server weiterleiten (rsyslog, systemd-journal-upload)
+    oder mit „journalctl --setup-keys“ die Versiegelung einrichten und den Prüfschlüssel getrennt
+    aufbewahren.
+
+✘ nicht erfüllt        schadcode-scan
+    Kein regelmäßiger Scan auf Schadcode gefunden.
+    Anforderung: KONF.7.2 (SOLLTE, teilweise)
+    Art: Indiz. Gesucht wurde nach bekannten Produkten; ein anderes Produkt lässt sich als Ausnahme
+    mit Begründung eintragen.
+    Beleg: Gesucht: cron-Einträge und Timer für clamscan, clamdscan, maldet, rkhunter, chkrootkit;
+    EDR-Agenten
+    Abhilfe: Einen geplanten Scan einrichten, z. B. täglich „clamscan -ri /home /srv“ per Timer, und
+    Funde melden lassen.
+
+✘ nicht erfüllt        ssh-agent-weiterleitung
+    Der SSH-Server erlaubt die Weiterleitung des Authentisierungsagenten.
+    Anforderung: KONF.4.1.1 (SOLLTE, teilweise)
+    Beleg: sshd allowagentforwarding = yes (Quelle: OpenSSH-Vorgabe (nicht gesetzt))
+    Abhilfe: „AllowAgentForwarding no“ setzen; für Sprungserver „ProxyJump“ statt
+    Agent-Weiterleitung verwenden.
+
+✘ nicht erfüllt        ssh-weiterleitungen
+    Uneingeschränkt aktiv: X11Forwarding, AllowTcpForwarding.
+    Anforderung: KONF.4.4 (SOLLTE, teilweise)
+    Beleg: sshd x11forwarding = yes (Quelle: Konfigurationsdateien)
+    Beleg: sshd allowtcpforwarding = yes (Quelle: OpenSSH-Vorgabe (nicht gesetzt))
+    Abhilfe: „X11Forwarding no“ und „AllowTcpForwarding no“ (oder „local“) setzen; benötigte
+    Ausnahmen gezielt in einem Match-Block erlauben.
+
+✘ nicht erfüllt        sudo-ohne-passwort
+    Uneingeschränkte sudo-Rechte ohne Passwort: /etc/sudoers.d/90-deploy: deploy
+    Anforderung: KONF.6.4 (SOLLTE, teilweise)
+    Beleg: /etc/sudoers.d/90-deploy: deploy ALL=(ALL) NOPASSWD: ALL
+    Abhilfe: „NOPASSWD:“ entfernen oder auf die tatsächlich benötigten Kommandos beschränken.
+
+A nicht erfüllt (Ausnahme dokumentiert) schadcode-echtzeit
+    Kein bekannter Agent mit Echtzeitprüfung gefunden.
+    Anforderung: KONF.7.1 (SOLLTE, teilweise)
+    Ausnahme: Reiner Webserver ohne Datei-Uploads; Risiko am 12.11.2026 vom ISB akzeptiert
+    (Beispiel)
+    Art: Indiz. Gesucht wurde nach bekannten Produkten; ein anderes Produkt lässt sich als Ausnahme
+    mit Begründung eintragen.
+    Beleg: Gesucht: ElasticEndpoint, cbagentd, clamav-clamonacc, clamonacc, drweb-configd, ds_agent,
+    eea, efs, elastic-endpoint, esets, falcon-sensor, kesl, mdatp, mfetpd, sav-protect, sentinelone,
+    sophos-spl
+    Abhilfe: Einen Echtzeit-Scanner einrichten (z. B. ClamAV mit clamonacc oder eine EDR-Lösung).
+    Läuft ein anderes Produkt, dieses als Ausnahme mit Begründung eintragen.
+
+? nicht feststellbar   anwendungsisolierung
+    Der Laufzeitzustand von SELinux und AppArmor ist im Abbild nicht sichtbar.
+    Anforderung: KONF.6.1 (SOLLTE, teilweise), KONF.6.1.2 (KANN, teilweise)
+
+? nicht feststellbar   kernel-cpu-schwachstellen
+    Der Kernel stellt keine Angaben unter /sys/devices/system/cpu/vulnerabilities bereit.
+    Anforderung: KONF.7.16.1 (SOLLTE, teilweise)
+
+? nicht feststellbar   kernel-modulsignatur
+    Der Kernel stellt keine Angaben zur Modulsignatur bereit.
+    Anforderung: KONF.7.14 (SOLLTE, voll)
+
+? nicht feststellbar   netzdienste
+    Offene Ports lassen sich nur am laufenden System ermitteln (/proc/net fehlt).
+    Anforderung: KONF.2.4 (SOLLTE, teilweise)
+
+? nicht feststellbar   protokollierung-speicher
+    Rotation ist eingerichtet; der freie Speicher ließ sich nicht messen.
+    Anforderung: DET.3.6 (SOLLTE, teilweise)
+    Beleg: journald: Storage = auto, /var/log/journal vorhanden → dauerhaft
+    Beleg: Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)
+    Beleg: Rotation: journald (eingebaute Größenbegrenzung), logrotate (Timer)
+
+? nicht feststellbar   secure-boot
+    Der Secure-Boot-Zustand lässt sich nur am laufenden System ermitteln.
+    Anforderung: KONF.2.9 (KANN, teilweise)
+
+? nicht feststellbar   speicher-verschluesselung
+    Die Zuordnung von Dateisystemen zu Geräten lässt sich nur am laufenden System ermitteln.
+    Anforderung: KONF.3.2 (SOLLTE, teilweise)
+
+? nicht feststellbar   ssh-hostschluessel
+    Keine öffentlichen Hostschlüssel unter /etc/ssh gefunden.
+    Anforderung: BER.7.2 (SOLLTE, teilweise)
+
+? nicht feststellbar   ssh-kryptoverfahren
+    Die wirksame Verfahrensliste liefert nur „sshd -T“; dafür sind Root-Rechte und ein installierter
+    sshd nötig.
+    Anforderung: KONF.2.2 (SOLLTE, teilweise)
+    Abhilfe: Mit Root-Rechten erneut ausführen.
+
+? nicht feststellbar   updates-ausstehend
+    Ausstehende Updates lassen sich nur am laufenden System ermitteln.
+    Anforderung: DET.5.10 (SOLLTE, teilweise)
+
+? nicht feststellbar   updates-neustart
+    Welcher Kernel läuft, ist ohne laufendes System nicht bekannt; ein Vergleich mit /boot ist nicht
+    möglich.
+    Anforderung: DET.5.10 (SOLLTE, teilweise)
+    Beleg: neuester installierter Kernel: 6.1.0-28-amd64
+
+? nicht feststellbar   usb-einschraenkung
+    Im Dateisystem ist keine USB-Einschränkung konfiguriert (USBGuard, Treibersperre); ob das System
+    USB-Anschlüsse hat, ist ohne Laufzeitzustand nicht sichtbar.
+    Anforderung: KONF.3.7 (SOLLTE, teilweise)
+    Abhilfe: Am laufenden System erneut prüfen.
+
+✔ erfüllt              angriffserkennung
+    Erkennungssystem aktiv: fail2ban
+    Anforderung: DET.4.2 (SOLLTE, teilweise)
+    Beleg: Aktive Units: fail2ban.service
+
+✔ erfüllt              anmeldeversuche-begrenzt
+    Sperre nach Fehlversuchen eingerichtet: fail2ban.service
+    Anforderung: BER.3.10 (SOLLTE, teilweise)
+    Beleg: PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login
+    Beleg: Aktiv: fail2ban.service
+    Beleg: sshd MaxAuthTries = 6 (begrenzt Versuche je Verbindung, sperrt nicht)
+
+✔ erfüllt              datensicherung-automatisch
+    Ein automatischer Sicherungslauf ist auf dem Host erkennbar.
+    Anforderung: NOT.4.4 (SOLLTE, teilweise)
+    Beleg: Geplante Sicherung in: /etc/cron.d/restic-backup
+
+✔ erfüllt              dns-server
+    Alle eingetragenen DNS-Server stehen auf der Soll-Liste.
+    Anforderung: KONF.4.2 (SOLLTE, teilweise)
+    Beleg: /etc/resolv.conf: 192.0.2.53, 192.0.2.54
+    Beleg: Soll-Liste: 192.0.2.53, 192.0.2.54
+
+✔ erfüllt              firewall-eingehend
+    Eingehende Verbindungen sind standardmäßig gesperrt.
+    Anforderung: KONF.7.15 (SOLLTE, teilweise)
+    Beleg: ufw: ENABLED=yes, eingehend DROP, ausgehend ACCEPT, IPV6=yes
+    Beleg: Die geladenen Regeln wurden nicht gelesen; das Ergebnis beruht auf der dauerhaften
+    Konfiguration.
+
+✔ erfüllt              kernel-aslr
+    ASLR ist vollständig aktiv.
+    Anforderung: KONF.7.16.1 (SOLLTE, teilweise)
+    Beleg: sysctl-Dateien: kernel.randomize_va_space = 2
+
+✔ erfüllt              kernel-haertung
+    Alle geprüften Schutzschalter sind gesetzt.
+    Anforderung: KONF.7.16 (SOLLTE, teilweise)
+    Beleg: kernel.kptr_restrict = 2 (erwartet >= 1; verbirgt Kernel-Adressen; Quelle:
+    sysctl-Dateien)
+    Beleg: kernel.dmesg_restrict = 1 (erwartet 1; Kernel-Meldungen nur für Privilegierte; Quelle:
+    sysctl-Dateien)
+    Beleg: kernel.yama.ptrace_scope = 1 (erwartet >= 1; kein Anhängen an fremde Prozesse; Quelle:
+    sysctl-Dateien)
+    Beleg: fs.protected_symlinks = 1 (erwartet 1; Schutz vor Symlink-Angriffen; Quelle:
+    sysctl-Dateien)
+    Beleg: fs.protected_hardlinks = 1 (erwartet 1; Schutz vor Hardlink-Angriffen; Quelle:
+    sysctl-Dateien)
+
+✔ erfüllt              konten-leeres-passwort
+    Kein Konto hat ein leeres Passwort.
+    Anforderung: KONF.5.1 (SOLLTE, teilweise)
+    Beleg: /etc/passwd: 5 Konten, davon mit leerem Passwortfeld: 0
+    Beleg: /etc/shadow: 5 Einträge, davon mit leerem Passwort: 0
+
+✔ erfüllt              konten-uid0
+    Nur root hat die UID 0.
+    Anforderung: KONF.6.4 (SOLLTE, teilweise)
+    Beleg: /etc/passwd: Konten mit UID 0: root
+
+✔ erfüllt              passwort-trivial
+    pam_pwquality lehnt Wörterbuch- und Trivialpasswörter ab.
+    Anforderung: BER.6.3 (SOLLTE, teilweise)
+    Beleg: Ausgewertet: /etc/pam.d/common-password
+    Beleg: pam_pwquality aktiv (/etc/pam.d/common-password): dictcheck = 1, minlen = 8
+
+✔ erfüllt              protokollierung-anmeldungen
+    Anmeldeereignisse von PAM und sshd landen im dauerhaften Systemprotokoll.
+    Anforderung: DET.3.2.1 (SOLLTE, teilweise)
+    Beleg: journald: Storage = auto, /var/log/journal vorhanden → dauerhaft
+    Beleg: Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)
+    Beleg: sshd LogLevel = INFO (Quelle: OpenSSH-Vorgabe (nicht gesetzt))
+
+✔ erfüllt              protokollierung-dauerhaft
+    Systemprotokolle werden dauerhaft gespeichert; keine Zeitgrenze unterschreitet die Soll-Frist.
+    Anforderung: DET.3.2 (SOLLTE, teilweise), DET.3.2.4 (SOLLTE, teilweise)
+    Beleg: journald: Storage = auto, /var/log/journal vorhanden → dauerhaft
+    Beleg: Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)
+    Beleg: journald: MaxRetentionSec = 1month, SystemMaxUse = 2G
+    Beleg: Soll-Frist: 30 Tage
+    Beleg: Hinweis: Größenbasierte Rotation kann Einträge vor Ablauf der Frist löschen; die
+    vorhandene Historie wurde nicht gemessen.
+
+✔ erfüllt              sitzung-inaktivitaet
+    Untätige Sitzungen enden nach 600 s.
+    Anforderung: BER.3.12 (SOLLTE, teilweise)
+    Beleg: Soll: höchstens 900 s
+    Beleg: /etc/profile.d/tmout.sh: TMOUT=600
+
+✔ erfüllt              ssh-leere-passwoerter
+    SSH lehnt leere Passwörter ab.
+    Anforderung: KONF.4.3 (SOLLTE, teilweise), KONF.5.1 (SOLLTE, teilweise)
+    Beleg: sshd permitemptypasswords = no (Quelle: OpenSSH-Vorgabe (nicht gesetzt))
+
+✔ erfüllt              ssh-nur-schluessel
+    SSH nimmt nur Schlüssel an; Passwort-Anmeldung ist abgeschaltet.
+    Anforderung: KONF.4.3 (SOLLTE, teilweise)
+    Beleg: sshd passwordauthentication = no (Quelle: Konfigurationsdateien)
+    Beleg: sshd kbdinteractiveauthentication = no (Quelle: Konfigurationsdateien)
+
+✔ erfüllt              ssh-root-login
+    Direkter Root-Login über SSH ist abgeschaltet.
+    Anforderung: KONF.4.4 (SOLLTE, teilweise), BER.3.16 (SOLLTE, teilweise)
+    Beleg: sshd permitrootlogin = no (Quelle: Konfigurationsdateien)
+
+✔ erfüllt              updates-automatische-installation
+    unattended-upgrades installiert Updates automatisch.
+    Anforderung: KONF.8.1.1 (SOLLTE, teilweise)
+    Beleg: APT::Periodic::Unattended-Upgrade = 1 (Quelle: /etc/apt/apt.conf.d/20auto-upgrades,
+    /etc/apt/apt.conf.d/50unattended-upgrades)
+    Beleg: unattended-upgrades installiert: ja
+    Beleg: apt-daily-upgrade.timer: aktiviert (laut Unit-Dateien)
+
+✔ erfüllt              updates-automatische-suche
+    Die Paketlisten werden regelmäßig automatisch aktualisiert.
+    Anforderung: KONF.8.1 (SOLLTE, teilweise)
+    Beleg: APT::Periodic::Update-Package-Lists = 1 (Quelle: /etc/apt/apt.conf.d/20auto-upgrades,
+    /etc/apt/apt.conf.d/50unattended-upgrades)
+    Beleg: apt-daily.timer: aktiviert (laut Unit-Dateien)
+
+✔ erfüllt              wechselmedien-automount
+    Es läuft kein Dienst, der Wechselmedien automatisch einbindet.
+    Anforderung: KONF.3.8 (SOLLTE, teilweise)
+    Beleg: udisks2.service: nicht aktiv
+    Beleg: autofs.service: nicht aktiv
+
+✔ erfüllt              zeitquellen
+    Alle konfigurierten Zeitquellen stehen auf der Soll-Liste.
+    Anforderung: KONF.4.5 (SOLLTE, teilweise)
+    Beleg: Zeitdienst aktiv: chrony
+    Beleg: Konfigurierte Quellen: ptbtime1.ptb.de, ptbtime2.ptb.de
+    Beleg: Soll-Liste: ptbtime1.ptb.de, ptbtime2.ptb.de
+
+– nicht anwendbar      docker-api
+    Docker ist auf diesem System nicht installiert.
+    Anforderung: KONF.6.4 (SOLLTE, teilweise)
+
+– nicht anwendbar      docker-privilegierte-container
+    Docker ist auf diesem System nicht aktiv (kein Docker-Socket).
+    Anforderung: KONF.6.1 (SOLLTE, teilweise)
+
+– nicht anwendbar      schadcode-signaturen
+    ClamAV ist nicht installiert; andere Produkte aktualisieren sich über ihren Agenten.
+    Anforderung: KONF.7.6 (SOLLTE, teilweise)
+
+Prüfungen:     20 erfüllt · 11 nicht erfüllt · 12 nicht feststellbar · 3 nicht anwendbar · 1 mit dokumentierter Ausnahme
+Anforderungen: 11 mit gemessener Abweichung · 12 nicht feststellbar · 17 ohne gemessene Abweichung · 1 nicht anwendbar · 1 mit dokumentierter Ausnahme
+Je Anforderung steht, ob im gemessenen Teil eine Abweichung vorlag. „Erfüllt“ oder „nicht erfüllt“
+heißt es nur, wo die Messung den Anforderungssatz vollständig entscheidet. Was eine Messung nicht
+sieht, steht bei der Prüfung unter „Nicht erfasst“.
+
+Dieser Bericht ist ein Hilfsmittel und weder Zertifikat noch Testat. Er zeigt, was sich auf dem
+geprüften System zum Prüfzeitpunkt messen ließ. Ob eine Anforderung des Grundschutz++ erfüllt ist,
+entscheidet die Institution im Rahmen ihres ISMS. Die Zuordnung von Prüfung zu Anforderung ist die
+Einschätzung dieses Projekts und nicht vom BSI geprüft.

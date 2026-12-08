@@ -1,0 +1,1629 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "gspp-hostcheck",
+    "version": "0.1.0"
+  },
+  "hinweis": "Dieser Bericht ist ein Hilfsmittel und weder Zertifikat noch Testat. Er zeigt, was sich auf dem geprüften System zum Prüfzeitpunkt messen ließ. Ob eine Anforderung des Grundschutz++ erfüllt ist, entscheidet die Institution im Rahmen ihres ISMS. Die Zuordnung von Prüfung zu Anforderung ist die Einschätzung dieses Projekts und nicht vom BSI geprüft.",
+  "host": {
+    "hostname": "web01",
+    "os_name": "Debian GNU/Linux",
+    "os_version": "12",
+    "kernel": "",
+    "virtualization": "",
+    "is_container": false,
+    "is_root": false,
+    "root_path": "examples/demo-server",
+    "os_id": "debian",
+    "os_like": ""
+  },
+  "started": "2026-12-06T22:36:07+00:00",
+  "finished": "2026-12-06T22:36:07+00:00",
+  "config": "examples/demo-server.ini",
+  "catalog": {
+    "attribution": "Bundesamt für Sicherheit in der Informationstechnik (BSI), Stand-der-Technik-Bibliothek",
+    "catalog_title": "Anwenderkatalog Grundschutz++",
+    "catalog_uuid": "31f078cf-5359-4919-bf02-79c695d4b4f2",
+    "catalog_version": "2026-11-19T08:31:48.012242+00:00",
+    "commit": "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
+    "license": "CC BY-SA 4.0",
+    "oscal_version": "1.1.3",
+    "path": "control_layer/Grundschutz++/Grundschutz++-resolved_catalog.json",
+    "repository": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek"
+  },
+  "summary": {
+    "checks": {
+      "erfuellt": 20,
+      "nicht_erfuellt": 11,
+      "nicht_feststellbar": 12,
+      "nicht_anwendbar": 3,
+      "ausnahmen": 1
+    },
+    "requirements": {
+      "abweichung_gemessen": 11,
+      "nicht_erfuellt": 0,
+      "nicht_feststellbar": 12,
+      "keine_abweichung_gemessen": 17,
+      "erfuellt": 0,
+      "nicht_anwendbar": 1,
+      "ausnahmen": 1
+    }
+  },
+  "checks": [
+    {
+      "id": "ssh-leere-passwoerter",
+      "title": "SSH lehnt Konten mit leerem Passwort ab",
+      "status": "erfuellt",
+      "summary": "SSH lehnt leere Passwörter ab.",
+      "evidence": [
+        "sshd permitemptypasswords = no (Quelle: OpenSSH-Vorgabe (nicht gesetzt))"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.4.3",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "SSH ist laut Umsetzungshinweis eine Fernwartungsfunktion. Eine Anmeldung mit leerem Passwort wäre ein Zugang ohne Authentifizierung.",
+          "not_seen": "Andere Fernwartungswege (RDP, VNC, Herstellerlösungen, Web-Konsolen) und die Güte der Authentifizierungsmittel."
+        },
+        {
+          "control": "KONF.5.1",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Der Hinweis nennt ausdrücklich den Zugriff über Fernwartungsprotokolle. Leere Passwörter heben die Authentifizierung auf.",
+          "not_seen": "Lokale Anmeldung, Bildschirmsperre und weitere Zugangswege."
+        }
+      ]
+    },
+    {
+      "id": "ssh-nur-schluessel",
+      "title": "SSH-Anmeldung nur mit Schlüssel, nicht mit Passwort",
+      "status": "erfuellt",
+      "summary": "SSH nimmt nur Schlüssel an; Passwort-Anmeldung ist abgeschaltet.",
+      "evidence": [
+        "sshd passwordauthentication = no (Quelle: Konfigurationsdateien)",
+        "sshd kbdinteractiveauthentication = no (Quelle: Konfigurationsdateien)"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.4.3",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Der Hinweis verlangt Authentifizierung nach der Praktik Berechtigung, „insbesondere die Verwendung aktueller kryptographischer Verfahren“. Schlüsselbasierte Anmeldung ist ein kryptographisches Authentifizierungsmittel und nimmt erratbare Passwörter von der Fernwartungsschnittstelle.",
+          "not_seen": "Ob Schlüssel geschützt aufbewahrt werden, ob ein zweiter Faktor verlangt ist (BER.5.8, BER.5.9) und PAM-Module, die zusätzlich abfragen."
+        }
+      ]
+    },
+    {
+      "id": "ssh-root-login",
+      "title": "Kein direkter Root-Login über SSH",
+      "status": "erfuellt",
+      "summary": "Direkter Root-Login über SSH ist abgeschaltet.",
+      "evidence": [
+        "sshd permitrootlogin = no (Quelle: Konfigurationsdateien)"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.4.4",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt, Fernwartungsfunktionen einzuschränken. Der direkte Zugang des Superusers ist die weitreichendste Fernwartungsfunktion eines Linux-Systems.",
+          "not_seen": "Andere Fernwartungswege; ob nach der Anmeldung Rechte personenbezogen erweitert werden."
+        },
+        {
+          "control": "BER.3.16",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "„root“ ist keiner natürlichen Person zugeordnet. Melden sich mehrere Administrierende direkt als root an, wird es im Regelbetrieb zum Gruppenkonto im Sinne des Hinweises.",
+          "not_seen": "Ob root tatsächlich von mehreren Personen genutzt wird. Bei genau einer administrierenden Person kann die Abweichung begründet akzeptiert werden."
+        }
+      ]
+    },
+    {
+      "id": "ssh-agent-weiterleitung",
+      "title": "SSH-Server leitet keinen Authentisierungsagenten weiter",
+      "status": "nicht_erfuellt",
+      "summary": "Der SSH-Server erlaubt die Weiterleitung des Authentisierungsagenten.",
+      "evidence": [
+        "sshd allowagentforwarding = yes (Quelle: OpenSSH-Vorgabe (nicht gesetzt))"
+      ],
+      "remediation": "„AllowAgentForwarding no“ setzen; für Sprungserver „ProxyJump“ statt Agent-Weiterleitung verwenden.",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.4.1.1",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Der Umsetzungshinweis nennt wörtlich den Verzicht auf die Weiterleitung des SSH-Authentisierungsagenten.",
+          "not_seen": "Client-Einstellungen der Nutzenden (ForwardAgent in ~/.ssh/config), Kerberos-Delegation und andere Formen der Weitergabe von Anmeldeinformationen."
+        }
+      ]
+    },
+    {
+      "id": "ssh-weiterleitungen",
+      "title": "SSH-Server schränkt X11- und Port-Weiterleitung ein",
+      "status": "nicht_erfuellt",
+      "summary": "Uneingeschränkt aktiv: X11Forwarding, AllowTcpForwarding.",
+      "evidence": [
+        "sshd x11forwarding = yes (Quelle: Konfigurationsdateien)",
+        "sshd allowtcpforwarding = yes (Quelle: OpenSSH-Vorgabe (nicht gesetzt))"
+      ],
+      "remediation": "„X11Forwarding no“ und „AllowTcpForwarding no“ (oder „local“) setzen; benötigte Ausnahmen gezielt in einem Match-Block erlauben.",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.4.4",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Der Hinweis nennt als Beispiele Eingriffe über die Fernwartung wie Zwischenablage und das Einbinden von Geräten und Laufwerken. Bei SSH sind X11- und TCP-Weiterleitung die entsprechenden Zusatzfunktionen.",
+          "not_seen": "Ob einzelne Weiterleitungen betrieblich benötigt und über Match-Blöcke gezielt erlaubt sind."
+        }
+      ]
+    },
+    {
+      "id": "ssh-kryptoverfahren",
+      "title": "SSH-Server bietet keine veralteten Kryptoverfahren an",
+      "status": "nicht_feststellbar",
+      "summary": "Die wirksame Verfahrensliste liefert nur „sshd -T“; dafür sind Root-Rechte und ein installierter sshd nötig.",
+      "evidence": [],
+      "remediation": "Mit Root-Rechten erneut ausführen.",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.2.2",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt kryptographische Verfahren nach anerkannten Standards. Geprüft wird eine Negativliste eindeutig veralteter SSH-Verfahren (SHA-1, MD5, RC4, DES, CBC, 64-Bit-MAC).",
+          "not_seen": "Kein Abgleich mit der Positivliste der BSI TR-02102-4; andere Dienste (TLS, IPsec, Datenträgerverschlüsselung) sind nicht erfasst."
+        }
+      ]
+    },
+    {
+      "id": "ssh-hostschluessel",
+      "title": "SSH-Hostschlüssel haben eine ausreichende Länge",
+      "status": "nicht_feststellbar",
+      "summary": "Keine öffentlichen Hostschlüssel unter /etc/ssh gefunden.",
+      "evidence": [],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "BER.7.2",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt Schlüssellängen nach einem anerkannten Standard und verweist auf BSI TR-02102. Geprüft wird: kein DSA-Hostschlüssel, RSA mindestens 3000 Bit (entspricht dem dort angestrebten Sicherheitsniveau von 120 Bit).",
+          "not_seen": "Schlüssel der Nutzenden, Zertifikate, TLS-Schlüssel und der Erzeugungsprozess selbst. Den Schwellwert bitte gegen die aktuelle Fassung der TR-02102 prüfen."
+        }
+      ]
+    },
+    {
+      "id": "updates-automatische-suche",
+      "title": "Das System sucht selbsttätig nach Sicherheitsupdates",
+      "status": "erfuellt",
+      "summary": "Die Paketlisten werden regelmäßig automatisch aktualisiert.",
+      "evidence": [
+        "APT::Periodic::Update-Package-Lists = 1 (Quelle: /etc/apt/apt.conf.d/20auto-upgrades, /etc/apt/apt.conf.d/50unattended-upgrades)",
+        "apt-daily.timer: aktiviert (laut Unit-Dateien)"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.8.1",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Der Hinweis beschreibt die Überwachung als selbsttätige, regelmäßige Suche nach Aktualisierungen. Geprüft wird der dafür zuständige Mechanismus der Paketverwaltung.",
+          "not_seen": "Software außerhalb der Paketverwaltung (Container-Images, manuell installierte Programme, Firmware) und ob jemand benachrichtigt wird."
+        }
+      ]
+    },
+    {
+      "id": "updates-automatische-installation",
+      "title": "Sicherheitsupdates werden automatisch installiert",
+      "status": "erfuellt",
+      "summary": "unattended-upgrades installiert Updates automatisch.",
+      "evidence": [
+        "APT::Periodic::Unattended-Upgrade = 1 (Quelle: /etc/apt/apt.conf.d/20auto-upgrades, /etc/apt/apt.conf.d/50unattended-upgrades)",
+        "unattended-upgrades installiert: ja",
+        "apt-daily-upgrade.timer: aktiviert (laut Unit-Dateien)"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.8.1.1",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt die automatische Installation von Sicherheitsupdates des IT-Systems. Geprüft wird, ob die Paketverwaltung dafür eingerichtet ist.",
+          "not_seen": "Ob die Installation tatsächlich durchläuft (siehe Prüfung „updates-ausstehend“), Software außerhalb der Paketverwaltung und Firmware."
+        }
+      ]
+    },
+    {
+      "id": "updates-ausstehend",
+      "title": "Keine Sicherheitsupdates stehen aus",
+      "status": "nicht_feststellbar",
+      "summary": "Ausstehende Updates lassen sich nur am laufenden System ermitteln.",
+      "evidence": [],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "DET.5.10",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt ein zeitnahes Patchmanagement. Ausstehende Sicherheitsupdates sind das messbare Ergebnis dieses Verfahrens auf dem einzelnen System.",
+          "not_seen": "Das Verfahren selbst (Zuständigkeit, Fristen, Tests), andere Systeme des Informationsverbunds und Software außerhalb der Paketverwaltung. Momentaufnahme zum Prüfzeitpunkt."
+        }
+      ]
+    },
+    {
+      "id": "updates-neustart",
+      "title": "Kein Neustart steht aus, damit Updates wirksam werden",
+      "status": "nicht_feststellbar",
+      "summary": "Welcher Kernel läuft, ist ohne laufendes System nicht bekannt; ein Vergleich mit /boot ist nicht möglich.",
+      "evidence": [
+        "neuester installierter Kernel: 6.1.0-28-amd64"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "DET.5.10",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Ein Patch ist erst wirksam, wenn der neue Stand läuft. Der Hinweis zu KONF.8.1.1 hält fest, dass dafür „typischerweise ein Neustart erforderlich“ ist. Ein ausstehender Neustart zeigt, dass ein installierter Patch noch nicht wirkt.",
+          "not_seen": "Dienste, die nach einem Bibliotheks-Update neu gestartet werden müssten, und Live-Patching, das einen Neustart ersetzt."
+        }
+      ]
+    },
+    {
+      "id": "firewall-eingehend",
+      "title": "Lokale Firewall sperrt eingehende Verbindungen standardmäßig",
+      "status": "erfuellt",
+      "summary": "Eingehende Verbindungen sind standardmäßig gesperrt.",
+      "evidence": [
+        "ufw: ENABLED=yes, eingehend DROP, ausgehend ACCEPT, IPV6=yes",
+        "Die geladenen Regeln wurden nicht gelesen; das Ergebnis beruht auf der dauerhaften Konfiguration."
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.7.15",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, ein- und ausgehende Netzverbindungen einzuschränken; der Hinweis nennt den Allowlist-Ansatz. Geprüft wird die Grundhaltung für eingehende Verbindungen: alles gesperrt, was nicht ausdrücklich erlaubt ist.",
+          "not_seen": "Ob die freigegebenen Verbindungen tatsächlich nur die betrieblich notwendigen sind (Allowlist-Ansatz laut Hinweis), sowie Filter auf vorgelagerten Netzkomponenten."
+        }
+      ]
+    },
+    {
+      "id": "firewall-ausgehend",
+      "title": "Lokale Firewall schränkt ausgehende Verbindungen ein",
+      "status": "nicht_erfuellt",
+      "summary": "Ausgehende Verbindungen sind nicht standardmäßig gesperrt.",
+      "evidence": [
+        "ufw: ENABLED=yes, eingehend DROP, ausgehend ACCEPT, IPV6=yes",
+        "Die geladenen Regeln wurden nicht gelesen; das Ergebnis beruht auf der dauerhaften Konfiguration."
+      ],
+      "remediation": "Ausgehend standardmäßig sperren und benötigte Ziele freigeben (DNS, Zeitquelle, Paketquellen, Protokollserver), z. B. „ufw default deny outgoing“ mit passenden „ufw allow out“-Regeln. Erst testen, dann dauerhaft setzen.",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.7.15",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung nennt ausdrücklich auch ausgehende Verbindungen. Geprüft wird, ob ausgehend standardmäßig gesperrt und nur Benötigtes erlaubt ist.",
+          "not_seen": "Ob die freigegebenen Verbindungen tatsächlich nur die betrieblich notwendigen sind (Allowlist-Ansatz laut Hinweis), sowie Filter auf vorgelagerten Netzkomponenten."
+        }
+      ]
+    },
+    {
+      "id": "speicher-verschluesselung",
+      "title": "Fest eingebaute Datenträger sind verschlüsselt",
+      "status": "nicht_feststellbar",
+      "summary": "Die Zuordnung von Dateisystemen zu Geräten lässt sich nur am laufenden System ermitteln.",
+      "evidence": [],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.3.2",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, integrierte Festspeichermedien zu verschlüsseln; der Hinweis nennt dm-crypt für Linux. Geprüft wird, ob jedes eingehängte Dateisystem und der Auslagerungsspeicher auf einem dm-crypt-Gerät liegen.",
+          "not_seen": "Verschlüsselung unterhalb des Betriebssystems (selbstverschlüsselnde Laufwerke, Hypervisor, Speichersystem, Cloud-Volume), ZFS-eigene Verschlüsselung, die Güte von Verfahren und Schlüssel sowie die bewusst unverschlüsselte Startpartition."
+        }
+      ]
+    },
+    {
+      "id": "zeitquellen",
+      "title": "Das System nutzt nur autorisierte Zeitquellen",
+      "status": "erfuellt",
+      "summary": "Alle konfigurierten Zeitquellen stehen auf der Soll-Liste.",
+      "evidence": [
+        "Zeitdienst aktiv: chrony",
+        "Konfigurierte Quellen: ptbtime1.ptb.de, ptbtime2.ptb.de",
+        "Soll-Liste: ptbtime1.ptb.de, ptbtime2.ptb.de"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.4.5",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, Zeitquellen zu autorisieren; der Hinweis empfiehlt festzulegen, welche NTP-Server genutzt werden. Geprüft wird die Konfiguration des Zeitdienstes gegen die Soll-Liste der Institution. Ohne aktiven Zeitdienst gibt es keine festgelegte Quelle.",
+          "not_seen": "Authentisierung der Zeitquellen (NTS, Schlüssel), Zeitabgleich durch den Hypervisor und ob die Soll-Liste selbst freigegeben wurde."
+        }
+      ]
+    },
+    {
+      "id": "dns-server",
+      "title": "Das System nutzt nur autorisierte DNS-Server",
+      "status": "erfuellt",
+      "summary": "Alle eingetragenen DNS-Server stehen auf der Soll-Liste.",
+      "evidence": [
+        "/etc/resolv.conf: 192.0.2.53, 192.0.2.54",
+        "Soll-Liste: 192.0.2.53, 192.0.2.54"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.4.2",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, die verwendeten DNS-Server zu autorisieren. Geprüft werden die eingetragenen Resolver gegen die Soll-Liste der Institution.",
+          "not_seen": "Anwendungen mit eigenem Resolver (z. B. Browser mit DNS over HTTPS), Upstream-Server eines lokalen Resolvers und ob die Soll-Liste selbst freigegeben wurde."
+        }
+      ]
+    },
+    {
+      "id": "dns-verschluesselung",
+      "title": "DNS-Anfragen werden verschlüsselt übertragen",
+      "status": "nicht_erfuellt",
+      "summary": "Der Systemresolver sendet DNS-Anfragen unverschlüsselt an die eingetragenen Server.",
+      "evidence": [
+        "/etc/resolv.conf: 192.0.2.53, 192.0.2.54"
+      ],
+      "remediation": "Einen Resolver mit DNS over TLS einrichten, z. B. systemd-resolved mit „DNSOverTLS=yes“ oder unbound mit „forward-tls-upstream: yes“.",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.4.2.1",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, DNS-Verbindungen zu verschlüsseln; der Hinweis nennt DNS over TLS und DNS over HTTPS. Geprüft wird der Systemresolver. Ohne DNS-Nutzung ist die Anforderung laut Hinweis entbehrlich.",
+          "not_seen": "Anwendungen mit eigenem Resolver, das verwendete Kryptoverfahren und ob der Upstream-Server das Zertifikat der Gegenstelle prüft."
+        }
+      ]
+    },
+    {
+      "id": "konten-leeres-passwort",
+      "title": "Kein Konto lässt sich ohne Passwort anmelden",
+      "status": "erfuellt",
+      "summary": "Kein Konto hat ein leeres Passwort.",
+      "evidence": [
+        "/etc/passwd: 5 Konten, davon mit leerem Passwortfeld: 0",
+        "/etc/shadow: 5 Einträge, davon mit leerem Passwort: 0"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.5.1",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, den Zugriff auf das System zu authentifizieren. Ein Konto mit leerem Passwortfeld meldet sich ohne Authentifizierung an.",
+          "not_seen": "Anmeldung über Verzeichnisdienste, Bildschirmsperre, Biometrie und die Güte vorhandener Passwörter."
+        }
+      ]
+    },
+    {
+      "id": "konten-uid0",
+      "title": "Nur root hat die Benutzerkennung 0",
+      "status": "erfuellt",
+      "summary": "Nur root hat die UID 0.",
+      "evidence": [
+        "/etc/passwd: Konten mit UID 0: root"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.6.4",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt, privilegierte Funktionen einzuschränken. Jedes weitere Konto mit UID 0 hat uneingeschränkt alle privilegierten Funktionen und umgeht sudo und dessen Protokollierung.",
+          "not_seen": "Privilegien über sudo, Capabilities, Gruppen wie docker oder setuid-Programme."
+        }
+      ]
+    },
+    {
+      "id": "sudo-ohne-passwort",
+      "title": "sudo verlangt für uneingeschränkte Rechte eine Authentifizierung",
+      "status": "nicht_erfuellt",
+      "summary": "Uneingeschränkte sudo-Rechte ohne Passwort: /etc/sudoers.d/90-deploy: deploy",
+      "evidence": [
+        "/etc/sudoers.d/90-deploy: deploy ALL=(ALL) NOPASSWD: ALL"
+      ],
+      "remediation": "„NOPASSWD:“ entfernen oder auf die tatsächlich benötigten Kommandos beschränken.",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.6.4",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt, privilegierte Funktionen einzuschränken. Mit „NOPASSWD: ALL“ erhält jeder Prozess des Kontos ohne erneute Authentifizierung alle Rechte; Schadcode im Benutzerkontext ist damit sofort Systemverwalter.",
+          "not_seen": "Gezielte NOPASSWD-Freigaben einzelner Kommandos (können ebenfalls zur Rechteausweitung taugen), Regeln aus Verzeichnisdiensten oder weiteren includedir-Ordnern, polkit-Regeln und andere Wege zu Root-Rechten."
+        }
+      ]
+    },
+    {
+      "id": "passwort-trivial",
+      "title": "Triviale Passwörter werden beim Setzen abgelehnt",
+      "status": "erfuellt",
+      "summary": "pam_pwquality lehnt Wörterbuch- und Trivialpasswörter ab.",
+      "evidence": [
+        "Ausgewertet: /etc/pam.d/common-password",
+        "pam_pwquality aktiv (/etc/pam.d/common-password): dictcheck = 1, minlen = 8"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "BER.6.3",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt, Trivialpasswörter zu blockieren; der Hinweis nennt Wörterbuchangriffe und einfache Folgen. Geprüft wird, ob beim Ändern lokaler Passwörter ein Qualitätsmodul mit Wörterbuchprüfung greift (pam_pwquality, pam_passwdqc).",
+          "not_seen": "Abgleich mit Leak-Datenbanken, Passwörter in Anwendungen und Verzeichnisdiensten sowie von root gesetzte Passwörter, sofern das Modul sie nicht erzwingt."
+        }
+      ]
+    },
+    {
+      "id": "passwort-wiederverwendung",
+      "title": "Früher verwendete Passwörter werden abgelehnt",
+      "status": "nicht_erfuellt",
+      "summary": "Es ist keine Passwort-Historie eingerichtet.",
+      "evidence": [
+        "Ausgewertet: /etc/pam.d/common-password"
+      ],
+      "remediation": "pam_pwhistory in den Passwort-Stack aufnehmen, z. B. „password required pam_pwhistory.so remember=10 use_authtok“ vor pam_unix.",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "BER.6.2",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Der Hinweis beschreibt das Blockieren als technische Sperre, die ein neues Passwort mit einer Anzahl früherer Passwörter vergleicht. Geprüft wird die Passwort-Historie in PAM.",
+          "not_seen": "Gleiche Passwörter auf mehreren Systemen (im Hinweis: identische lokale Administratorpasswörter) und die Wiederverwendung über verschiedene Dienste hinweg."
+        }
+      ]
+    },
+    {
+      "id": "passwort-wechselzwang",
+      "title": "Passwörter laufen nicht nach festem Intervall ab",
+      "status": "nicht_erfuellt",
+      "summary": "Das System erzwingt einen periodischen Passwortwechsel (betroffene Konten: deploy (90 Tage)).",
+      "evidence": [
+        "/etc/login.defs PASS_MAX_DAYS = 99999",
+        "/etc/shadow: Konten mit Passwort und Höchstalter: deploy (90 Tage)"
+      ],
+      "remediation": "In /etc/login.defs „PASS_MAX_DAYS 99999“ setzen und für bestehende Konten „chage -M 99999 NAME“ ausführen; Wechsel stattdessen bei Verdacht auf Kompromittierung anstoßen.",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "BER.6.5",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt Passwortwechsel ausschließlich anlassbezogen; der Hinweis grenzt das ausdrücklich vom periodisch erzwungenen Wechsel ab. Geprüft wird, ob das System ein Höchstalter für Passwörter erzwingt.",
+          "not_seen": "Ob bei einem Anlass tatsächlich gewechselt wird, sowie Richtlinien in Verzeichnisdiensten. Achtung: Andere Härtungskataloge (z. B. CIS) verlangen das Gegenteil."
+        }
+      ]
+    },
+    {
+      "id": "anmeldeversuche-begrenzt",
+      "title": "Fehlgeschlagene Anmeldeversuche führen zu einer vorübergehenden Sperre",
+      "status": "erfuellt",
+      "summary": "Sperre nach Fehlversuchen eingerichtet: fail2ban.service",
+      "evidence": [
+        "PAM ausgewertet: /etc/pam.d/common-auth, /etc/pam.d/sshd, /etc/pam.d/login",
+        "Aktiv: fail2ban.service",
+        "sshd MaxAuthTries = 6 (begrenzt Versuche je Verbindung, sperrt nicht)"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "BER.3.10",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, weitere Anmeldeversuche nach einem Schwellwert vorübergehend zu blockieren. Geprüft wird, ob pam_faillock (lokal und über PAM-Dienste) oder ein Dienst, der Angreifer-Adressen sperrt (fail2ban, CrowdSec, sshguard), eingerichtet ist.",
+          "not_seen": "Den konkreten Schwellwert der Institution, Anmeldungen an Anwendungen (BER.3.11) und Authentifizierung, die PAM umgeht (SSH-Schlüssel)."
+        }
+      ]
+    },
+    {
+      "id": "sitzung-inaktivitaet",
+      "title": "Untätige Sitzungen werden nach einer Frist gesperrt oder beendet",
+      "status": "erfuellt",
+      "summary": "Untätige Sitzungen enden nach 600 s.",
+      "evidence": [
+        "Soll: höchstens 900 s",
+        "/etc/profile.d/tmout.sh: TMOUT=600"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "BER.3.12",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Der Hinweis lässt Bildschirmsperre oder Abmeldung zu und nennt 5 bis 15 Minuten. Geprüft wird die automatische Abmeldung untätiger Sitzungen: Shell-Zeitlimit (TMOUT), systemd-logind (StopIdleSessionSec) oder sshd (ChannelTimeout).",
+          "not_seen": "Bildschirmsperren grafischer Oberflächen, Sitzungen in Anwendungen (BER.3.13) und Programme, die ein Shell-Zeitlimit umgehen (z. B. tmux, laufende Editoren)."
+        }
+      ]
+    },
+    {
+      "id": "protokollierung-dauerhaft",
+      "title": "Systemereignisse werden dauerhaft protokolliert",
+      "status": "erfuellt",
+      "summary": "Systemprotokolle werden dauerhaft gespeichert; keine Zeitgrenze unterschreitet die Soll-Frist.",
+      "evidence": [
+        "journald: Storage = auto, /var/log/journal vorhanden → dauerhaft",
+        "Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)",
+        "journald: MaxRetentionSec = 1month, SystemMaxUse = 2G",
+        "Soll-Frist: 30 Tage",
+        "Hinweis: Größenbasierte Rotation kann Einträge vor Ablauf der Frist löschen; die vorhandene Historie wurde nicht gemessen."
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "DET.3.2",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, sicherheitsrelevante Ereignisse mindestens für eine Frist zu protokollieren. Geprüft wird, ob Systemprotokolle einen Neustart überdauern und ob eine konfigurierte Höchstaufbewahrung die Frist der Institution unterschreitet.",
+          "not_seen": "Welche Ereignisse als sicherheitsrelevant festgelegt sind, die tatsächlich vorhandene Historie (größenbasierte Rotation kann früher löschen) und Protokolle von Anwendungen."
+        },
+        {
+          "control": "DET.3.2.4",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Der Hinweis empfiehlt, das native Logging des Betriebssystems zu aktivieren, etwa über Syslog-Dienste. journald und syslog erfassen Kernel- und Dienstfehler.",
+          "not_seen": "Fehlermeldungen von Anwendungen, die an der Systemprotokollierung vorbei in eigene Dateien schreiben."
+        }
+      ]
+    },
+    {
+      "id": "protokollierung-anmeldungen",
+      "title": "Erfolgreiche und fehlgeschlagene Anmeldungen werden protokolliert",
+      "status": "erfuellt",
+      "summary": "Anmeldeereignisse von PAM und sshd landen im dauerhaften Systemprotokoll.",
+      "evidence": [
+        "journald: Storage = auto, /var/log/journal vorhanden → dauerhaft",
+        "Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)",
+        "sshd LogLevel = INFO (Quelle: OpenSSH-Vorgabe (nicht gesetzt))"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "DET.3.2.1",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, Authentifizierungen bei Erfolg und Fehlschlag zu protokollieren; der Hinweis nennt lokale Anmeldung und Zugriffe über das Netz. PAM und sshd melden beides an das Systemprotokoll. Geprüft wird, ob dieses dauerhaft gespeichert wird und sshd nicht stumm geschaltet ist.",
+          "not_seen": "Anmeldungen an Anwendungen und Web-Oberflächen, physische Zutrittskontrolle sowie Dienste, deren Protokollierung abgeschaltet wurde."
+        }
+      ]
+    },
+    {
+      "id": "protokollierung-befehle",
+      "title": "Ausgeführte Kommandozeilenbefehle werden protokolliert",
+      "status": "nicht_erfuellt",
+      "summary": "Kein bekannter Mechanismus protokolliert ausgeführte Befehle (geprüft: auditd mit execve-Regel, pam_tty_audit, snoopy).",
+      "evidence": [
+        "auditd: nicht aktiv",
+        "keine Audit-Regeldateien unter /etc/audit vorhanden",
+        "sudo protokolliert nur darüber gestartete Befehle; das genügt für die Anforderung nicht."
+      ],
+      "remediation": "auditd installieren und eine Regel ergänzen, z. B. in /etc/audit/rules.d/exec.rules: „-a always,exit -F arch=b64 -S execve -k exec“ (und entsprechend für b32).",
+      "heuristic": true,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "DET.3.2.2",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, ausgeführte Kommandozeilenbefehle zu protokollieren. Geprüft werden die unter Linux üblichen Mechanismen: auditd mit execve-Regel, pam_tty_audit oder snoopy.",
+          "not_seen": "Andere Lösungen (eBPF-Sensoren, EDR-Agenten, zentrale Sitzungsaufzeichnung) und ob die Protokolle ausgewertet werden. sudo allein erfasst nur darüber gestartete Befehle."
+        }
+      ]
+    },
+    {
+      "id": "protokollierung-speicher",
+      "title": "Der Speicher für Protokolle ist begrenzt und nicht erschöpft",
+      "status": "nicht_feststellbar",
+      "summary": "Rotation ist eingerichtet; der freie Speicher ließ sich nicht messen.",
+      "evidence": [
+        "journald: Storage = auto, /var/log/journal vorhanden → dauerhaft",
+        "Syslog-Dienst: keiner aktiv (rsyslog, syslog-ng)",
+        "Rotation: journald (eingebaute Größenbegrenzung), logrotate (Timer)"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "DET.3.6",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, den Speicherplatz für die Protokollierung zu überprüfen; der Hinweis lässt dafür eine Rotationsstrategie zu, die bei Größe oder Alter die ältesten Daten löscht. Geprüft werden Rotation und der aktuell freie Speicher.",
+          "not_seen": "Ob jemand bei Engpässen alarmiert wird und ob die Rotation Daten vor Ablauf der Aufbewahrungsfrist löscht."
+        }
+      ]
+    },
+    {
+      "id": "protokollierung-manipulationsschutz",
+      "title": "Protokolle sind vor nachträglicher Veränderung auf dem System geschützt",
+      "status": "nicht_erfuellt",
+      "summary": "Protokolle liegen nur lokal und unversiegelt vor; wer Root-Rechte hat, kann sie unbemerkt ändern (geprüft: rsyslog-Weiterleitung, gängige Versand-Agenten, journald-Versiegelung).",
+      "evidence": [],
+      "remediation": "Protokolle an einen getrennten Server weiterleiten (rsyslog, systemd-journal-upload) oder mit „journalctl --setup-keys“ die Versiegelung einrichten und den Prüfschlüssel getrennt aufbewahren.",
+      "heuristic": true,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "DET.3.7",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Der Hinweis nennt als Umsetzung getrennt aufbewahrte kryptografische Hashes oder einen Protokollierungsserver mit eingeschränkten Rechten. Geprüft wird, ob Protokolle das System verlassen (Weiterleitung) oder journald sie versiegelt (Forward Secure Sealing).",
+          "not_seen": "Ob der Zielserver Änderungen revisionssicher dokumentiert, wer dort Zugriff hat und ob der Prüfschlüssel der Versiegelung getrennt aufbewahrt wird."
+        }
+      ]
+    },
+    {
+      "id": "kernel-aslr",
+      "title": "Adressraum-Randomisierung und Ausführungsschutz sind aktiv",
+      "status": "erfuellt",
+      "summary": "ASLR ist vollständig aktiv.",
+      "evidence": [
+        "sysctl-Dateien: kernel.randomize_va_space = 2"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.7.16.1",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Der Hinweis nennt Address Space Layout Randomization (ASLR) und Data Execution Prevention (DEP) als softwarebasierten Schutz des Arbeitsspeichers. Geprüft werden die volle Randomisierung und auf x86 das NX-Merkmal des Prozessors.",
+          "not_seen": "Ob einzelne Programme ohne PIE oder Stack-Schutz gebaut wurden, sowie hardwarebasierte Schutzfunktionen (TEE)."
+        }
+      ]
+    },
+    {
+      "id": "kernel-cpu-schwachstellen",
+      "title": "Bekannte Prozessor-Schwachstellen sind abgemildert",
+      "status": "nicht_feststellbar",
+      "summary": "Der Kernel stellt keine Angaben unter /sys/devices/system/cpu/vulnerabilities bereit.",
+      "evidence": [],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.7.16.1",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Der Hinweis nennt Seitenkanalangriffe wie Spectre und Meltdown. Der Kernel meldet je Schwachstelle, ob eine Abmilderung wirkt. Geprüft wird, dass keine als „Vulnerable“ gemeldet wird.",
+          "not_seen": "Fehlende Microcode-Updates, die der Kernel nicht erkennt, und Schwachstellen ohne Eintrag unter /sys/devices/system/cpu/vulnerabilities."
+        }
+      ]
+    },
+    {
+      "id": "kernel-haertung",
+      "title": "Schutzfunktionen des Kernels gegen Ausnutzung sind eingeschaltet",
+      "status": "erfuellt",
+      "summary": "Alle geprüften Schutzschalter sind gesetzt.",
+      "evidence": [
+        "kernel.kptr_restrict = 2 (erwartet >= 1; verbirgt Kernel-Adressen; Quelle: sysctl-Dateien)",
+        "kernel.dmesg_restrict = 1 (erwartet 1; Kernel-Meldungen nur für Privilegierte; Quelle: sysctl-Dateien)",
+        "kernel.yama.ptrace_scope = 1 (erwartet >= 1; kein Anhängen an fremde Prozesse; Quelle: sysctl-Dateien)",
+        "fs.protected_symlinks = 1 (erwartet 1; Schutz vor Symlink-Angriffen; Quelle: sysctl-Dateien)",
+        "fs.protected_hardlinks = 1 (erwartet 1; Schutz vor Hardlink-Angriffen; Quelle: sysctl-Dateien)"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.7.16",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt, Systemfunktionen zum Schutz vor der Ausnutzung bekannter Lücken zu aktivieren, und nennt Beispiele anderer Betriebssysteme. Unter Linux entsprechen dem die geprüften sysctl-Schalter, die gängige Angriffstechniken erschweren.",
+          "not_seen": "Weitere Schutzfunktionen (Lockdown, seccomp, SELinux/AppArmor) und ob laufende Programme mit Schutzmechanismen gebaut wurden. Die Auswahl der Schalter ist eine Auslegung dieses Projekts."
+        }
+      ]
+    },
+    {
+      "id": "kernel-modulsignatur",
+      "title": "Der Kernel lädt nur signierte Module",
+      "status": "nicht_feststellbar",
+      "summary": "Der Kernel stellt keine Angaben zur Modulsignatur bereit.",
+      "evidence": [],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.7.14",
+          "coverage": "voll",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, die Signaturprüfung für nachladbaren Code im Kernelmodus zu aktivieren; der Hinweis nennt die erzwungene Signaturprüfung von Kernelmodulen unter Linux. Geprüft wird, ob der Kernel unsignierte Module abweist.",
+          "not_seen": "Der Anforderungssatz verlangt das Einschalten der Prüfung; das wird vollständig gemessen. Nicht bewertet wird, welche Signaturschlüssel der Kernel als vertrauenswürdig führt (laut Hinweis maßgeblich für die Schutzwirkung). eBPF-Programme sind keine Kernelmodule und werden von dieser Prüfung nicht erfasst."
+        }
+      ]
+    },
+    {
+      "id": "secure-boot",
+      "title": "Der Startvorgang ist durch Secure Boot abgesichert",
+      "status": "nicht_feststellbar",
+      "summary": "Der Secure-Boot-Zustand lässt sich nur am laufenden System ermitteln.",
+      "evidence": [],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.2.9",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung (KANN, erhöhtes Niveau) nennt einen abgesicherten und authentisierten Bootprozess; der Hinweis empfiehlt bei UEFI-Systemen Secure Boot. Geprüft wird der Secure-Boot-Zustand der Firmware.",
+          "not_seen": "Welche Schlüssel die Firmware akzeptiert, ob Kernel-Kommandozeile und initrd in die Prüfung einbezogen sind und ob ein Hardware-Vertrauensanker (TPM) gemessen startet."
+        }
+      ]
+    },
+    {
+      "id": "schadcode-echtzeit",
+      "title": "Dateien werden beim Öffnen automatisch auf Schadcode geprüft",
+      "status": "nicht_erfuellt",
+      "summary": "Kein bekannter Agent mit Echtzeitprüfung gefunden.",
+      "evidence": [
+        "Gesucht: ElasticEndpoint, cbagentd, clamav-clamonacc, clamonacc, drweb-configd, ds_agent, eea, efs, elastic-endpoint, esets, falcon-sensor, kesl, mdatp, mfetpd, sav-protect, sentinelone, sophos-spl"
+      ],
+      "remediation": "Einen Echtzeit-Scanner einrichten (z. B. ClamAV mit clamonacc oder eine EDR-Lösung). Läuft ein anderes Produkt, dieses als Ausnahme mit Begründung eintragen.",
+      "heuristic": true,
+      "accepted_reason": "Reiner Webserver ohne Datei-Uploads; Risiko am 12.11.2026 vom ISB akzeptiert (Beispiel)",
+      "mappings": [
+        {
+          "control": "KONF.7.1",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt eine automatische Prüfung auf Schadcode bei Installation oder Öffnung von Dateien; der Hinweis zählt EDR- und XDR-Lösungen dazu. Geprüft wird, ob ein bekannter Agent mit Echtzeitprüfung läuft.",
+          "not_seen": "Nicht gelistete Produkte, die Aktualität und Konfiguration des Agenten und Prüfungen, die auf einem zentralen System stattfinden (laut Hinweis für Netzlaufwerke zulässig)."
+        }
+      ]
+    },
+    {
+      "id": "schadcode-scan",
+      "title": "Das Dateisystem wird regelmäßig auf Schadcode durchsucht",
+      "status": "nicht_erfuellt",
+      "summary": "Kein regelmäßiger Scan auf Schadcode gefunden.",
+      "evidence": [
+        "Gesucht: cron-Einträge und Timer für clamscan, clamdscan, maldet, rkhunter, chkrootkit; EDR-Agenten"
+      ],
+      "remediation": "Einen geplanten Scan einrichten, z. B. täglich „clamscan -ri /home /srv“ per Timer, und Funde melden lassen.",
+      "heuristic": true,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.7.2",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, einen regelmäßigen Scan der Dateien auf dem System zu aktivieren. Geprüft wird, ob ein geplanter Scan (Timer oder cron mit ClamAV, maldet, rkhunter, chkrootkit) oder ein EDR-Agent eingerichtet ist.",
+          "not_seen": "Nicht gelistete Produkte, den Umfang des Scans und ob Funde jemanden erreichen (KONF.7.5)."
+        }
+      ]
+    },
+    {
+      "id": "schadcode-signaturen",
+      "title": "Die Erkennungsmuster des Virenscanners werden automatisch aktualisiert",
+      "status": "nicht_anwendbar",
+      "summary": "ClamAV ist nicht installiert; andere Produkte aktualisieren sich über ihren Agenten.",
+      "evidence": [],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.7.6",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt automatische Updates der Mechanismen zur Schadcodeerkennung. Für ClamAV übernimmt das der Dienst freshclam. Geprüft wird, ob er läuft.",
+          "not_seen": "Andere Produkte (aktualisieren sich meist über ihren Agenten) und ob die Aktualisierung gelingt."
+        }
+      ]
+    },
+    {
+      "id": "angriffserkennung",
+      "title": "Ein automatischer Mechanismus überwacht das System auf Angriffe",
+      "status": "erfuellt",
+      "summary": "Erkennungssystem aktiv: fail2ban",
+      "evidence": [
+        "Aktive Units: fail2ban.service"
+      ],
+      "remediation": "",
+      "heuristic": true,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "DET.4.2",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, IT-Systeme durch einen automatisierten Mechanismus auf Anzeichen für Angriffe zu überwachen; der Hinweis nennt netz- und hostbasierte Erkennungssysteme. Geprüft wird, ob ein bekanntes Erkennungssystem auf dem Host läuft.",
+          "not_seen": "Netzbasierte Erkennung außerhalb des Hosts, nicht gelistete Produkte, die Güte der Regeln und ob Alarme ausgewertet werden."
+        }
+      ]
+    },
+    {
+      "id": "host-angriffserkennung",
+      "title": "Hostbasierte Angriffserkennung oder Integritätsprüfung ist aktiv",
+      "status": "nicht_erfuellt",
+      "summary": "Keine bekannte hostbasierte Angriffserkennung oder Integritätsprüfung gefunden.",
+      "evidence": [
+        "Gesucht: aide, aidecheck, dailyaidecheck, falco, falco-bpf, falco-kmod, falco-modern-bpf, osqueryd, ossec, ossec-hids, samhain, tripwire, wazuh-agent, cron-Einträge für aide/tripwire/samhain sowie EDR-Agenten"
+      ],
+      "remediation": "Zum Beispiel AIDE einrichten („aideinit“, täglicher Timer) oder einen Wazuh-Agenten installieren.",
+      "heuristic": true,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.7.3",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung (KANN, erhöhtes Niveau) nennt hostbasierte Angriffserkennung; der Hinweis zählt dazu die Überwachung der Integrität von Dateisystemen und kritischen Konfigurationsdateien. Geprüft wird, ob ein bekanntes Werkzeug dafür läuft.",
+          "not_seen": "Nicht gelistete Produkte, die überwachten Pfade und ob Abweichungen jemanden erreichen."
+        }
+      ]
+    },
+    {
+      "id": "usb-einschraenkung",
+      "title": "Der Anschluss von USB-Geräten ist eingeschränkt",
+      "status": "nicht_feststellbar",
+      "summary": "Im Dateisystem ist keine USB-Einschränkung konfiguriert (USBGuard, Treibersperre); ob das System USB-Anschlüsse hat, ist ohne Laufzeitzustand nicht sichtbar.",
+      "evidence": [],
+      "remediation": "Am laufenden System erneut prüfen.",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.3.7",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt, angeschlossene Peripherie einzuschränken; der Hinweis nennt USB-Sticks und nicht autorisierte Geräte. Geprüft werden die unter Linux üblichen Mittel: USBGuard, gesperrter USB-Massenspeicher-Treiber oder standardmäßig nicht autorisierte USB-Anschlüsse.",
+          "not_seen": "Andere Schnittstellen (Bluetooth, Thunderbolt, serielle Ports), virtuelle Peripherie und physische Sperren. „blacklist“ verhindert nur das automatische Laden des Treibers."
+        }
+      ]
+    },
+    {
+      "id": "wechselmedien-automount",
+      "title": "Wechselmedien werden nicht automatisch eingebunden",
+      "status": "erfuellt",
+      "summary": "Es läuft kein Dienst, der Wechselmedien automatisch einbindet.",
+      "evidence": [
+        "udisks2.service: nicht aktiv",
+        "autofs.service: nicht aktiv"
+      ],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.3.8",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, das automatische Einbinden von Wechselmedien einzuschränken; der Hinweis nennt als Mittel die Mount-Option „noexec“. Geprüft wird, ob ein Dienst läuft, der Medien selbsttätig einbindet.",
+          "not_seen": "Einstellungen der Desktop-Umgebung je Benutzerkonto und eigene udev-Regeln."
+        }
+      ]
+    },
+    {
+      "id": "anwendungsisolierung",
+      "title": "Ein verbindlicher Zugriffsschutz (SELinux oder AppArmor) schränkt Anwendungen ein",
+      "status": "nicht_feststellbar",
+      "summary": "Der Laufzeitzustand von SELinux und AppArmor ist im Abbild nicht sichtbar.",
+      "evidence": [],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.6.1",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt, die Berechtigungen von Anwendungen einzuschränken; der Hinweis nennt Berechtigungsprofile und Sandboxing. SELinux und AppArmor setzen solche Profile durch. Geprüft wird, ob eines davon im erzwingenden Modus läuft.",
+          "not_seen": "Welche Anwendungen ein Profil haben und wie eng es gefasst ist; klassische Dateirechte und systemd-Sandboxing einzelner Dienste."
+        },
+        {
+          "control": "KONF.6.1.2",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung (KANN, erhöhtes Niveau) nennt die Isolierung bestimmter Anwendungen; der Hinweis führt SELinux- und AppArmor-Profile als Mittel an.",
+          "not_seen": "Ob die von der Institution bestimmten Anwendungen tatsächlich isoliert laufen."
+        }
+      ]
+    },
+    {
+      "id": "docker-privilegierte-container",
+      "title": "Kein Container läuft mit Rechten, die die Isolierung aufheben",
+      "status": "nicht_anwendbar",
+      "summary": "Docker ist auf diesem System nicht aktiv (kein Docker-Socket).",
+      "evidence": [],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.6.1",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt, Berechtigungen von Anwendungen einzuschränken. Ein Container mit „--privileged“, eingebundenem Docker-Socket, PID-Namensraum des Hosts oder weitreichenden Capabilities hat faktisch die Rechte des Hostsystems.",
+          "not_seen": "Andere Container-Laufzeiten (Podman, containerd direkt, Kubernetes), eingebundene Host-Pfade im Einzelnen und Container, die als root ohne User-Namespaces laufen."
+        }
+      ]
+    },
+    {
+      "id": "docker-api",
+      "title": "Die Docker-Verwaltungsschnittstelle ist nicht ungeschützt über das Netz erreichbar",
+      "status": "nicht_anwendbar",
+      "summary": "Docker ist auf diesem System nicht installiert.",
+      "evidence": [],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.6.4",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt, privilegierte Funktionen einzuschränken. Die Docker-API gewährt Root-Rechte auf dem Host; ohne TLS-Client-Zertifikate über TCP erreichbar, steht sie jedem im Netz offen.",
+          "not_seen": "Mitglieder der Gruppe „docker“ (haben ebenfalls Root-gleiche Rechte, siehe Belege) und Freigaben über Reverse-Proxys."
+        }
+      ]
+    },
+    {
+      "id": "netzdienste",
+      "title": "Von außen erreichbar sind nur benötigte Dienste und keine Altprotokolle",
+      "status": "nicht_feststellbar",
+      "summary": "Offene Ports lassen sich nur am laufenden System ermitteln (/proc/net fehlt).",
+      "evidence": [],
+      "remediation": "",
+      "heuristic": false,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "KONF.2.4",
+          "coverage": "teilweise",
+          "basis": "wortlaut",
+          "rationale": "Die Anforderung verlangt, nicht benötigte Systemfunktionen zu deaktivieren; der Hinweis nennt nicht verwendete Netzprotokolle und nicht benötigte Dienste. Geprüft werden die Ports, auf denen das System Verbindungen von außen annimmt: gegen die Soll-Liste der Institution und gegen eine Liste von Klartext-Altprotokollen.",
+          "not_seen": "Systemfunktionen ohne Netzanschluss (Bluetooth, Kernel-Module, Firmware-Funktionen), Dienste hinter einer Firewall-Freigabe und ob ein erlaubter Dienst sicher konfiguriert ist."
+        }
+      ]
+    },
+    {
+      "id": "datensicherung-automatisch",
+      "title": "Eine automatische Datensicherung ist eingerichtet",
+      "status": "erfuellt",
+      "summary": "Ein automatischer Sicherungslauf ist auf dem Host erkennbar.",
+      "evidence": [
+        "Geplante Sicherung in: /etc/cron.d/restic-backup"
+      ],
+      "remediation": "",
+      "heuristic": true,
+      "accepted_reason": null,
+      "mappings": [
+        {
+          "control": "NOT.4.4",
+          "coverage": "teilweise",
+          "basis": "auslegung",
+          "rationale": "Die Anforderung verlangt, die Datensicherung durch einen automatisierten Mechanismus auszuführen; der Hinweis nennt Skripte, Backup-Software oder systemeigene Dienste. Geprüft wird, ob auf dem Host ein geplanter Sicherungslauf oder ein Backup-Agent erkennbar ist.",
+          "not_seen": "Sicherungen, die von außen gezogen werden (Backup-Server, Hypervisor-Snapshots, Speichersystem), sowie Erfolg, Umfang, Verschlüsselung und Wiederherstellbarkeit der Sicherung. Deshalb führt ein Negativbefund nur zu „nicht feststellbar“."
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "control": "BER.3.10",
+      "title": "Anmeldeversuchsgrenze am System",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "anmeldeversuche-begrenzt"
+      ]
+    },
+    {
+      "control": "BER.3.12",
+      "title": "Systemsperre bei Inaktivität",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "sitzung-inaktivitaet"
+      ]
+    },
+    {
+      "control": "BER.3.16",
+      "title": "Keine Gruppenkonten",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "ssh-root-login"
+      ]
+    },
+    {
+      "control": "BER.6.2",
+      "title": "Blockieren von Passwort Recycling",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "passwort-wiederverwendung"
+      ]
+    },
+    {
+      "control": "BER.6.3",
+      "title": "Trivialpasswörter",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "passwort-trivial"
+      ]
+    },
+    {
+      "control": "BER.6.5",
+      "title": "Anlassbezogene Passwortwechsel",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "passwort-wechselzwang"
+      ]
+    },
+    {
+      "control": "BER.7.2",
+      "title": "Schlüssellänge",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "ssh-hostschluessel"
+      ]
+    },
+    {
+      "control": "DET.3.2",
+      "title": "Protokollierung in IT-Systemen",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "protokollierung-dauerhaft"
+      ]
+    },
+    {
+      "control": "DET.3.2.1",
+      "title": "Authentifizierungen",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "protokollierung-anmeldungen"
+      ]
+    },
+    {
+      "control": "DET.3.2.2",
+      "title": "Ausgeführte Kommandozeilenbefehle",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "protokollierung-befehle"
+      ]
+    },
+    {
+      "control": "DET.3.2.4",
+      "title": "Systemfehler",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "protokollierung-dauerhaft"
+      ]
+    },
+    {
+      "control": "DET.3.6",
+      "title": "Speicherkapazität",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "protokollierung-speicher"
+      ]
+    },
+    {
+      "control": "DET.3.7",
+      "title": "Revisionssicherheit",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "protokollierung-manipulationsschutz"
+      ]
+    },
+    {
+      "control": "DET.4.2",
+      "title": "Automatische Angriffserkennung",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "angriffserkennung"
+      ]
+    },
+    {
+      "control": "DET.5.10",
+      "title": "Zeitnahes Patchmanagement",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "updates-ausstehend",
+        "updates-neustart"
+      ]
+    },
+    {
+      "control": "KONF.2.2",
+      "title": "Kryptographische Verfahren in IT-Systemen",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "ssh-kryptoverfahren"
+      ]
+    },
+    {
+      "control": "KONF.2.4",
+      "title": "Deaktivierung nicht benötigter Systemfunktionen",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "netzdienste"
+      ]
+    },
+    {
+      "control": "KONF.2.9",
+      "title": "Abgesicherter und authentisierter Bootprozess",
+      "modal": "KANN",
+      "level": "erhöht",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "secure-boot"
+      ]
+    },
+    {
+      "control": "KONF.3.2",
+      "title": "Speicherverschlüsselung",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "speicher-verschluesselung"
+      ]
+    },
+    {
+      "control": "KONF.3.7",
+      "title": "Einschränkung angeschlossener Peripherie",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "usb-einschraenkung"
+      ]
+    },
+    {
+      "control": "KONF.3.8",
+      "title": "Einschränkung von Wechselmedien",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "wechselmedien-automount"
+      ]
+    },
+    {
+      "control": "KONF.4.1.1",
+      "title": "Weiterleitung von Anmeldeinformationen",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "ssh-agent-weiterleitung"
+      ]
+    },
+    {
+      "control": "KONF.4.2",
+      "title": "DNS-Anbindung",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "dns-server"
+      ]
+    },
+    {
+      "control": "KONF.4.2.1",
+      "title": "DNS-Verschlüsselung",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "dns-verschluesselung"
+      ]
+    },
+    {
+      "control": "KONF.4.3",
+      "title": "Authentifizierung von Fernwartungsfunktionen",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "ssh-leere-passwoerter",
+        "ssh-nur-schluessel"
+      ]
+    },
+    {
+      "control": "KONF.4.4",
+      "title": "Einschränkung von Fernwartungsfunktionen",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "ssh-root-login",
+        "ssh-weiterleitungen"
+      ]
+    },
+    {
+      "control": "KONF.4.5",
+      "title": "Zeitquellen",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "zeitquellen"
+      ]
+    },
+    {
+      "control": "KONF.5.1",
+      "title": "Authentifizierung am System",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "ssh-leere-passwoerter",
+        "konten-leeres-passwort"
+      ]
+    },
+    {
+      "control": "KONF.6.1",
+      "title": "Minimal erforderliche Berechtigungen für Anwendungen",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "anwendungsisolierung",
+        "docker-privilegierte-container"
+      ]
+    },
+    {
+      "control": "KONF.6.1.2",
+      "title": "Isolierung von Anwendungen",
+      "modal": "KANN",
+      "level": "erhöht",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "anwendungsisolierung"
+      ]
+    },
+    {
+      "control": "KONF.6.4",
+      "title": "Privilegierte Systemfunktionen",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "konten-uid0",
+        "sudo-ohne-passwort",
+        "docker-api"
+      ]
+    },
+    {
+      "control": "KONF.7.1",
+      "title": "Echtzeitscanner",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": true,
+      "checks": [
+        "schadcode-echtzeit"
+      ]
+    },
+    {
+      "control": "KONF.7.2",
+      "title": "Regelmäßige Scans",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "schadcode-scan"
+      ]
+    },
+    {
+      "control": "KONF.7.3",
+      "title": "Host-basierte Angriffserkennung",
+      "modal": "KANN",
+      "level": "erhöht",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "host-angriffserkennung"
+      ]
+    },
+    {
+      "control": "KONF.7.6",
+      "title": "Automatische Updates",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_anwendbar",
+      "result": "nicht_anwendbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "schadcode-signaturen"
+      ]
+    },
+    {
+      "control": "KONF.7.14",
+      "title": "Code-Signierung im Betriebssystemkern",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "kernel-modulsignatur"
+      ]
+    },
+    {
+      "control": "KONF.7.15",
+      "title": "Lokale Firewall",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_erfuellt",
+      "result": "abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "firewall-eingehend",
+        "firewall-ausgehend"
+      ]
+    },
+    {
+      "control": "KONF.7.16",
+      "title": "Anti-Exploit",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "kernel-haertung"
+      ]
+    },
+    {
+      "control": "KONF.7.16.1",
+      "title": "Anti-Exploit für den Arbeitsspeicher",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "nicht_feststellbar",
+      "result": "nicht_feststellbar",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "kernel-aslr",
+        "kernel-cpu-schwachstellen"
+      ]
+    },
+    {
+      "control": "KONF.8.1",
+      "title": "Automatische Überprüfung",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "updates-automatische-suche"
+      ]
+    },
+    {
+      "control": "KONF.8.1.1",
+      "title": "Automatische Sicherheitsupdates",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "updates-automatische-installation"
+      ]
+    },
+    {
+      "control": "NOT.4.4",
+      "title": "Automatische Datensicherung",
+      "modal": "SOLLTE",
+      "level": "normal-SdT",
+      "status": "erfuellt",
+      "result": "keine_abweichung_gemessen",
+      "coverage": "teilweise",
+      "accepted": false,
+      "checks": [
+        "datensicherung-automatisch"
+      ]
+    }
+  ]
+}

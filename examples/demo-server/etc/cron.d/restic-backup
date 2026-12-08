@@ -1,0 +1,2 @@
+# Tägliche Sicherung auf den Backup-Server
+30 2 * * * root /usr/bin/restic -r sftp:backup@backup.example.org:/srv/web01 backup /etc /srv --quiet

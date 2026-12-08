@@ -1,0 +1,47 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Installieren
+        run: python -m pip install -e ".[dev]" pyflakes
+      - name: Codeprüfung
+        run: python -m pyflakes src tests tools
+      - name: Tests
+        run: python -m pytest
+      - name: Zuordnungsdokument aktuell?
+        run: python tools/gen_mappings.py --check
+      - name: Probelauf am Beispielsystem
+        run: |
+          gspp-hostcheck run --root examples/demo-server --config examples/demo-server.ini --report-dir berichte --exit-zero
+          python tools/validate_oscal.py berichte/gspp-hostcheck-web01.oscal.json
+      - name: Lauf mit Root-Rechten auf dem Runner (liest nur)
+        run: |
+          sudo env "PATH=$PATH" gspp-hostcheck run --exit-zero -f json -o lauf.json
+          sudo chmod a+r lauf.json
+          python - <<'PY'
+          import json
+          checks = json.load(open("lauf.json"))["checks"]
+          crashed = [c["id"] for c in checks if "Interner Fehler" in c["summary"]]
+          print({s: sum(c["status"] == s for c in checks) for s in sorted({c["status"] for c in checks})})
+          assert not crashed, crashed
+          PY
+          sudo env "PATH=$PATH" gspp-hostcheck run --exit-zero -f oscal -o lauf.oscal.json
+          sudo chmod a+r lauf.oscal.json
+          python tools/validate_oscal.py lauf.oscal.json
