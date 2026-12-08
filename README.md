@@ -229,8 +229,9 @@ Das Werkzeug öffnet keine Netzverbindung und überträgt nichts.
 
 - **Erprobung.** Am laufenden System geprüft wurde Ubuntu 24.04 in einem Container, dort mit
   echtem OpenSSH-Server und APT. Die Auswertung von Dateien wurde zusätzlich gegen unveränderte
-  Dateisysteme von Debian 12 und AlmaLinux 9 getestet. Auf physischer Hardware und in einer
-  virtuellen Maschine lief Version 0.1.0 noch nicht. Die Aufrufe von `dnf`, `needs-restarting`,
+  Dateisysteme von Debian 12 und AlmaLinux 9 getestet. Auf physischer Hardware lief das Werkzeug
+  unter Ubuntu 26.04 (Kernel 7.0); die Funde daraus stehen im [CHANGELOG](CHANGELOG.md). In einer
+  virtuellen Maschine lief es noch nicht. Die Aufrufe von `dnf`, `needs-restarting`,
   `auditctl`, `lsblk`, `nft`, `docker` und `mokutil` sind bisher nur mit nachgestellten Ausgaben
   getestet. Rückmeldungen von echten Systemen sind ausdrücklich erwünscht.
 - **Paketverwaltung.** Ausgewertet werden APT und DNF. Auf anderen Systemen melden die

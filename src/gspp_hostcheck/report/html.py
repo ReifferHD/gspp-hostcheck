@@ -171,7 +171,7 @@ def render(run: Run, catalog: Catalog, **_: object) -> str:
         f'<p class="meta">{e(REQUIREMENT_NOTE)}</p>'
     )
 
-    out.append(f'<h2 id="hinweis">Über diesen Bericht</h2>')
+    out.append('<h2 id="hinweis">Über diesen Bericht</h2>')
     out.append(f'<p class="meta">{e(host_line(run))}</p>')
     out.append(f'<p class="meta">Prüfzeitraum {e(run.started)} bis {e(run.finished)} · gspp-hostcheck {e(run.tool_version)}</p>')
     out.append(f'<p class="meta">Katalog: {e(catalog_line(run, catalog))}</p>')
