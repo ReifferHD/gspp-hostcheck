@@ -1,5 +1,7 @@
 # gspp-hostcheck
 
+*English summary: [see below](#english-summary).*
+
 Misst auf einem Linux-System, was sich vom BSI Grundschutz++ technisch messen lässt, und sagt
 dazu, was die Messung **nicht** zeigt.
 
@@ -71,7 +73,7 @@ reports are in German, like the catalogue.
 Voraussetzung ist Python 3.10 oder neuer. Weitere Pakete braucht das Werkzeug nicht.
 
 ```console
-$ git clone https://github.com/KONTO/gspp-hostcheck.git
+$ git clone https://github.com/ReifferHD/gspp-hostcheck.git
 $ cd gspp-hostcheck
 $ python3 -m pip install .          # oder: pipx install .
 $ sudo gspp-hostcheck
@@ -280,6 +282,37 @@ KI-Unterstützung erstellt und für Version 0.2.0 gegen die Umsetzungshinweise d
 durchgesehen; die Funde stehen im [CHANGELOG](CHANGELOG.md). Vom BSI geprüft sind sie nicht. Sie
 stehen zur Durchsicht offen in [docs/zuordnungen.md](docs/zuordnungen.md), Widerspruch ist
 willkommen.
+
+## English summary
+
+gspp-hostcheck measures on a Linux host what can be measured technically from the
+[Grundschutz++](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek) catalogue of the German
+Federal Office for Information Security (BSI), and states for every check what the measurement
+does not show.
+
+- 50 checks mapped to 43 requirements: SSH, accounts and privileges, passwords and login lockout,
+  firewall and listening services, updates, logging and audit, kernel hardening, malware and
+  attack detection, encryption, backups.
+- Every mapping is documented with its rationale, its coverage (full or partial) and what it does
+  not capture: [docs/zuordnungen.md](docs/zuordnungen.md), in German.
+- Output as text, Markdown, HTML, JSON, JUnit XML and OSCAL 1.1.3 Assessment Results.
+- Python 3.10 or newer, no dependencies. It only reads: files and a fixed list of read-only
+  commands, no network connection. It can also check a mounted file system (`--root`).
+- Requirement texts and reports are in German, as the catalogue is.
+
+```console
+$ git clone https://github.com/ReifferHD/gspp-hostcheck.git
+$ cd gspp-hostcheck
+$ python3 -m pip install .
+$ sudo gspp-hostcheck
+```
+
+To try it without root and without a server of your own:
+`gspp-hostcheck run --root examples/demo-server --config examples/demo-server.ini`
+
+This is an aid, not a certificate. The mappings are this project's reading of the catalogue and
+have not been reviewed by the BSI. Code and mappings were written with AI assistance; see
+[Entstehung](#entstehung).
 
 ## Lizenz
 
