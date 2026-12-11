@@ -45,7 +45,7 @@ gspp-hostcheck 0.2.0 · Host web01 · Debian GNU/Linux 12 · Kernel 6.1.0-28-amd
 ```
 
 Stand: 50 Prüfungen zu 43 Anforderungen des Anwenderkatalogs (Katalogstand 19.11.2026). Version
-0.2.0 ist eine frühe Fassung; siehe [Grenzen](#grenzen).
+0.2 ist eine frühe Fassung; siehe [Grenzen](#grenzen).
 
 **In English:** gspp-hostcheck is a read-only command-line tool that checks a Linux host against
 the technically measurable requirements of the German BSI *Grundschutz++* catalogue. Every check
@@ -73,15 +73,27 @@ reports are in German, like the catalogue.
 Voraussetzung ist Python 3.10 oder neuer. Weitere Pakete braucht das Werkzeug nicht.
 
 ```console
+$ pipx install gspp-hostcheck        # oder: python3 -m pip install gspp-hostcheck
+$ sudo "$(command -v gspp-hostcheck)"
+```
+
+Das Paket liegt auf [PyPI](https://pypi.org/project/gspp-hostcheck/). Aktuelle Debian- und
+Ubuntu-Versionen lassen `pip` außerhalb einer virtuellen Umgebung nicht zu; `pipx` legt diese
+Umgebung selbst an. `sudo` sucht Programme nicht im Benutzerverzeichnis, deshalb übergibt
+`command -v` den vollen Pfad.
+
+Aus dem Quelltext, etwa zum Mitentwickeln oder für das Beispielsystem:
+
+```console
 $ git clone https://github.com/ReifferHD/gspp-hostcheck.git
 $ cd gspp-hostcheck
 $ python3 -m pip install .          # oder: pipx install .
-$ sudo gspp-hostcheck
 ```
 
-Ohne Installation geht es auch: `sudo PYTHONPATH=src python3 -m gspp_hostcheck`.
+Ohne Installation geht es im geklonten Verzeichnis auch:
+`sudo PYTHONPATH=src python3 -m gspp_hostcheck`.
 
-Zum Ausprobieren ohne Root-Rechte und ohne eigenen Server liegt ein Beispielsystem bei:
+Zum Ausprobieren ohne Root-Rechte und ohne eigenen Server liegt im Repository ein Beispielsystem:
 
 ```console
 $ gspp-hostcheck run --root examples/demo-server --config examples/demo-server.ini
@@ -301,13 +313,11 @@ does not show.
 - Requirement texts and reports are in German, as the catalogue is.
 
 ```console
-$ git clone https://github.com/ReifferHD/gspp-hostcheck.git
-$ cd gspp-hostcheck
-$ python3 -m pip install .
-$ sudo gspp-hostcheck
+$ pipx install gspp-hostcheck        # or: python3 -m pip install gspp-hostcheck
+$ sudo "$(command -v gspp-hostcheck)"
 ```
 
-To try it without root and without a server of your own:
+To try it without root and without a server of your own, clone this repository and run
 `gspp-hostcheck run --root examples/demo-server --config examples/demo-server.ini`
 
 This is an aid, not a certificate. The mappings are this project's reading of the catalogue and

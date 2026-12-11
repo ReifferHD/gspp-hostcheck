@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gspp-hostcheck"
-version = "0.2.0"
+version = "0.2.1"
 description = "Misst technisch prüfbare Anforderungen des BSI Grundschutz++ auf Linux-Systemen und schreibt OSCAL Assessment Results"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -25,6 +25,13 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=7", "jsonschema>=4"]
+
+[project.urls]
+Homepage = "https://github.com/ReifferHD/gspp-hostcheck"
+Repository = "https://github.com/ReifferHD/gspp-hostcheck"
+Issues = "https://github.com/ReifferHD/gspp-hostcheck/issues"
+Changelog = "https://github.com/ReifferHD/gspp-hostcheck/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/ReifferHD/gspp-hostcheck/blob/main/docs/zuordnungen.md"
 
 [project.scripts]
 gspp-hostcheck = "gspp_hostcheck.cli:main"

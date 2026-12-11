@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.2.1 (11.12.2026)
+
+Nur Paketdaten und Anleitung; am Werkzeug selbst ändert sich nichts.
+
+- Die Paketdaten nennen jetzt die Adressen des Projekts (Quelltext, Fehlermeldungen, Änderungen,
+  Zuordnungen). Auf der PyPI-Seite fehlte bisher der Verweis auf das Repository.
+- README: Der Schnellstart installiert das Paket von PyPI (`pipx install gspp-hostcheck`). Die
+  Installation aus dem Quelltext steht als zweiter Weg darunter.
+
 ## 0.2.0 (08.12.2026)
 
 Funde aus dem ersten Lauf auf echter Hardware (Ubuntu 26.04, Kernel 7.0).
